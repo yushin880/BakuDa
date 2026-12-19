@@ -8,8 +8,8 @@
 <meta name="keywords" content="爆打, 爆打メガ盛り, タイピングゲーム, 無料タイピング, オンラインタイピング">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://yushin880.github.io/BakuDa/">
-<!-- 「単語」「長文」などの太い文字。読みこめないときは、下の --disp の次の文字になるだけ -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" media="print" onload="this.media='all'">
+<!-- 「単語」「長文」などの太い文字と、タイトルの上のバーの文字。読みこめないときは、--disp と --bar の次の文字になるだけ -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" media="print" onload="this.media='all'">
 <style>
   :root {
     --bg: #ffc71f; --on: #17120e; --inv: #fffaf0; /* 背景と、その上に直接のる文字の色 */
@@ -48,10 +48,14 @@
   .buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 20px; }
 
   /* タイトル */
-  #title { display: grid; grid-template-columns: minmax(300px, min(34vw, 520px)) minmax(0, 1fr); gap: min(5vw, 90px); align-items: center; align-content: safe center; width: min(1500px, 100%); margin: 0 auto; padding: 60px 40px 28px; overflow: auto; }
-  #status { position: absolute; left: 24px; right: 24px; top: 16px; display: flex; align-items: center; gap: 16px; font-size: 1.125rem; }
-  #status .bar { width: min(200px, 22vw); }
-  #status > * { flex: none; white-space: nowrap; } #status #st-name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; } /* 入りきらない長い名前は「…」で縮める */
+  #title { display: grid; grid-template-columns: minmax(300px, min(34vw, 520px)) minmax(0, 1fr); gap: min(5vw, 90px); align-items: center; align-content: safe center; width: min(1500px, 100%); margin: 0 auto; padding: 92px 40px 28px; overflow: auto; }
+  /* 上のバー：レベルの入った爆弾、名前、経験値、コイン */
+  #status { --bar: "Zen Kaku Gothic New", var(--jp); position: absolute; left: 24px; right: 24px; top: min(16px, 2vh); display: flex; align-items: center; gap: 14px; font-family: var(--bar); font-weight: 900; }
+  #st-face { flex: none; width: min(62px, 9vh); height: min(62px, 9vh); } #st-face svg { display: block; width: 100%; height: 100%; overflow: visible; } #st-face text { font-family: var(--disp); font-weight: 400; }
+  #st-who { flex: 0 1 auto; min-width: 0; display: grid; gap: 4px; }
+  #st-name { font-size: min(1.375rem, 3.6vh); line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* 入りきらない長い名前は「…」で縮める */
+  #st-row { display: flex; align-items: center; gap: 10px; font-size: .875rem; line-height: 1.2; white-space: nowrap; } #st-row .bar { width: 130px; height: 14px; }
+  #st-title { background: var(--ink); color: var(--white); border-radius: 999px; padding: .2em .9em; } #st-title:empty { display: none; }
   .bar { height: 16px; border: 3px solid currentColor; border-radius: 999px; background: var(--white); overflow: hidden; }
   .bar i { display: block; height: 100%; width: 0; background: var(--red); }
   #side { display: grid; gap: min(18px, 2.2vh); justify-items: start; }
@@ -69,23 +73,19 @@
   #menu { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; width: 100%; }
   #menu button { display: grid; justify-items: center; gap: 2px; padding: min(6px, .8vh) 0; font-size: min(.9375rem, 2.6vh); line-height: 1.3; }
   #menu svg { box-sizing: content-box; width: min(26px, 3.6vh); height: min(26px, 3.6vh); padding: min(4px, .5vh); border-radius: 50%; background: var(--yellow); fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; } #menu button:is(:hover, :focus-visible) svg { background: var(--white); }
-  /* 持っているコイン：ボタンの上に、コインの絵と一緒に出す */
-  #wallet { display: flex; align-items: center; gap: 10px; padding: 6px 18px 6px 8px; border: 3px solid var(--ink); border-radius: 999px; background: var(--white); color: var(--ink); font-size: 1rem; }
-  #wallet span, #wallet b { white-space: nowrap; } #wallet span { font-size: .875rem; }
-  @media (max-width: 900px) { #wallet span { display: none; } } /* 狭い画面ではコインの絵と数だけ */
-  #wallet i { flex: none; width: 28px; height: 28px; border-radius: 50%; background: #ffd23d; border: 3px solid #b8860b; box-shadow: inset 0 0 0 3px #ffe98a; }
-  #wallet b { font-size: 1.375rem; font-variant-numeric: tabular-nums; }
+  #wallet { flex: none; display: flex; align-items: center; gap: 8px; margin-left: 6px; padding: 2px 16px 2px 5px; border: 3px solid var(--ink); border-radius: 999px; background: var(--white); color: var(--ink); font-size: 1.125rem; line-height: 1.4; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  #wallet i { flex: none; width: 28px; height: 28px; border-radius: 50%; background: #ffd23d; border: 4px solid #a86f00; }
   /* 選んだモードを映す大きな爆弾 */
-  #hero { position: relative; justify-self: center; width: min(52vw, 100vh - 110px, 780px, 100%); aspect-ratio: 1; container-type: inline-size; }
+  #hero { position: relative; justify-self: center; width: min(52vw, 100vh - 130px, 780px, 100%); aspect-ratio: 1; container-type: inline-size; }
   #hero > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   #hero-in { position: absolute; left: 13%; right: 13%; top: 14%; bottom: 4%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--white); }
   #h-art { width: 29cqw; height: 29cqw; margin-bottom: 1cqw; } #h-art svg { width: 100%; height: 100%; overflow: visible; }
   #h-name { font-size: 8cqw; line-height: 1.25; white-space: nowrap; }
   #h-desc { font-size: max(.8125rem, 3cqw); line-height: 1.5; text-wrap: balance; word-break: auto-phrase; }
   #h-best { font-size: max(.8125rem, 3cqw); color: #ffd84d; min-height: 1.6em; line-height: 1.6; }
-  @media (max-height: 620px) { #title { padding: 48px 32px 20px; } }
+  @media (max-height: 620px) { #title { padding: 72px 32px 20px; } }
   @media (max-width: 900px) { #title { grid-template-columns: minmax(260px, 320px) minmax(0, 1fr); gap: 20px; padding-inline: 24px; } #side h1 svg { width: min(260px, 34vh); } }
-  @media (max-width: 660px) { #title { grid-template-columns: 1fr; } #hero { display: none; } }
+  @media (max-width: 660px) { #title { grid-template-columns: 1fr; padding-top: 128px; } #hero { display: none; } #status { left: 16px; right: 16px; flex-wrap: wrap; gap: 8px 12px; } #st-who { max-width: calc(100% - 74px); } #st-row .bar { width: 110px; } #wallet { margin-left: 0; } }
 
   /* プレイ中 */
   #bomb {
@@ -321,7 +321,9 @@
   </section>
   <section id="title" class="screen">
     <div id="status">
-      <span id="st-name"></span><span id="st-lv"></span><div class="bar"><i id="st-xp"></i></div><span id="st-title"></span>
+      <div id="st-face"></div>
+      <div id="st-who"><span id="st-name"></span><div id="st-row"><span id="st-lv"></span><div class="bar"><i id="st-xp"></i></div><span id="st-title"></span></div></div>
+      <p id="wallet"><i aria-hidden="true"></i><b id="st-coins"></b></p>
     </div>
     <div id="side">
       <h1>
@@ -340,7 +342,6 @@
         </svg>
       </h1>
       <div id="modes"></div>
-      <p id="wallet"><i aria-hidden="true"></i><span>持っているコイン</span><b id="st-coins"></b></p>
       <div id="menu">
         <button class="sub small" data-open="shop">ショップ</button>
         <button class="sub small" data-open="titles">実績</button>
@@ -556,7 +557,7 @@ const LONG = parse(`
 const EXTEND = 2;
 const MODES = [
   { id: 'sixty', name: '60秒 単語', desc: '60秒で何語打てるか', unit: '語', limit: 60, gauge: 3, lead: '60秒で打てた単語' },
-  { id: 'online', name: 'オンライン対戦', desc: '世界中のだれかや、友だちと勝負', unit: '語', limit: 60, low: true, lead: '60秒で打てた単語' },
+  { id: 'online', name: 'オンライン対戦', desc: '部屋番号で友だちと勝負', unit: '語', limit: 60, low: true, lead: '60秒で打てた単語' },
   { id: 'long', name: '120秒 長文', desc: '長い文だけを120秒', unit: '文', limit: 120, gauge: 1, long: true, lead: '120秒で打てた文' },
 ];
 // 長文の部屋のオンライン対戦。モード一覧には出さず、部屋主が長文の部屋を作ったときだけ使う
@@ -1346,6 +1347,7 @@ function renderTitle() {
   const lv = level();
   $('st-name').textContent = userName();
   $('st-lv').textContent = `レベル${lv.l}`; $('st-xp').style.width = lv.f * 100 + '%'; $('st-title').textContent = titleOf(save); $('st-coins').textContent = save.coins.toLocaleString() + 'コイン';
+  $('st-face').innerHTML = `<svg viewBox="-4 -20 220 220" aria-hidden="true">${FUSE}<circle cx="100" cy="112" r="88" fill="${INK}"/><path d="M27 143A79 79 0 0 1 129 39A89 89 0 0 0 27 143Z" fill="#3b2d21"/><text x="100" y="143" font-size="${lv.l > 999 ? 42 : lv.l > 99 ? 56 : 84}" fill="#fffaf0" text-anchor="middle">${lv.l}</text></svg>`;
   $('modes').innerHTML = MODES.map(x => `<button data-mode="${x.id}"><strong>${x.name}</strong><em>${record(x.id)}</em></button>`).join('');
   renderPick();
 }
