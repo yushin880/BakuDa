@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>爆打 メガ盛り</title>
-<!-- 「マッチ部屋」「単語」「長文」などの太い文字。読みこめないときは、下の --disp の次の文字になるだけ -->
+<title>爆打 メガ盛り | 無料オンラインタイピングゲーム</title>
+<meta name="description" content="爆打（BakuDa）は、無料で遊べるオンラインタイピングゲーム！単語・長文モード、オンライン対戦、友達とのルーム対戦に対応。ブラウザですぐに遊べます！">
+<meta name="keywords" content="爆打, 爆打メガ盛り, タイピングゲーム, 無料タイピング, オンラインタイピング">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yushin880.github.io/BakuDa/">
+<!-- 「単語」「長文」などの太い文字。読みこめないときは、下の --disp の次の文字になるだけ -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" media="print" onload="this.media='all'">
 <style>
   :root {
@@ -209,9 +213,9 @@
   #settings input[type=checkbox]:checked { background: var(--yellow); } #settings input[type=checkbox]:checked::before { transform: translateX(30px); }
   input[type=range] { appearance: none; width: 150px; height: 30px; background: none; cursor: pointer; }
   input[type=range]::-webkit-slider-runnable-track { height: 16px; border: 3px solid var(--ink); border-radius: 999px; background: linear-gradient(var(--red) 0 0) 0 / var(--v, 50%) 100% no-repeat var(--white); }
-  input[type=range]::-webkit-slider-thumb { appearance: none; width: 28px; height: 28px; margin-top: -9px; border-radius: 50%; background: radial-gradient(circle at 34% 32%, var(--white) 0 4px, var(--ink) 4.5px); }
+  input[type=range]::-webkit-slider-thumb { appearance: none; width: 28px; height: 28px; margin-top: -9px; border-radius: 50%; background: var(--ink); }
   input[type=range]::-moz-range-track { height: 10px; border: 3px solid var(--ink); border-radius: 999px; background: linear-gradient(var(--red) 0 0) 0 / var(--v, 50%) 100% no-repeat var(--white); }
-  input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: radial-gradient(circle at 34% 32%, var(--white) 0 4px, var(--ink) 4.5px); }
+  input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--ink); }
   #reset-box { padding-top: 18px; text-align: center; }
   #ask-yes { background: var(--red); border-color: var(--red); }
   input[type=text] { font: inherit; font-size: 1.125rem; color: var(--ink); background: var(--white); border: 4px solid var(--ink); border-radius: 12px; padding: .45em .7em; min-width: 0; }
@@ -233,35 +237,23 @@
   .coin { flex: none; display: inline-block; width: 1.125em; height: 1.125em; border-radius: 50%; background: #ffd23d; border: .13em solid #b8860b; box-shadow: inset 0 0 0 .12em #ffe98a; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .shop button { position: relative; }
   @media (max-width: 760px) { #shop-body { grid-template-columns: minmax(0, 1fr); } #demo { min-height: 250px; } #demo canvas { min-height: 150px; } .shop { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); } }
-  /* オンライン対戦のメニュー：「単語」「長文」の大きなカードと、「友だちと遊ぶ」の枠 */
+  /* オンライン対戦のメニュー：部屋を作る「単語」「長文」の大きなカードと、部屋番号で入る枠 */
   #room-menu { display: grid; grid-template-columns: minmax(0, 1fr); gap: min(18px, 2.2vh); margin-top: min(6px, .8vh); }
-  #match-box h3, #friend-box h3 { margin: 0; line-height: 1.3; } #match-box h3 { font-size: min(1.75rem, 4.4vh); } #friend-box h3 { font-size: min(1.5rem, 3.8vh); }
-  #match-box > p, #friend-box > p { font-size: min(1.0625rem, 2.6vh); line-height: 1.5; }
-  #match-make { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: min(12px, 1.4vh); }
-  #match-make button { position: relative; height: min(176px, 21vh); padding: 0 0 0 24px; overflow: hidden; text-align: left; border-width: 5px; border-radius: 22px; box-shadow: 0 8px 0 var(--ink); background: repeating-conic-gradient(from 0deg at 78% 50%, #ef4436 0 8deg, #d4220f 8deg 16deg); transition: translate .12s; }
-  #match-make button + button { background: repeating-conic-gradient(from 0deg at 78% 50%, #3a3026 0 8deg, #241c15 8deg 16deg); } #match-make button + button em { background: var(--yellow); color: var(--ink); }
-  #match-make button:hover { translate: 0 -4px; } #match-make button:active { transform: translateY(8px); box-shadow: 0 2px 0 var(--ink); }
-  #match-make strong { display: block; position: relative; -webkit-text-stroke: .2em var(--ink); paint-order: stroke fill; font-size: min(3.25rem, 7.6vh, 6.6vw); line-height: 1.1; } #match-make em { display: inline-block; position: relative; margin-top: min(8px, 1vh); background: var(--ink); color: var(--white); border-radius: 999px; padding: .1em .9em; font-style: normal; font-size: min(1.25rem, 3.1vh); }
-  #match-make i { position: absolute; right: 14px; top: 50%; width: min(150px, 18vh, 16vw); translate: 0 -50%; transition: rotate .2s, scale .2s; } #match-make svg { display: block; width: 100%; overflow: visible; } #match-make button:is(:hover, :focus-visible) i { rotate: 10deg; scale: 1.1; }
-  #friend-box { border: 4px solid var(--ink); border-radius: 22px; background: #fff; padding: min(14px, 1.7vh) 20px min(18px, 2.2vh); }
-  #friend-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; margin-top: min(10px, 1.1vh); align-items: end; }
-  #friend-in .cap { display: block; font-size: min(1rem, 2.5vh); margin-bottom: 6px; }
-  #room-make > div, #room-form > div { display: flex; gap: 12px; } #room-make button { flex: 1; padding-inline: .2em; }
+  #make-box h3, #join-box h3 { margin: 0; line-height: 1.3; } #make-box h3 { font-size: min(1.75rem, 4.4vh); } #join-box h3 { font-size: min(1.5rem, 3.8vh); }
+  #make-box > p, #join-box > p { font-size: min(1.0625rem, 2.6vh); line-height: 1.5; }
+  #room-make { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: min(12px, 1.4vh); }
+  #room-make button { position: relative; height: min(176px, 21vh); padding: 0 0 0 24px; overflow: hidden; text-align: left; border-width: 5px; border-radius: 22px; box-shadow: 0 8px 0 var(--ink); background: repeating-conic-gradient(from 0deg at 78% 50%, #ef4436 0 8deg, #d4220f 8deg 16deg); transition: translate .12s; }
+  #room-make button + button { background: repeating-conic-gradient(from 0deg at 78% 50%, #3a3026 0 8deg, #241c15 8deg 16deg); } #room-make button + button em { background: var(--yellow); color: var(--ink); }
+  #room-make button:hover { translate: 0 -4px; } #room-make button:active { transform: translateY(8px); box-shadow: 0 2px 0 var(--ink); }
+  #room-make strong { display: block; position: relative; -webkit-text-stroke: .2em var(--ink); paint-order: stroke fill; font-size: min(3.25rem, 7.6vh, 6.6vw); line-height: 1.1; } #room-make em { display: inline-block; position: relative; margin-top: min(8px, 1vh); background: var(--ink); color: var(--white); border-radius: 999px; padding: .1em .9em; font-style: normal; font-size: min(1.25rem, 3.1vh); }
+  #room-make i { position: absolute; right: 14px; top: 50%; width: min(150px, 18vh, 16vw); translate: 0 -50%; transition: rotate .2s, scale .2s; } #room-make svg { display: block; width: 100%; overflow: visible; } #room-make button:is(:hover, :focus-visible) i { rotate: 10deg; scale: 1.1; }
+  #join-box { border: 4px solid var(--ink); border-radius: 22px; background: #fff; padding: min(14px, 1.7vh) 20px min(18px, 2.2vh); }
+  #room-form .cap { display: block; font-size: min(1rem, 2.5vh); margin: min(8px, 1vh) 0 6px; } #room-form > div { display: flex; gap: 12px; }
   /* 番号の欄は、6つのマスに1文字ずつ入って見えるようにする */
   #room-code { flex: 1; width: 0; height: min(54px, 7.6vh); font-family: var(--mono); font-weight: 700; font-size: min(1.75rem, 4.4vh); letter-spacing: .5em; padding: 0 0 .1em .7em; text-transform: uppercase; background: repeating-linear-gradient(90deg, #b9b0a4 0 1ch, transparent 1ch calc(1ch + .5em)) .7em calc(100% - .28em) / calc(6ch + 2.5em) 4px no-repeat #fff; }
   #room-code:focus { background: linear-gradient(var(--red) 0 0) calc(.7em + var(--at, 0) * (1ch + .5em)) calc(100% - .28em) / calc(min(1, 6 - var(--at, 0)) * 1ch) 4px no-repeat, repeating-linear-gradient(90deg, #b9b0a4 0 1ch, transparent 1ch calc(1ch + .5em)) .7em calc(100% - .28em) / calc(6ch + 2.5em) 4px no-repeat #fff; } /* 次に入るマスを赤くする */
-  @media (max-width: 700px) { #friend-in { grid-template-columns: minmax(0, 1fr); } #match-make { gap: 12px; } #match-make button { padding-left: 14px; } #match-make i { opacity: .35; } }
+  @media (max-width: 700px) { #room-form > div { flex-wrap: wrap; } #room-code { flex-basis: 100%; } #room-form button { flex: 1; } #room-make { gap: 12px; } #room-make button { padding-left: 14px; } #room-make i { opacity: .35; } }
   #room-wait { text-align: center; margin-top: 14px; }
-  #room-time { font-variant-numeric: tabular-nums; font-size: min(1.75rem, 4.4vh); line-height: 1.4; } #room-hint { color: var(--soft); font-size: min(1.0625rem, 2.6vh); min-height: 1.6em; }
-  /* マッチ部屋の待ち画面：左が自分、右が相手。見つかるまで右は点線の「？」 */
-  #vs { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; border: 4px solid var(--ink); border-radius: 22px; background: linear-gradient(90deg, var(--yellow) 50%, #d4220f 50%); box-shadow: 0 6px 0 var(--ink); padding: min(26px, 3.2vh) 20px; margin-bottom: min(24px, 3vh); }
-  #vs > div { min-width: 0; display: grid; justify-items: center; gap: min(10px, 1.2vh); } #vs svg { display: block; width: min(140px, 20vh, 24vw); overflow: visible; }
-  #vs b { max-width: 100%; background: var(--ink); color: var(--white); border-radius: 999px; padding: .1em 1em; font-size: min(1.25rem, 3.2vh); line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  #vs > strong { display: grid; place-items: center; width: min(84px, 12vh, 16vw); aspect-ratio: 1; border: 4px solid var(--white); border-radius: 50%; background: var(--ink); color: var(--white); font-size: min(2rem, 4.8vh, 6vw); line-height: 1; rotate: -6deg; }
-  #vs:not(.found) .foe svg { animation: vs-wait 1.6s ease-in-out infinite; } @keyframes vs-wait { 50% { transform: translateY(-7px) rotate(3deg); } }
-  #vs.found .foe svg { animation: vs-in .35s cubic-bezier(.2, 1.5, .4, 1); } @keyframes vs-in { from { opacity: 0; transform: scale(.6); } }
-  #room-text { line-height: 1.5; } #vs.found ~ #room-text { min-height: calc(1.5em + min(1.75rem, 4.4vh) * 1.4 + min(1.0625rem, 2.6vh) * 1.6); } /* 見つかっても窓の高さを変えない */
-  @media (prefers-reduced-motion: reduce) { #vs .foe, #vs .foe svg { animation: none !important; } }
   /* 実績とオンライン対戦は、ふつうのダイアログより少し大きく出す */
   #titles { width: min(1040px, 94vw); padding: min(26px, 3vh) 32px; } #online { width: min(980px, 94vw); padding: min(26px, 2.2vh) 32px; }
   #titles h2, #online h2 { font-size: min(2.125rem, 5.2vh); } #titles-count { font-size: min(1.1875rem, 3vh); }
@@ -275,7 +267,7 @@
   #titles-list li.lock { background: #f1ebdf; border-style: dashed; border-color: #cbbfac; box-shadow: none; color: var(--soft); } #titles-list .lock i { background: var(--line); color: #5c5348; }
   @media (max-width: 860px) { #titles-list { grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); } #titles-list li { min-height: 0; } #titles-list svg { width: 68px; } #titles-list b { font-size: 1.1875rem; } #titles-list small { font-size: 1rem; } }
   #titles .close, #online button { font-size: min(1.3125rem, 3.2vh); }
-  #room-menu .note { font-size: min(.9375rem, 2.4vh); line-height: 1.4; } #friend-in button { font-size: min(1.125rem, 2.9vh); height: min(54px, 7.6vh); padding-block: 0; }
+  #room-menu .note { font-size: min(.9375rem, 2.4vh); line-height: 1.4; } #room-form button { padding-inline: 1.8em; font-size: min(1.125rem, 2.9vh); height: min(54px, 7.6vh); padding-block: 0; }
   #room-wait { font-size: min(1.375rem, 3.3vh); } #online .err { font-size: min(1.125rem, 2.8vh); } #online .err:empty { display: none; } #online .close { margin-top: min(16px, 1.8vh); padding-block: .4em; }
   /* 部屋：番号、いる人、始めるボタン */
   #room { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto; justify-items: center; gap: 1.6vh; padding: 2.4vh 24px 2vh; text-align: center; }
@@ -432,7 +424,7 @@
     <p>「爆打 メガ盛り」（このゲーム）を遊ぶ前に、読んでください。</p>
     <p>このゲームは、すべて自分の責任で遊んでください。</p>
     <p>このゲームを遊んだこと、オンライン対戦、結果の共有などがきっかけで、ほかの人との問題・もめごと・けんか、そのほかどんなトラブルや損害が起きても、開発者は責任を負いません。開発者に責任を押しつけず、当事者どうしで解決してください。</p>
-    <p>オンライン対戦では、部屋にいる人に名前が伝わります。本名や住所など、知られたくないことは名前にしないでください。「マッチ部屋」では、知らない人とつながります。ブラウザどうしが直接つながるので、名前のほかにIPアドレス（ネット上の住所のような番号）も、調べれば相手にわかることがあります。</p>
+    <p>オンライン対戦では、部屋にいる人に名前が伝わります。本名や住所など、知られたくないことは名前にしないでください。ブラウザどうしが直接つながるので、名前のほかにIPアドレス（ネット上の住所のような番号）も、調べれば相手にわかることがあります。</p>
     <p>記録やコインは、遊んでいるブラウザの中に保存されます。ブラウザの「Cookieとサイトデータ」（閲覧データ）を削除すると、記録やコインはすべて消えます。シークレットモード（プライベートモード）で遊んだときも、閉じると消えます。ほかのパソコンやブラウザには引きつげません。「キャッシュ」だけを削除したときは消えません。記録が消えたり遊べなくなったりしても、開発者は責任を負いません。</p>
     <p>このゲームの中身は、予告なく変わったり、終わったりすることがあります。</p>
   </div>
@@ -452,24 +444,18 @@
 <dialog id="online" aria-labelledby="h-online">
   <h2 id="h-online">オンライン対戦</h2>
   <div id="room-menu">
-    <section id="match-box">
-      <h3>マッチ部屋</h3>
-      <p>世界中のだれかと1対1。同じモードを選んだ人とだけ当たります。</p>
-      <div id="match-make"><button data-long=""><i data-art="sixty"></i><strong>単語</strong><em>60秒</em></button><button data-long="1"><i data-art="long"></i><strong>長文</strong><em>120秒</em></button></div>
+    <section id="make-box">
+      <h3>部屋を作る</h3>
+      <p>部屋番号を友だちに教えて集まります。50人まで遊べます。</p>
+      <div id="room-make"><button data-long=""><i data-art="sixty"></i><strong>単語</strong><em>60秒</em></button><button data-long="1"><i data-art="long"></i><strong>長文</strong><em>120秒</em></button></div>
     </section>
-    <section id="friend-box">
-      <h3>友だちと遊ぶ</h3>
-      <p>部屋番号を教えて集まります。50人まで遊べます。</p>
-      <div id="friend-in">
-        <div id="room-make"><span class="cap">部屋を作る</span><div><button class="sub" data-long="">単語 60秒</button><button class="sub" data-long="1">長文 120秒</button></div></div>
-        <form id="room-form"><label class="cap" for="room-code">友だちの部屋番号（英数字6文字）</label><div><input type="text" id="room-code" inputmode="email" aria-readonly="false" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="room-err"><button>入る</button></div></form>
-      </div>
+    <section id="join-box">
+      <h3>友だちの部屋に入る</h3>
+      <form id="room-form"><label class="cap" for="room-code">部屋番号（英数字6文字）</label><div><input type="text" id="room-code" inputmode="email" aria-readonly="false" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="room-err"><button>入る</button></div></form>
     </section>
-    <p class="note">相手には、名前「<span id="room-me"></span>」が伝わります。マッチ部屋は知らない人とつながるので、本名は使わないでください。</p>
+    <p class="note">相手には、名前「<span id="room-me"></span>」が伝わります。</p>
   </div>
-  <div id="room-wait" hidden>
-    <div id="vs" aria-hidden="true" hidden><div><i id="vs-mine"></i><b id="vs-me"></b></div><strong>VS</strong><div class="foe"><i id="vs-face"></i><b id="vs-foe"></b></div></div>
-    <p id="room-text" role="status"></p><p id="room-time" aria-hidden="true" hidden></p><p id="room-hint" role="status" hidden></p></div>
+  <div id="room-wait" hidden><p id="room-text" role="status"></p></div>
   <p class="err" id="room-err" role="alert"></p>
   <button class="close sub">やめる</button>
 </dialog>
@@ -580,9 +566,6 @@ const L = 'stroke="#17120e" stroke-width="7" stroke-linejoin="round" stroke-line
 const svg = inner => `<svg viewBox="0 0 200 200" aria-hidden="true">${inner}</svg>`;
 // オンライン対戦の絵に使う顔。自分は黒、相手は赤の爆弾
 const face = color => `<circle cx="96" cy="116" r="76" fill="${color}"/><path d="M146 58L164 36L186 30" fill="none" ${L}/><path d="M190 10V2M196 30H204" stroke="#e5261a" stroke-width="7" stroke-linecap="round"/><circle cx="72" cy="108" r="13" fill="#fffaf0"/><circle cx="122" cy="108" r="13" fill="#fffaf0"/><path d="M72 140Q97 160 122 140" fill="none" stroke="#fffaf0" stroke-width="8" stroke-linecap="round"/>`;
-// マッチ部屋の対戦カードに出す顔。相手が見つかるまでは「？」
-const faceArt = color => svg(`<circle cx="96" cy="116" r="85" fill="#fffaf0"/>${face(color)}`);
-const GUEST = '<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="96" cy="116" r="76" fill="#17120e" fill-opacity=".18" stroke="#fffaf0" stroke-width="7" stroke-dasharray="20 14" stroke-linecap="round"/><text x="96" y="146" font-size="84" text-anchor="middle" fill="#fffaf0">?</text></svg>';
 // タイトルの爆弾の中に出す絵
 const ART = {
   sixty: `<circle cx="100" cy="106" r="82" fill="#fffaf0"/><path d="M100 106V24A82 82 0 1 1 29 147Z" fill="#e5261a"/><path d="M100 36V50M170 106H156M100 176V162M30 106H44" stroke="#17120e" stroke-width="8" stroke-linecap="round"/><path d="M100 106V52M100 106L62 128" stroke="#17120e" stroke-width="10" stroke-linecap="round"/><circle cx="100" cy="106" r="9" fill="#17120e"/><path d="M86 8H114" stroke="#fffaf0" stroke-width="13" stroke-linecap="round"/>`,
@@ -1058,7 +1041,7 @@ function start(id) {
   advance(); showWord(); renderScore(); renderBomb(); initGauge();
   $('ghost').hidden = !ghostOn(); $('ghost').textContent = '自己ベストとの差 ±0';
   if (id === 'online') {
-    G.rand = seeded(net.seed); bag = []; nxt = null; advance(); G.me = net.me; G.over = false; G.match = !!net.match;
+    G.rand = seeded(net.seed); bag = []; nxt = null; advance(); G.me = net.me; G.over = false;
     G.players = new Map(net.ps.map(([pid, name]) => [pid, { name, n: 0, end: false, left: false }]));
     const many = G.players.size > 2, u = G.mode.unit;
     $('arena').innerHTML = `<div id="race" class="${many ? 'three' : ''}"><div><span>あなた</span><p><b id="n-me">0</b>${u}</p></div>${many ? `<div><span>順位</span><p><b id="n-rank">1</b>位<small>／${G.players.size}人</small></p></div>` : ''}<div><span id="foe-name"></span><p><b id="n-foe">0</b>${u}</p></div></div>`;
@@ -1101,7 +1084,7 @@ function renderRace() {
   bump('n-me', G.count);
   if (G.players.size === 2) { const foe = [...G.players].find(([id]) => id !== G.me)[1]; $('foe-name').textContent = foe.name + (foe.left ? '（抜けました）' : ''); bump('n-foe', foe.n); }
   else { bump('n-rank', place(list, me)); $('foe-name').textContent = top ? `${place(list, top)}位 ${top.name}` : 'みんな抜けました'; bump('n-foe', top ? top.n : 0); }
-  if (G.hostGone) $('foe-name').textContent = G.match ? '相手が抜けました' : '部屋主が抜けました';
+  if (G.hostGone) $('foe-name').textContent = '部屋主が抜けました';
 }
 const mult = () => 1 + Math.min(20, G.combo / 10 | 0) * .1; // ノーミス10文字ごとに1割増し、最大3倍
 const press = () => { if (opt.shake) for (const id of ['plate', 'words']) $(id).animate(id === 'plate' ? [{ translate: '0 9px', boxShadow: '0 3px 0 #17120e' }, { translate: '0 0' }] : [{ translate: '0 9px' }, { translate: '0 0' }], 110); };
@@ -1202,7 +1185,7 @@ function result() {
   let coins = Math.floor(G.points / 100) + G.golds * 3 + (won ? 20 : 0); save.xp += G.chars + G.count * 5;
   const up = level().l - lv0; if (up > 0) { coins += up * 50; news.push(`レベル${level().l}に上がった（+${up * 50}）`); }
   if (versus) best = `あなた ${G.count}${G.mode.unit}　${many ? place(list, other) + '位 ' : ''}${other.name} ${other.n}${G.mode.unit}`;
-  else if (id === 'online') best = G.match ? '相手が途中で抜けました' : G.hostGone ? '部屋主が途中で抜けました' : 'ほかの人がみんな途中で抜けました';
+  else if (id === 'online') best = G.hostGone ? '部屋主が途中で抜けました' : 'ほかの人がみんな途中で抜けました';
   if (id === 'sixty') {
     const got = TITLES.filter(t => G.count >= t.need).pop(), next = TITLES.find(t => G.count < t.need), isNew = got && !save.titles.includes(got.id);
     if (isNew) { save.titles.push(got.id); coins += 30; }
@@ -1241,7 +1224,7 @@ function fillDetail() {
 }
 function toTitle() { runId++; finale = []; G.wait = false; closeNet(); clearMarks(); renderTitle(); show('title'); }
 // 対戦の途中でやめたときは、部屋にもどる
-function quit() { persist(); if (G.mode.id === 'online' && net?.inRoom && !net.match) { G.players.get(G.me).left = true; report(); enterRoom(); } else toTitle(); }
+function quit() { persist(); if (G.mode.id === 'online' && net?.inRoom) { G.players.get(G.me).left = true; report(); enterRoom(); } else toTitle(); }
 
 function renderBomb() {
   const s = String(Math.max(0, Math.ceil(remain())));
@@ -1381,7 +1364,6 @@ function renderPick() {
 // メニューのボタンの絵と、オンラインのカードの絵
 const ICONS = { shop: 'M5 8H19L20 21H4ZM8.5 8V6.5a3.5 3.5 0 0 1 7 0V8', titles: 'M18 15a6 6 0 1 1-12 0a6 6 0 1 1 12 0M8.5 9.5L5.5 2.5M15.5 9.5L18.5 2.5', settings: 'M3 7H8M13 7H21M3 17H12M17 17H21M13 7a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0M17 17a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0', full: 'M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15', users: 'M16 8a4 4 0 1 1-8 0a4 4 0 1 1 8 0M4 21c0-5 4-7 8-7s8 2 8 7' };
 for (const b of document.querySelectorAll('#menu button')) b.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[b.dataset.open || (b.id === 'full' ? 'full' : 'users')]}"/></svg>`);
-$('vs-mine').innerHTML = faceArt('#17120e');
 for (const el of document.querySelectorAll('[data-art]')) el.innerHTML = svg(ART[el.dataset.art]);
 $('modes').onclick = e => { const b = e.target.closest('button'); if (b) { select(b.dataset.mode); begin(save.mode); } };
 for (const type of ['pointermove', 'focusin']) $('modes').addEventListener(type, e => { const b = e.target.closest('button'); if (b) select(b.dataset.mode); });
@@ -1421,8 +1403,7 @@ for (const d of document.querySelectorAll('dialog')) {
 /* ========== オンライン対戦 ==========
    部屋を作った人（部屋主）のブラウザに、ほかの人がそれぞれ直接つながる（WebRTC）。最初の待ち合わせだけ、無料の公開サーバー PeerJS を使う。
    部屋番号がそのまま待ち合わせの名前になるので、番号を知っている人だけが入れる。部屋主は待ち合わせを開けたままにするので、部屋にいる間はいつでも入れる。
-   部屋主がみんなの名前と語数をまとめて、全員に配る。部屋主が「始める」を押すと、そのとき部屋の画面にいる人だけで、同じ「たね」の問題を始める
-   マッチ部屋（知らない人との1対1）は、モードごとに決まった待ち合わせの名前を使う。先に来た人がその名前で待ち、あとから来た人がそこへつなぐ。決まったら名前を空けて、次の人が使えるようにする */
+   部屋主がみんなの名前と語数をまとめて、全員に配る。部屋主が「始める」を押すと、そのとき部屋の画面にいる人だけで、同じ「たね」の問題を始める */
 const BROKER = 'wss://0.peerjs.com/peerjs?key=peerjs&version=1.5.4', ROOM = 'bakuda-room-', MAX = 50;
 const ICE = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478'], username: 'peerjs', credential: 'peerjsp' }];
 const ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ', DIGIT = '23456789'; // 見まちがえやすい O と 0、I と L と 1 は使わない
@@ -1451,21 +1432,16 @@ function connect(code, host, long = false) {
 }
 // 待ち合わせのサーバー。部屋主はずっと開けておき、ほかの人は部屋主とつながったら閉じる
 function openWs(n) {
-  const ws = n.ws = new WebSocket(`${BROKER}&id=${n.host ? spot(n) : 'bakuda-guest-' + word(16)}&token=${word(12)}`);
+  const ws = n.ws = new WebSocket(`${BROKER}&id=${n.host ? ROOM + n.code : 'bakuda-guest-' + word(16)}&token=${word(12)}`);
   ws.onclose = () => {
     if (net !== n || n.ws !== ws) return;
-    if (n.match) { if (++hunt.fails < 4) seekLater(n, n.slot, 1500); else roomErr('待ち合わせのサーバーとつながりません。ネットを確かめて、もう一度やってみてください'); }
-    else if (n.inRoom) n.retry = setTimeout(() => { if (net === n) openWs(n); }, 3000); // 部屋はそのまま、入口だけ開け直す
+    if (n.inRoom) n.retry = setTimeout(() => { if (net === n) openWs(n); }, 3000); // 部屋はそのまま、入口だけ開け直す
     else roomErr('待ち合わせのサーバーとつながりません。ネットを確かめて、もう一度やってみてください');
   };
   ws.onmessage = e => {
     if (net !== n || n.ws !== ws) return; let d; try { d = JSON.parse(e.data); } catch { return; }
     const p = n.peers.get(d.src);
-    if (n.match && d.type === 'OPEN') { hunt.fails = 0; if (!n.host) call(n, spot(n)); }
-    else if (n.match && d.type === 'ID-TAKEN') seek(n.slot, !n.host); // もう待っている人がいるので、その人につなぐ
-    else if (n.match && (d.type === 'EXPIRE' || d.type === 'LEAVE')) { if (!n.host && !n.welcomed) seekLater(n, n.slot, 200 + Math.random() * 800); } // 待っていた人が、もうほかの人と決まっていた
-    else if (n.match && d.type === 'OFFER' && n.peers.size >= 8) return;
-    else if (d.type === 'OPEN') { if (!n.host) call(n, ROOM + n.code); else if (!n.inRoom) { clearTimeout(n.limit); enterRoom(); } }
+    if (d.type === 'OPEN') { if (!n.host) call(n, ROOM + n.code); else if (!n.inRoom) { clearTimeout(n.limit); enterRoom(); } }
     else if (d.type === 'ID-TAKEN') { if (n.host && !n.inRoom) { n.ws = null; ws.close(); n.code = newCode(); openWs(n); } } // 同じ番号の部屋があったら番号を変える
     else if (d.type === 'EXPIRE') { if (!n.host) roomErr('その番号の部屋は見つかりませんでした'); }
     else if (d.type === 'OFFER' && n.host && !p && typeof d.src === 'string' && n.peers.size < MAX + 10) answer(n, d.src, d.payload);
@@ -1491,14 +1467,14 @@ function call(n, key) {
 }
 function answer(n, key, payload) {
   const p = newPeer(n, key); p.cid = payload?.connectionId; p.pc.ondatachannel = e => wire(p, e.channel);
-  setTimeout(() => { if (!p.ch || (n.match && p.id < 0)) drop(p); }, n.match ? 12000 : 18000);
+  setTimeout(() => { if (!p.ch) drop(p); }, 18000);
   chain(p, async () => { await describe(p, payload?.sdp); await p.pc.setLocalDescription(); signal(p, 'ANSWER', { sdp: p.pc.localDescription }); });
 }
 function wire(p, ch) {
   ch.onopen = () => {
     const n = p.n; if (net !== n || n.peers.get(p.key) !== p) return ch.close();
     p.ch = ch; p.last = performance.now();
-    if (!n.host) { const ws = n.ws; n.ws = null; ws?.close(); send(p, { t: 'hello', name: userName(), edition: EDITION, mark: n.match ? mark(word(8)) : undefined }); } // つながったら待ち合わせのサーバーはもう使わない
+    if (!n.host) { const ws = n.ws; n.ws = null; ws?.close(); send(p, { t: 'hello', name: userName(), edition: EDITION }); } // つながったら待ち合わせのサーバーはもう使わない
   };
   ch.onclose = () => drop(p);
   ch.onmessage = e => {
@@ -1521,12 +1497,10 @@ function drop(p) {
   n.peers.delete(p.key); p.ch?.close(); p.pc.close();
   if (!n.host) return hostLost(n);
   if (p.id < 0) return;
-  if (n.match && !n.inRoom) return seek(0); // 始まる前に相手がいなくなったので、探し直す
   const g = online() && G.players.get(p.id); if (g && !g.end) { g.left = true; n.dirty = true; if (phase === 'play') renderRace(); }
   roster(n);
 }
 function hostLost(n) {
-  if (n.match && !n.inRoom) return seekLater(n, n.welcomed ? 0 : n.slot + 1, 300);
   if (!n.welcomed) return roomErr('部屋とつながりませんでした。ネットの種類によっては、つながらないことがあります');
   closeNet();
   if (phase === 'ready' || phase === 'play' || phase === 'blast') { G.hostGone = true; if (phase !== 'blast') renderRace(); } // 打っている途中なら最後まで続けられる
@@ -1535,7 +1509,6 @@ function hostLost(n) {
 }
 // 部屋主が受け取ったもの
 function hostGet(n, p, d) {
-  if (n.match && d.t === 'hello' && p.id < 0) return matched(n, p, d);
   if (d.t === 'hello' && p.id < 0) {
     if (d.edition !== EDITION) return send(p, { t: 'no', why: 'old' });
     if (n.list.length >= MAX) return send(p, { t: 'no', why: 'full' });
@@ -1551,13 +1524,6 @@ function hostGet(n, p, d) {
 }
 // 部屋主以外が受け取ったもの
 function guestGet(n, p, d) {
-  if (n.match && !n.inRoom) {
-    if (d.t === 'no') seekLater(n, n.slot + (d.why === 'self' ? 1 : 0), 200 + Math.random() * 800); // 待っていたのが自分なら、次の名前で待つ
-    else if (d.t === 'you' && cleanName(d.foe) === userName()) seekLater(n, n.slot + 1, 300);
-    else if (d.t === 'you' && !n.welcomed && Number.isInteger(d.id) && d.id > 0) { n.me = d.id; n.welcomed = true; found(cleanName(d.foe)); clearTimeout(n.limit); n.limit = setTimeout(() => seekLater(n, 0, 0), 10000); }
-    else if (d.t === 'go' && n.welcomed && Array.isArray(d.ps) && d.ps.length === 2 && d.ps.some(x => x?.[0] === n.me) && d.ps.some(x => x?.[0] === 0)) { clearTimeout(n.limit); n.inRoom = true; play(n, d.seed >>> 0, d.ps); }
-    return;
-  }
   if (d.t === 'no') return roomErr(d.why === 'full' ? `部屋がいっぱいです（${MAX}人まで）` : '部屋主と単語の中身が違います。みんな同じ新しいファイルで開いてください');
   if (d.t === 'you' && !n.welcomed && Number.isInteger(d.id)) { n.me = d.id; n.long = d.long === true; n.welcomed = true; clearTimeout(n.limit); enterRoom(); }
   else if (!n.welcomed) return;
@@ -1608,78 +1574,20 @@ function play(n, seed, ps) {
   for (const d of document.querySelectorAll('dialog[open]')) d.close();
   start('online');
 }
-/* マッチ部屋。hunt は探し始めた時刻と、サーバーに続けてつながらなかった回数。
-   待っている人とネットの都合でつながらないこともあるので、待ち合わせの名前は SLOTS 個あり、だめなら次の名前へ進む。
-   2個目からの名前で待つのは少しの間だけで、また最初の名前から探し直す（別々の名前で待ち続けて、すれ違わないように） */
-const SLOTS = 3;
-let hunt = null;
-const spot = n => n.match ? `bakuda-match-${n.long ? 'long' : 'word'}-${EDITION.toString(36)}-${n.slot}` : ROOM + n.code; // モードと単語の版が同じ人だけが、同じ名前になる
-function match(long) {
-  $('room-err').textContent = '';
-  if (!window.RTCPeerConnection) return roomErr('このブラウザではオンライン対戦ができません');
-  initAudio(); hunt = { long, at: performance.now(), fails: 0 }; seek(0);
-}
-// host が true なら自分が待つ側になってみる。もう待っている人がいたら、false でその人につなぐ
-function seek(slot, host = true) {
-  closeNet(); slot %= SLOTS; foeFace('');
-  const n = net = { match: true, code: '', host, long: hunt.long, slot, me: host ? 0 : -1, seq: 0, peers: new Map(), list: [], st: '' };
-  showRoom(`${n.long ? '長文（120秒）' : '単語（60秒）'}の相手を探しています`); huntTime();
-  if (!host) n.limit = setTimeout(() => seekLater(n, slot + 1, 0), 12000);
-  else if (slot) (function rest() { n.limit = setTimeout(() => n.peers.size ? rest() : seekLater(n, 0, 0), 8000 + Math.random() * 6000); })();
-  n.beat = setInterval(() => beat(n), 2000);
-  openWs(n);
-}
-function seekLater(n, slot, ms) {
-  if (net !== n) return; closeNet();
-  net = { match: true, peers: new Map(), list: [], retry: setTimeout(() => seek(slot), ms) };
-}
-// 自分どうし（同じユーザーを2つのタブで開いたときなど）は当てない。ユーザーの番号はそのまま送らず、毎回ちがう印に変えて送る。別の場所で開いた自分も分かるように、同じ名前の人とも当てない
-const mark = salt => [salt, [...salt + uid].reduce((h, c) => Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0, 2166136261)];
-const isMe = d => cleanName(d.name) === userName() || (Array.isArray(d.mark) && typeof d.mark[0] === 'string' && d.mark[0].length < 20 && mark(d.mark[0])[1] === d.mark[1]);
-// 待っている側：最初にあいさつが届いた人に決める。ほかの人には、ほかを探してもらう
-function matched(n, p, d) {
-  if (isMe(d)) return send(p, { t: 'no', why: 'self' }); // 自分は断って、そのまま待ち続ける
-  if (d.edition !== EDITION || n.list.length) return send(p, { t: 'no' });
-  p.id = ++n.seq; p.name = cleanName(d.name) || 'だれか'; p.st = 'room';
-  for (const o of [...n.peers.values()]) if (o !== p) {
-    if (n.ws?.readyState === 1) n.ws.send(JSON.stringify({ type: 'LEAVE', dst: o.key }));
-    send(o, { t: 'no' }); n.peers.delete(o.key); setTimeout(() => { o.ch?.close(); o.pc.close(); }, 500);
-  }
-  clearTimeout(n.limit); const ws = n.ws; n.ws = null; ws?.close(); // 名前を空ける
-  send(p, { t: 'you', id: p.id, foe: userName() }); roster(n); found(p.name);
-  n.limit = setTimeout(() => {
-    if (net !== n || n.peers.get(p.key) !== p) return;
-    const seed = crypto.getRandomValues(new Uint32Array(1))[0], ps = n.list.map(x => [x.id, x.name]);
-    n.inRoom = true; send(p, { t: 'go', seed, ps }); play(n, seed, ps);
-  }, 2500);
-}
-// 対戦カードの右側。名前がないうちは「？」。探し直すたびに描き直すと動きがとぶので、変わるときだけ描く
-function foeFace(name) { const c = $('vs').classList; if (name || c.contains('found') || !$('vs-face').innerHTML) $('vs-face').innerHTML = name ? faceArt('#e5261a') : GUEST; c.toggle('found', !!name); $('vs-foe').textContent = name || '？？？'; }
-function found(name) { foeFace(name || 'だれか'); $('room-text').textContent = ''; huntTime(); jingle([72, 79, 84]); } // 文字は出さず、右側が相手の顔と名前に変わるだけ
-// 探している時間。長くかかるときは、人がいないことを伝える
-function huntTime() {
-  const on = !!net?.match && !net.inRoom && !net.welcomed && !net.list.length; $('room-time').hidden = $('room-hint').hidden = !on; if (!on) return;
-  const s = (performance.now() - hunt.at) / 1000 | 0, hint = s < 20 ? '' : '同じモードで待っている人が、いまはいないようです。このまま待つと、だれか来たときに始まります';
-  $('room-time').textContent = `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`; if ($('room-hint').textContent !== hint) $('room-hint').textContent = hint;
-}
-setInterval(huntTime, 500);
-$('match-make').onclick = e => { const b = e.target.closest('button'); if (b) match(!!b.dataset.long); };
-
-// 結果のあとは部屋にもどる。部屋がなくなっていたら、部屋を選び直す。マッチ部屋では、同じモードで次の相手を探す
+// 結果のあとは部屋にもどる。部屋がなくなっていたら、部屋を選び直す
 function again() {
   if (G.mode.id !== 'online') return start(G.mode.id);
-  if (G.match) { const long = !!G.mode.long; toTitle(); openDlg('online'); return match(long); }
   if (net?.inRoom) return enterRoom();
   toTitle(); openDlg('online');
 }
 function renderAgain() {
   const on = G.mode.id === 'online';
-  $('again').textContent = !on ? 'もう一度（Enter）' : G.match ? '次の相手を探す（Enter）' : net ? '部屋にもどる（Enter）' : '部屋を選び直す（Enter）';
-  if (on && !G.match) $('copied').textContent = net ? '' : '部屋がなくなりました';
+  $('again').textContent = !on ? 'もう一度（Enter）' : net ? '部屋にもどる（Enter）' : '部屋を選び直す（Enter）';
+  if (on) $('copied').textContent = net ? '' : '部屋がなくなりました';
 }
-function fillOnline() { showRoom(); $('room-err').textContent = ''; setCode(''); $('room-me').textContent = $('vs-me').textContent = userName(); }
+function fillOnline() { showRoom(); $('room-err').textContent = ''; setCode(''); $('room-me').textContent = userName(); }
 // text があればつないでいる途中の画面、なければ部屋を選ぶ画面
-function showRoom(text = '') { $('room-menu').hidden = !!text; $('room-wait').hidden = !text; $('room-text').textContent = text; $('vs').hidden = !net?.match; huntTime(); }
+function showRoom(text = '') { $('room-menu').hidden = !!text; $('room-wait').hidden = !text; $('room-text').textContent = text; }
 function roomErr(msg) { closeNet(); if (!$('online').open) return; showRoom(); $('room-err').textContent = msg; }
 $('room-make').onclick = e => { const b = e.target.closest('button'); if (b) connect(newCode(), true, !!b.dataset.long); };
 // 部屋番号の欄：日本語入力がオンでも、必ず半角の英数字で入るようにする。
