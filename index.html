@@ -258,6 +258,10 @@
   #room-make button:hover { translate: 0 -4px; } #room-make button:active { transform: translateY(8px); box-shadow: 0 2px 0 var(--ink); }
   #room-make strong { display: block; position: relative; -webkit-text-stroke: .2em var(--ink); paint-order: stroke fill; font-size: min(3.25rem, 7.6vh, 6.6vw); line-height: 1.1; } #room-make em { display: inline-block; position: relative; margin-top: min(8px, 1vh); background: var(--ink); color: var(--white); border-radius: 999px; padding: .1em .9em; font-style: normal; font-size: min(1.25rem, 3.1vh); }
   #room-make i { position: absolute; right: 14px; top: 50%; width: min(150px, 18vh, 16vw); translate: 0 -50%; transition: rotate .2s, scale .2s; } #room-make svg { display: block; width: 100%; overflow: visible; } #room-make button:is(:hover, :focus-visible) i { rotate: 10deg; scale: 1.1; }
+  /* 3枚目は「自作」。せまい画面では下の段に横長で置く */
+  #room-make { grid-template-columns: repeat(3, minmax(0, 1fr)); } #room-make i { width: min(116px, 16vh); } #room-make button:last-child { background: var(--yellow); } #room-make button:last-child em { background: var(--ink); color: var(--white); } #room-make button:last-child i { background: var(--ink); border-radius: 26%; padding: 10px; }
+  @media (max-width: 900px) { #room-make { grid-template-columns: repeat(2, minmax(0, 1fr)); } #room-make button:last-child { grid-column: 1 / -1; height: min(112px, 17vh); } #room-make button:last-child i { width: min(84px, 12vh); opacity: 1; } }
+  dialog#pickwork { width: min(680px, 94vw); } #pick-list { display: grid; gap: 10px; margin-top: 12px; } #pick-list button { display: flex; align-items: center; justify-content: space-between; gap: 14px; text-align: left; background: #fff; color: var(--ink); border-radius: 18px; } #pick-list button:not(:disabled):hover { background: #ffe27a; } #pick-list b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.1875rem; } #pick-list small { flex: none; font-size: .9375rem; }
   #join-box { border: 5px solid var(--ink); border-radius: 22px; padding: min(14px, 1.7vh) 20px min(18px, 2.2vh); }
   #room-form .cap { display: block; font-size: min(1rem, 2.5vh); margin: min(8px, 1vh) 0 6px; } #room-form > div { display: flex; gap: 12px; }
   /* 番号の欄は、6つのマスに1文字ずつ入って見えるようにする */
@@ -324,7 +328,7 @@
   #wk-list { list-style: none; padding: 0; display: grid; gap: 10px; } #wk-list li { display: flex; align-items: center; gap: 10px; border: 4px solid var(--ink); border-radius: 18px; background: #fff; padding: 8px 12px 10px 16px; }
   #wk-list div { flex: 1; min-width: 0; } #wk-list b { display: block; font-size: 1.1875rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #wk-list small { font-size: .9375rem; color: var(--soft); } #wk-list button { flex: none; padding-inline: .9em; }
   /* IDを見せる画面 */
-  dialog#workid { width: min(640px, 94vw); } #wk-code { display: block; width: 100%; height: min(150px, 22vh); resize: none; border: 5px solid var(--ink); border-radius: 18px; background: #fff; color: var(--ink); padding: 12px 14px; font: 700 1.0625rem/1.5 var(--mono); word-break: break-all; outline: none; user-select: text; }
+  dialog#workid { width: min(640px, 94vw); } #wk-code { display: block; border: 5px solid var(--ink); border-radius: 22px; background: #fff; padding: min(14px, 2vh) 0; text-align: center; font: 700 min(5rem, 14vh, 15vw)/1.15 var(--mono); letter-spacing: .12em; text-indent: .12em; user-select: all; cursor: text; } #wk-state:empty { display: none; } #wk-err.busy { color: var(--ink); }
   #workid p { margin-top: 10px; } #workid .go { display: block; margin: 14px auto 8px; }
   /* 作る画面：上に作品の名前、まん中にタイムライン、下に選んだ文字の欄 */
   dialog#maker { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; border: 0; border-radius: 0; padding: min(24px, 3vh) 32px min(28px, 3.4vh); } dialog#maker[open] { display: flex; flex-direction: column; } #maker > * { flex: none; } #mk-title { flex: 1 1 180px; background: #fff; }
@@ -508,7 +512,7 @@
     <p>「爆打 メガ盛り」（このゲーム）を遊ぶ前に、読んでください。</p>
     <p>このゲームは、すべて自分の責任で遊んでください。</p>
     <p>このゲームを遊んだこと、オンライン対戦、結果の共有などがきっかけで、ほかの人との問題・もめごと・けんか、そのほかどんなトラブルや損害が起きても、開発者は責任を負いません。開発者に責任を押しつけず、当事者どうしで解決してください。</p>
-    <p>オンライン対戦では、部屋にいる人に名前が伝わります。本名や住所など、知られたくないことは名前にしないでください。ブラウザどうしが直接つながるので、名前のほかにIPアドレス（ネット上の住所のような番号）も、調べれば相手にわかることがあります。</p>
+    <p>オンライン対戦では、部屋にいる人に名前が伝わります。本名や住所など、知られたくないことは名前にしないでください。ブラウザどうしが直接つながるので、名前のほかにIPアドレス（ネット上の住所のような番号）も、調べれば相手にわかることがあります。クリエイトで作品のIDを出したときも、IDを入れた人のブラウザと直接つながり、同じことが起きます。</p>
     <p>記録やコインは、遊んでいるブラウザの中に保存されます。ブラウザの「Cookieとサイトデータ」（閲覧データ）を削除すると、記録やコインはすべて消えます。シークレットモード（プライベートモード）で遊んだときも、閉じると消えます。ほかのパソコンやブラウザには引きつげません。「キャッシュ」だけを削除したときは消えません。記録が消えたり遊べなくなったりしても、開発者は責任を負いません。</p>
     <p>このゲームの中身は、予告なく変わったり、終わったりすることがあります。</p>
   </div>
@@ -530,7 +534,7 @@
     <section id="make-box">
       <h3>部屋を作る</h3>
       <p>部屋番号を友だちに教えて集まります。50人まで遊べます。</p>
-      <div id="room-make"><button data-long="" autofocus><i data-art="sixty"></i><strong>単語</strong><em>60秒</em></button><button data-long="1"><i data-art="long"></i><strong>長文</strong><em>120秒</em></button></div>
+      <div id="room-make"><button data-long="" autofocus><i data-art="sixty"></i><strong>単語</strong><em>60秒</em></button><button data-long="1"><i data-art="long"></i><strong>長文</strong><em>120秒</em></button><button data-work="1"><i data-art="create"></i><strong>自作</strong><em>早い者勝ち</em></button></div>
     </section>
     <section id="join-box" class="ray y">
       <h3>友だちの部屋に入る</h3>
@@ -540,6 +544,13 @@
   </div>
   <div id="room-wait" class="ray y" hidden><p id="room-text" role="status"></p></div>
   <p class="err" id="room-err" role="alert"></p>
+</dialog>
+
+<!-- オンライン対戦で使う、自分の作品を選ぶ画面。オンライン対戦の画面の上に重ねて出す -->
+<dialog id="pickwork" aria-labelledby="h-pickwork">
+  <div class="pop-head"><h2 id="h-pickwork">どれで対戦する？</h2><button class="close sub small">もどる</button></div>
+  <p>作った順に文字が出ます。先に最後まで打ち切った人の勝ちです。</p>
+  <div id="pick-list"></div>
 </dialog>
 
 <dialog id="eigo" aria-labelledby="h-eigo">
@@ -556,17 +567,18 @@
 <!-- クリエイト：IDを見せる画面（workid）は、作る画面（maker）の上に重ねて出す -->
 <dialog id="workid" aria-labelledby="h-workid">
   <div class="pop-head"><h2 id="h-workid">作品のID</h2><button class="close sub small">閉じる</button></div>
-  <textarea id="wk-code" readonly aria-label="ID"></textarea>
+  <strong id="wk-code"></strong>
+  <p id="wk-state" role="status"></p>
   <button id="wk-copy" class="go ray r"><span>IDをコピー</span></button>
-  <p>このIDを友だちに送ります。受け取った人は、「クリエイト」の「IDで遊ぶ」に貼ると遊べます。作り直したら、IDも新しくなります。</p>
+  <p>友だちは、「クリエイト」の「IDで遊ぶ」にこの6文字を入れます。<strong>友だちが読み込むまで、このゲームを開いたままにしてください。</strong>一度読み込めば友だちのところに残るので、そのあとは閉じても遊べます。</p>
 </dialog>
 <dialog id="create" aria-labelledby="h-create">
   <div class="pop-head"><h2 id="h-create">クリエイト</h2><button class="close sub small">閉じる</button></div>
   <div id="wk-top">
     <button id="wk-new" autofocus>新しく作る</button>
-    <form id="wk-form" class="ray y"><label for="wk-id">IDで遊ぶ</label><div><input type="text" id="wk-id" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="IDを貼る" aria-describedby="wk-err"><button>遊ぶ</button></div><p class="err" id="wk-err" role="alert"></p></form>
+    <form id="wk-form" class="ray y"><label for="wk-id">IDで遊ぶ</label><div><input type="text" id="wk-id" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="英数字6文字" aria-describedby="wk-err"><button>遊ぶ</button></div><p class="err" id="wk-err" role="alert"></p></form>
   </div>
-  <h3>作ったもの</h3>
+  <h3>作品</h3>
   <ul id="wk-list"></ul>
 </dialog>
 <dialog id="maker" aria-labelledby="h-maker">
@@ -1212,10 +1224,11 @@ function draw() { // 全単語を一巡するまで同じ語は出ない
 }
 function advance() {
   if (G.clips) { cur = G.clips[G.at]; m = new Matcher(cur.reads); return; } // クリエイトは、置いてある順に出す
+  if (G.race) { cur = G.race[G.count]; nxt = G.race[G.count + 1]; m = new Matcher(cur.reads); return; } // 自作の対戦も順番どおり。打ち終わったらすぐ次を出す
   cur = nxt || draw(); nxt = draw(); m = new Matcher(cur.reads);
 }
 function nextText() {
-  if (!G.clips) return '次は ' + nxt.show;
+  if (!G.clips) return nxt ? '次は ' + nxt.show : 'これで最後';
   const c = G.clips[G.at + (G.live ? 1 : 0)]; return c ? '次は ' + c.show : 'このあとゴール';
 }
 function showWord() {
@@ -1235,7 +1248,7 @@ function renderWord() {
 function renderScore() {
   $('count').textContent = G.chars.toLocaleString();
   $('combo').textContent = G.combo.toLocaleString(); $('combo-box').hidden = !G.combo; $('miss').textContent = G.miss;
-  $('points').textContent = `${G.count}${G.mode.unit}　${G.points.toLocaleString()}点`;
+  $('points').textContent = `${G.count}${G.race ? '／' + G.race.length : ''}${G.mode.unit}　${G.points.toLocaleString()}点`;
 }
 function layout() {
   const word = phase === 'ready' || phase === 'play';
@@ -1254,14 +1267,15 @@ function begin(id) { if (id === 'online' || id === 'eigo' || id === 'create') op
 function start(id) {
   const from = phase === 'title' && $('hero').offsetWidth ? center($('hero')) : null;
   initAudio(); runId++; save.mode = id; persist();
-  G = { mode: id === 'online' && net?.long ? ONLINE_LONG : id === 'eigo' ? eigoMode() : id === 'create' ? wkMode() : modeOf(id), count: 0, chars: 0, miss: 0, combo: 0, maxCombo: 0, points: 0, win: 0, hits: [], done: [], bad: {}, from: 0, charge: 0, bonus: 0 };
+  G = { mode: id === 'online' && net?.stage ? stageMode(net.stage) : id === 'online' && net?.long ? ONLINE_LONG : id === 'eigo' ? eigoMode() : id === 'create' ? wkMode() : modeOf(id), count: 0, chars: 0, miss: 0, combo: 0, maxCombo: 0, points: 0, win: 0, hits: [], done: [], bad: {}, from: 0, charge: 0, bonus: 0, f: 0 };
+  G.race = G.mode.race; // 自作の対戦で出す文字の並び。G.f は最後まで打ち切るのにかかった時間（ミリ秒）で、打ち切るまでは 0
   if (G.mode.clips) Object.assign(G, { clips: G.mode.clips, at: 0, live: false }); $('clip-bar').hidden = true;
   bag = []; nxt = null; clearMarks(); pops = []; finale = []; show('ready'); song.pause(); song.currentTime = 0; fade = 0;
   advance(); showWord(); renderScore(); renderBomb(); initGauge();
   $('ghost').hidden = !ghostOn(); $('ghost').textContent = '自己ベストとの差 ±0';
   if (id === 'online') {
     G.rand = seeded(net.seed); bag = []; nxt = null; advance(); G.me = net.me; G.over = false;
-    G.players = new Map(net.ps.map(([pid, name]) => [pid, { name, n: 0, end: false, left: false }]));
+    G.players = new Map(net.ps.map(([pid, name]) => [pid, { name, n: 0, f: 0, end: false, left: false }]));
     const many = G.players.size > 2, u = 'キー';
     $('arena').innerHTML = `<div id="race" class="${many ? 'three' : ''}"><div><span>あなた</span><p><b id="n-me">0</b>${u}</p></div>${many ? `<div><span>順位</span><p><b id="n-rank">1</b>位<small>／${G.players.size}人</small></p></div>` : ''}<div><span id="foe-name"></span><p><b id="n-foe">0</b>${u}</p></div></div>`;
     setState('play'); renderRace(); countdown(); // 対戦は部屋主が始めたら、スペースを押さなくても3、2、1が始まる
@@ -1293,11 +1307,15 @@ function countdown() {
 function center(el) { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r.width, r.height]; }
 
 /* オンライン対戦：自分と、2人なら相手、3人からは順位とトップの人のキー数を出す。増えた数字は軽くはずむ */
-// 途中で抜けた人を除いて、キー数の多い順に並べる。place は同じキー数なら同じ順位
+// 自作の対戦では、先に打ち切った人が上。打ち切っていない人どうしはキー数でくらべる
+const inOrder = (a, b) => a.f && b.f ? a.f - b.f : a.f ? -1 : b.f ? 1 : b.n - a.n;
+const scoreOf = o => o.f ? (o.f / 1000).toFixed(2) + '秒で打ち切り' : o.n + 'キー';
+const raceWon = () => !!G.race && [...G.players.values()].some(p => p.f); // だれかが打ち切ったら、その回は全員終わり
+// 途中で抜けた人を除いて、成績のよい順に並べる。place は同じキー数なら同じ順位
 function standings() {
-  return [...G.players].filter(([id, p]) => id === G.me || !p.left).map(([id, p]) => ({ id, me: id === G.me, name: id === G.me ? 'あなた' : p.name, n: id === G.me ? G.chars : p.n })).sort((a, b) => b.n - a.n || b.me - a.me);
+  return [...G.players].filter(([id, p]) => id === G.me || !p.left).map(([id, p]) => ({ id, me: id === G.me, name: id === G.me ? 'あなた' : p.name, n: id === G.me ? G.chars : p.n, f: id === G.me ? G.f : p.f })).sort((a, b) => inOrder(a, b) || b.me - a.me);
 }
-const place = (list, x) => 1 + list.filter(o => o.n > x.n).length;
+const place = (list, x) => 1 + list.filter(o => inOrder(o, x) < 0).length;
 function renderRace() {
   const bump = (k, v) => { const el = $(k); if (!el || el.textContent === String(v)) return; el.textContent = v; el.animate([{ scale: 1.22 }, { scale: 1 }], 140); };
   const list = standings(), me = list.find(o => o.me), top = list.find(o => !o.me);
@@ -1370,7 +1388,7 @@ function wordDone() {
   const [cx, cy, w] = center($('w-show')), [px, py, pw, ph] = center($('plate'));
   blow(cur, m.typed, cx, cy, w, px, py, px + pw / 2 - 110, py - ph / 2 - 22);
   if (opt.marks) addMark();
-  if (G.clips) endClip(); else { advance(); showWord(); }
+  if (G.clips) endClip(); else if (G.race && G.count >= G.race.length) { G.f = Math.max(1, Math.round(elapsed() * 1000)); finish(); } else { advance(); showWord(); }
 }
 // クリエイト：時間になったら文字を出し、打ち終わるか時間が切れたら消す。文字と文字のあいだは何も打てない
 function endClip() { G.at++; G.live = false; G.wait = true; cover(''); $('clip-bar').hidden = true; $('next-text').textContent = nextText(); }
@@ -1388,10 +1406,10 @@ function runClips() {
 
 function finish() {
   if (phase !== 'play') return;
-  G.sec = G.mode.limit + G.bonus;
+  G.sec = G.race ? Math.max(1, +Math.min(G.mode.limit, elapsed()).toFixed(1)) : G.mode.limit + G.bonus;
   const [bx, by] = center($('bomb')), id = runId, words = G.done.map(d => d.show);
   show('blast');
-  if (G.mode.id === 'online') { G.over = true; report(); G.due = performance.now() + 7000; }
+  if (G.mode.id === 'online') { G.over = true; report(); if (net?.host) flushScores(); G.due = performance.now() + 7000; }
   boom(bx, by, 3.4); runFinale(words);
   if (words.length < 6) for (let i = 1; i <= 6; i++) setTimeout(() => { if (id === runId) boom(rnd(.12, .88) * W, rnd(.15, .85) * H, rnd(1.4, 2.6)); }, i * 130);
   setTimeout(() => wrapUp(id), words.length ? 2000 : 1150);
@@ -1405,7 +1423,7 @@ function wrapUp(id) {
 function result() {
   const id = G.mode.id, key = G.mode.key || id, list = id === 'online' ? standings() : [], me = list.find(o => o.me), versus = G.versus = list.length > 1 && !G.hostGone;
   const many = list.length > 2, at = versus ? place(list, me) : 0, other = list.find(o => !o.me);
-  G.list = list; G.place = at; G.win = !versus ? 0 : at > 1 ? -1 : list.filter(o => o.n === me.n).length > 1 ? 0 : 1; // 1位でも同じキー数の人がいれば引き分け
+  G.list = list; G.place = at; G.win = !versus ? 0 : at > 1 ? -1 : list.filter(o => !inOrder(o, me)).length > 1 ? 0 : 1; // 1位でも同じキー数の人がいれば引き分け
   if (id === 'online') setState('result');
   const won = G.win > 0, before = save.keys[key] || 0, news = [], lv0 = level().l, better = G.chars > before;
   let award = '', best = better ? '自己ベスト更新' : `自己ベスト ${before}キー`;
@@ -1414,7 +1432,7 @@ function result() {
   if (versus) jingle(won ? [72, 76, 79, 84, 79, 84, 88] : many && at <= 3 ? [72, 76, 79, 84] : [64, 60, 55, 48], won ? .1 : .13);
   let coins = Math.floor(G.points / 100) + (won ? 20 : 0); save.xp += G.chars + G.count * 5;
   const up = level().l - lv0; if (up > 0) { coins += up * 50; news.push(`レベル${level().l}に上がった（+${up * 50}）`); }
-  if (versus) best = `あなた ${G.chars}キー　${many ? place(list, other) + '位 ' : ''}${other.name} ${other.n}キー`;
+  if (versus) best = `あなた ${scoreOf(me)}　${many ? place(list, other) + '位 ' : ''}${other.name} ${scoreOf(other)}`;
   else if (id === 'online') best = G.hostGone ? '部屋主が途中で抜けました' : 'ほかの人がみんな途中で抜けました';
   if (id === 'sixty') {
     const got = TITLES.filter(t => G.chars >= t.need).pop(), next = TITLES.find(t => G.chars < t.need), isNew = got && !save.titles.includes(got.id);
@@ -1452,7 +1470,7 @@ function fillDetail() {
   rows.push(['間違えたキー', bad || 'なし']);
   if (G.versus) { // 対戦では順位を出す。自分が上の5人に入っていなければ、最後に自分を足す
     const list = G.list.slice(0, 5); if (!list.some(o => o.me)) list[4] = G.list.find(o => o.me);
-    rows.length = 0; for (const o of list) rows.push([place(G.list, o) + '位', `${esc(o.name)}　${o.n}キー`]);
+    rows.length = 0; for (const o of list) rows.push([place(G.list, o) + '位', `${esc(o.name)}　${scoreOf(o)}`]);
   }
   $('facts').innerHTML = rows.map(([k, t]) => `<li><span>${k}</span><b>${t}</b></li>`).join('');
 }
@@ -1477,7 +1495,7 @@ function tick() {
     if ($('ghost').textContent !== s) $('ghost').textContent = s;
   }
   if (G.clips) runClips();
-  if (remain() <= 0) finish();
+  if (remain() <= 0 || raceWon()) finish();
 }
 
 /* ========== キー入力 ========== */
@@ -1566,7 +1584,7 @@ function pickUser(b) { Object.assign(opt, tidyOpt(store.get('settings:' + (b.dat
 function enterUser(id, from) {
   const u = loadUsers(); u.last = id; store.set('users', u);
   uid = id; save = tidy(store.get('save:' + id)); Object.assign(opt, tidyOpt(store.get('settings:' + id)));
-  initAudio(); drawMarks(); toTitle(); applySettings();
+  initAudio(); drawMarks(); toTitle(); applySettings(); openStalls();
   if (from) { fxFront(900); boom(from[0], from[1], 2.4); }
 }
 $('user-list').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'new-user') openDlg('newuser'); else enterUser(b.dataset.id, center(b.querySelector('svg'))); };
@@ -1625,7 +1643,7 @@ $('copy').onclick = async () => {
 };
 
 /* ========== ダイアログ ========== */
-const FILL = { online: fillOnline, eigo: fillEigo, create: fillCreate, maker: fillMaker, bests: fillBests, shop: fillShop, titles: fillTitles, settings: fillSettings, newuser() { $('new-face').innerHTML = userBomb(0); $('new-name').value = $('new-err').textContent = ''; } };
+const FILL = { online: fillOnline, eigo: fillEigo, create: fillCreate, maker: fillMaker, pickwork: fillPickwork, bests: fillBests, shop: fillShop, titles: fillTitles, settings: fillSettings, newuser() { $('new-face').innerHTML = userBomb(0); $('new-name').value = $('new-err').textContent = ''; } };
 function openDlg(id) {
   FILL[id](); if (phase === 'play' && !pausedAt && G.mode.id !== 'online') pausedAt = performance.now(); // 開いている間は時間を止める。対戦は止めない
   $(id).showModal(); if (id === 'settings') $(id).focus(); // 名前の欄がいきなり選ばれないように
@@ -1674,7 +1692,7 @@ $('eigo').addEventListener('keydown', e => { // 矢印キーで、となりの�
 });
 /* ========== クリエイト ==========
    作品は { id, title, goal, clips: [{ s, d, t, y }] }。s は始まり、d は長さ、goal はゴールで、どれも 0.1秒を1とした整数。t は出す文字、y は打つよみ。
-   サーバーは使わない。作品の中身をそのまま英数字に直したものがIDなので、IDだけでどのブラウザでも遊べる */
+   code は配るための6文字のID、got はほかの人からもらった作品の印。サーバーには置かず、作った人のブラウザから直接送る（「作品をIDで配る」を見る） */
 const WK_TIME = 3000, WK_MIN = 5, WK_CLIPS = 100, WK_TEXT = 40, WK_YOMI = 80, WK_MAX = 50; // 5分まで、1つ0.5秒から、100個まで。1人50作品まで
 const wkText = (s, n) => [...String(s ?? '').replace(/[\p{Cc}\p{Cs}\p{Co}\p{Cn}\u200e\u200f\u202a-\u202e\u2066-\u2069]/gu, '').replace(/\s+/g, ' ')].slice(0, n).join('');
 // よみは、ひらがな・ー・小文字のアルファベットにそろえる。打たない記号は消す
@@ -1688,6 +1706,7 @@ const wkSec = n => (n / 10).toFixed(1);
 function wkClean(r) {
   if (!r || typeof r !== 'object') return null;
   const int = (v, a, b) => Number.isFinite(v) ? Math.min(b, Math.max(a, Math.round(v))) : a, w = { id: String(r.id || newId()), title: wkText(r.title, 30), goal: 0, clips: [] };
+  if (/^[A-Z0-9]{6}$/.test(r.code)) w.code = r.code; if (r.got === true) w.got = true;
   for (const c of (Array.isArray(r.clips) ? r.clips.filter(c => c && typeof c === 'object') : []).slice(0, WK_CLIPS).map(c => ({ s: int(c.s, 0, WK_TIME), d: int(c.d, WK_MIN, WK_TIME), t: wkText(c.t, WK_TEXT), y: wkYomi(c.y), hand: !!c.hand })).sort((a, b) => a.s - b.s)) {
     c.s = Math.max(c.s, wkLast(w)); if (wkEnd(c) <= WK_TIME) w.clips.push(c);
   }
@@ -1703,7 +1722,7 @@ function wkTrouble(w) {
   }
   return null;
 }
-/* ID：中身をできるだけ短いバイトの列にして、最後に写しまちがいを見つける2バイトを足し、0〜9・A〜Z・a〜z の62文字で書く。先頭の1は形の番号 */
+/* 送るときの形：中身をできるだけ短いバイトの列にして、最後に写しまちがいを見つける2バイトを足し、0〜9・A〜Z・a〜z の62文字で書く。先頭の1は形の番号 */
 const B62 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
 const YOMI_SET = [...Array.from({ length: 86 }, (_, i) => String.fromCharCode(0x3041 + i)), 'ー', ...'abcdefghijklmnopqrstuvwxyz'];
 const wkSum = a => { let h = 2166136261; for (const b of a) h = Math.imul(h ^ b, 16777619) >>> 0; return [h >>> 24, h >>> 16 & 255]; };
@@ -1723,7 +1742,7 @@ function wkEncode(w) {
   return s;
 }
 function wkDecode(id) {
-  const s = String(id).normalize('NFKC').replace(/\s/g, ''); if (!/^[0-9A-Za-z]{8,20000}$/.test(s)) return null;
+  const s = String(id).normalize('NFKC').replace(/\s/g, ''); if (!/^[0-9A-Za-z]{8,40000}$/.test(s)) return null;
   let n = 0n; for (const ch of s) n = n * 62n + BigInt(B62.indexOf(ch));
   let hex = n.toString(16); if (hex.length % 2) hex = '0' + hex;
   const a = hex.match(/../g).map(h => parseInt(h, 16)), sum = a.splice(-2); if (a[0] !== 1 || wkSum(a).join() !== sum.join()) return null;
@@ -1746,23 +1765,46 @@ function wkMode() {
     clips: wkNow.clips.map(c => ({ show: c.t.trim(), kana: c.y, reads: [c.y], start: c.s / 10, end: wkEnd(c) / 10 })) };
 }
 function wkPlay(w, test) { wkNow = wkClean(w); wkTest = test; start('create'); for (const d of document.querySelectorAll('dialog[open]')) d.close(); }
+/* オンライン対戦で遊ぶ。文字と文字のあいだも1つずつの長さも待たずに、次々に打つ。ゴールの時間になったら、打ち切っていなくても終わり */
+const wkName = w => w.title.trim() || '名前のない作品';
+function stageMode(w) { return { ...modeOf('online'), name: `オンライン対戦 自作「${wkName(w)}」`, limit: w.goal / 10, lead: '打てたキー', race: w.clips.map(c => ({ show: c.t.trim(), kana: c.y, reads: [c.y] })) }; }
+function fillPickwork() {
+  $('pick-list').innerHTML = wkLoad().reverse().map(w => `<button data-id="${esc(w.id)}" ${wkTrouble(w) ? 'disabled' : ''}><b>${esc(wkName(w))}</b><small>${wkTrouble(w) ? '作りかけ' : `${w.clips.length}語・${wkSec(w.goal)}秒まで`}</small></button>`).join('') || '<p>まだ作ったものがありません。</p><button data-new="1"><b>クリエイトで作る</b></button>';
+}
+$('pick-list').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return; $('pickwork').close();
+  if (b.dataset.new) return swapDlg('online', 'create');
+  const w = wkLoad().find(x => x.id === b.dataset.id); if (w) connect(newCode(), true, false, w);
+};
 /* 作ったものの一覧 */
 const wkLoad = () => { const a = store.get('works:' + uid); return Array.isArray(a) ? a.map(wkClean).filter(Boolean) : []; };
 const wkStore = list => store.set('works:' + uid, list);
+function putWork(w) { const list = wkLoad(), i = list.findIndex(x => x.id === w.id); if (i < 0) list.push(w); else list[i] = w; return wkStore(list); }
 let mk = null, mkSel = null, mkPps = 48; // 作っている作品、選んでいる文字、1秒の幅
 const swapDlg = (from, to) => { $(from).addEventListener('close', () => openDlg(to), { once: true }); $(from).close(); };
 function fillCreate() {
   $('wk-id').value = $('wk-err').textContent = '';
-  $('wk-list').innerHTML = wkLoad().reverse().map(w => `<li data-id="${esc(w.id)}"><div><b>${esc(w.title.trim() || '名前のない作品')}</b><small>${w.clips.length}語・${wkSec(w.goal)}秒</small></div><button class="small" data-do="play">遊ぶ</button><button class="sub small" data-do="edit">直す</button><button class="sub small" data-do="id">ID</button><button class="sub small" data-do="del">消す</button></li>`).join('') || '<li>まだありません。「新しく作る」から作れます。</li>';
+  $('wk-list').innerHTML = wkLoad().reverse().map(w => `<li data-id="${esc(w.id)}"><div><b>${esc(w.title.trim() || '名前のない作品')}</b><small>${w.got ? 'もらった作品・' : ''}${w.clips.length}語・${wkSec(w.goal)}秒${w.code ? '・ID ' + w.code : ''}</small></div><button class="small" data-do="play">遊ぶ</button>${w.got ? '' : '<button class="sub small" data-do="edit">直す</button><button class="sub small" data-do="id">ID</button>'}<button class="sub small" data-do="del">消す</button></li>`).join('') || '<li>まだありません。「新しく作る」から作れます。</li>';
 }
 $('wk-new').onclick = () => {
   if (wkLoad().length >= WK_MAX) { $('wk-err').textContent = `作れるのは${WK_MAX}個までです。いらないものを消してください`; return; }
   mk = { id: newId(), title: '', goal: 100, clips: [] }; mkSel = null; swapDlg('create', 'maker');
 };
 $('wk-form').onsubmit = e => {
-  e.preventDefault(); const w = wkDecode($('wk-id').value);
-  if (w) wkPlay(w, false); else { $('wk-err').textContent = $('wk-id').value.trim() ? 'IDがちがうか、途中で切れています' : 'IDを貼ってください'; $('wk-id').focus(); }
+  e.preventDefault(); const raw = $('wk-id').value, code = raw.normalize('NFKC').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const tell = (text, busy = false) => { $('wk-err').textContent = text; $('wk-err').classList.toggle('busy', busy); };
+  if (code.length !== 6) { const old = wkDecode(raw); if (old) return wkPlay(old, false); tell('IDは、半角の英数字6文字です'); return $('wk-id').focus(); } // 前の版の長いIDも読める
+  const have = wkLoad().find(x => x.code === code);
+  if (have && !have.got) return wkTrouble(have) ? tell('この作品は作りかけです') : wkPlay(have, false);
+  tell('読み込んでいます', true);
+  takeWork(code).then(w => { // もらった作品は一覧に残すので、次からは作った人がいなくても遊べる。直されていたら新しいほうに入れかわる
+    if (!$('create').open) return;
+    if (have) w.id = have.id; w.code = code; w.got = true; if (have || wkLoad().length < WK_MAX) putWork(w);
+    wkPlay(w, false);
+  }, err => { if (!$('create').open || !err.message) return; if (have) wkPlay(have, false); else tell(err.message); });
 };
+$('create').addEventListener('close', () => stopTaking());
+
 $('wk-list').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   const id = b.closest('li').dataset.id, list = wkLoad(), w = list.find(x => x.id === id), todo = b.dataset.do; if (!w) return;
@@ -1771,9 +1813,15 @@ $('wk-list').onclick = e => {
   if (todo === 'edit' || bad) { mk = w; mkSel = w.clips[bad ? bad[0] : 0] || null; swapDlg('create', 'maker'); }
   else if (todo === 'play') wkPlay(w, false); else wkShowId(w);
 };
-function wkShowId(w) { $('wk-code').value = wkEncode(w); $('wk-copy').firstChild.textContent = 'IDをコピー'; $('workid').showModal(); $('wk-copy').focus(); }
-$('wk-copy').onclick = async () => { $('wk-copy').firstChild.textContent = await copyText($('wk-code').value) ? 'コピーしました' : 'コピーできませんでした'; };
-$('wk-code').onfocus = () => $('wk-code').select();
+async function wkShowId(w) {
+  $('wk-code').textContent = '……'; $('wk-copy').firstChild.textContent = 'IDをコピー'; $('wk-copy').disabled = true; $('wk-state').textContent = 'IDを用意しています'; $('workid').dataset.id = w.id; $('workid').showModal();
+  const ok = await giveCode(w); if (!$('workid').open || $('workid').dataset.id !== w.id) return;
+  if (!ok) { $('wk-state').textContent = 'ネットにつながりませんでした。ネットを確かめて、もう一度やってみてください'; return; }
+  $('wk-code').textContent = w.code; $('wk-state').textContent = ''; $('wk-copy').disabled = false; $('wk-copy').focus();
+}
+$('workid').addEventListener('close', () => { if ($('create').open) fillCreate(); }); // 一覧にIDを出す
+
+$('wk-copy').onclick = async () => { $('wk-copy').firstChild.textContent = await copyText($('wk-code').textContent) ? 'コピーしました' : 'コピーできませんでした'; };
 
 /* ---------- 作る画面 ---------- */
 // 漢字のよみ。ゲームの中の単語と、いま日本語入力で変換した言葉から分かる分は、自動で入れる
@@ -1901,7 +1949,7 @@ $('maker').addEventListener('close', () => { if (phase === 'title') openDlg('cre
 const BROKER = 'wss://0.peerjs.com/peerjs?key=peerjs&version=1.5.4', ROOM = 'bakuda-room-', MAX = 50;
 const ICE = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478'], username: 'peerjs', credential: 'peerjsp' }];
 const ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ', DIGIT = '23456789'; // 見まちがえやすい O と 0、I と L と 1 は使わない
-const EDITION = [...JSON.stringify(['key', 'nogold', WORDS, LONG])].reduce((h, c) => Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0, 2166136261); // 単語や数え方が違う版どうしをつながないための目印
+const EDITION = [...JSON.stringify(['key', 'nogold', 'stage', WORDS, LONG])].reduce((h, c) => Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0, 2166136261); // 単語や数え方が違う版どうしをつながないための目印
 const oneOf = s => s[crypto.getRandomValues(new Uint32Array(1))[0] % s.length];
 const word = k => Array.from({ length: k }, () => oneOf(ALPHA + DIGIT)).join('');
 function newCode() { let c; do c = word(6); while (!/[A-Z]/.test(c) || !/\d/.test(c)); return c; }
@@ -1915,10 +1963,10 @@ function closeNet() {
   clearInterval(n.beat); clearTimeout(n.limit); clearTimeout(n.retry); n.ws?.close();
   for (const p of n.peers.values()) { p.ch?.close(); p.pc.close(); }
 }
-function connect(code, host, long = false) {
+function connect(code, host, long = false, stage = null) {
   closeNet(); $('room-err').textContent = '';
   if (!window.RTCPeerConnection) return roomErr('このブラウザではオンライン対戦ができません');
-  const n = net = { code, host, long, me: host ? 0 : -1, seq: 0, peers: new Map(), list: [], st: '' }; // long：長文の部屋。部屋主が作るときに決める
+  const n = net = { code, host, long, stage, me: host ? 0 : -1, seq: 0, peers: new Map(), list: [], st: '' }; // long：長文の部屋。stage：自作の部屋で使う作品。どちらも部屋主が作るときに決める
   showRoom(host ? '部屋を用意しています' : '部屋を探しています');
   n.limit = setTimeout(() => { if (net === n) roomErr('つながりませんでした。ネットの種類によっては、つながらないことがあります'); }, 20000);
   n.beat = setInterval(() => beat(n), 2000);
@@ -1956,11 +2004,11 @@ function newPeer(n, key) {
   n.peers.set(key, p); return p;
 }
 function call(n, key) {
-  const p = newPeer(n, key); p.cid = 'dc_' + word(10); wire(p, p.pc.createDataChannel(p.cid));
+  const p = newPeer(n, key); p.cid = 'dc_' + word(10); (n.wire || wire)(p, p.pc.createDataChannel(p.cid));
   chain(p, async () => { await p.pc.setLocalDescription(); signal(p, 'OFFER', { sdp: p.pc.localDescription, label: p.cid, reliable: true, serialization: 'raw' }); });
 }
 function answer(n, key, payload) {
-  const p = newPeer(n, key); p.cid = payload?.connectionId; p.pc.ondatachannel = e => wire(p, e.channel);
+  const p = newPeer(n, key); p.cid = payload?.connectionId; p.pc.ondatachannel = e => (n.wire || wire)(p, e.channel);
   setTimeout(() => { if (!p.ch) drop(p); }, 18000);
   chain(p, async () => { await describe(p, payload?.sdp); await p.pc.setLocalDescription(); signal(p, 'ANSWER', { sdp: p.pc.localDescription }); });
 }
@@ -1972,7 +2020,7 @@ function wire(p, ch) {
   };
   ch.onclose = () => drop(p);
   ch.onmessage = e => {
-    if (net !== p.n || typeof e.data !== 'string' || e.data.length > 20000) return;
+    if (net !== p.n || typeof e.data !== 'string' || e.data.length > 60000) return;
     p.last = performance.now(); let d; try { d = JSON.parse(e.data); } catch { return; }
     if (d && typeof d === 'object') (p.n.host ? hostGet : guestGet)(p.n, p, d);
   };
@@ -1987,8 +2035,8 @@ function beat(n) {
 }
 // つながりが切れた
 function drop(p) {
-  const n = p.n; if (net !== n || n.peers.get(p.key) !== p) return;
-  n.peers.delete(p.key); p.ch?.close(); p.pc.close();
+  const n = p.n; if (!n.share && net !== n || n.peers.get(p.key) !== p) return;
+  n.peers.delete(p.key); p.ch?.close(); p.pc.close(); if (n.share) return n.fail?.();
   if (!n.host) return hostLost(n);
   if (p.id < 0) return;
   const g = online() && G.players.get(p.id); if (g && !g.end) { g.left = true; n.dirty = true; if (phase === 'play') renderRace(); }
@@ -2006,25 +2054,28 @@ function hostGet(n, p, d) {
   if (d.t === 'hello' && p.id < 0) {
     if (d.edition !== EDITION) return send(p, { t: 'no', why: 'old' });
     if (n.list.length >= MAX) return send(p, { t: 'no', why: 'full' });
-    p.id = ++n.seq; p.name = cleanName(d.name) || 'だれか'; p.st = 'room'; send(p, { t: 'you', id: p.id, long: n.long }); roster(n);
+    p.id = ++n.seq; p.name = cleanName(d.name) || 'だれか'; p.st = 'room'; send(p, { t: 'you', id: p.id, long: n.long, stage: n.stage ? wkEncode(n.stage) : '' }); roster(n);
   } else if (p.id < 0) return;
   else if (d.t === 'st' && ['room', 'play', 'result'].includes(d.s)) {
     const g = online() && G.players.get(p.id); if (d.s === 'room' && g && !g.end) { g.left = true; n.dirty = true; } // 対戦の途中でやめた
     p.st = d.s; roster(n);
   } else if ((d.t === 'n' || d.t === 'end') && online() && Number.isInteger(d.n) && d.n >= 0 && d.n < MAX_KEYS) {
     const g = G.players.get(p.id); if (!g || g.end || g.left || d.n < g.n) return;
-    g.n = d.n; g.end = d.t === 'end'; n.dirty = true; if (phase === 'play') renderRace();
+    g.n = d.n; g.end = d.t === 'end'; if (g.end && G.race && d.f > 0 && Number.isInteger(d.f)) g.f = d.f;
+    n.dirty = true; if (g.f) flushScores(); if (phase === 'play') renderRace();
   }
 }
 // 部屋主以外が受け取ったもの
 function guestGet(n, p, d) {
   if (d.t === 'no') return roomErr(d.why === 'full' ? `部屋がいっぱいです（${MAX}人まで）` : '部屋主と単語の中身が違います。みんな同じ新しいファイルで開いてください');
-  if (d.t === 'you' && !n.welcomed && Number.isInteger(d.id)) { n.me = d.id; n.long = d.long === true; n.welcomed = true; clearTimeout(n.limit); enterRoom(); }
+  if (d.t === 'you' && !n.welcomed && Number.isInteger(d.id)) {
+    if (d.stage && !(n.stage = wkDecode(d.stage))) return roomErr('部屋の作品を読みこめませんでした');
+    n.me = d.id; n.long = d.long === true; n.welcomed = true; clearTimeout(n.limit); enterRoom(); }
   else if (!n.welcomed) return;
   else if (d.t === 'room' && Array.isArray(d.list)) { n.list = d.list.filter(x => Number.isInteger(x?.id)).slice(0, MAX).map(x => ({ id: x.id, name: cleanName(x.name) || 'だれか', st: String(x.st) })); if (phase === 'room') renderRoom(); }
   else if (d.t === 'go' && phase === 'room' && Array.isArray(d.ps) && d.ps.some(x => x?.[0] === n.me)) { n.long = d.long === true; play(n, d.seed >>> 0, d.ps); }
   else if (d.t === 's' && online() && Array.isArray(d.s)) {
-    for (const [id, c, end, left] of d.s) { const g = G.players.get(id); if (!g || id === n.me || !Number.isInteger(c) || c < g.n || c >= MAX_KEYS) continue; g.n = c; g.end = !!end; g.left = !!left; }
+    for (const [id, c, end, left, f] of d.s) { const g = G.players.get(id); if (!g || id === n.me || !Number.isInteger(c) || c < g.n || c >= MAX_KEYS) continue; g.n = c; g.end = !!end; g.left = !!left; if (G.race && f > 0 && Number.isInteger(f)) g.f = f; }
     if (phase === 'play') renderRace();
   }
 }
@@ -2037,13 +2088,14 @@ function roster(n) {
 function setState(s) { const n = net; if (!n) return; n.st = s; if (n.host) roster(n); else say({ t: 'st', s }); }
 // 自分のキー数を知らせる。1キーごとには送らず、0.3秒ごとにまとめる。終わったときだけすぐに送る
 const MAX_KEYS = 10000; // これ以上の数が届いたら、こわれた知らせとして無視する
-function report() { if (!net) return; net.dirty = net.host || !G.over; if (!net.dirty) say({ t: 'end', n: G.chars }); }
-setInterval(() => {
+function report() { if (!net) return; net.dirty = net.host || !G.over; if (!net.dirty) say({ t: 'end', n: G.chars, f: G.f }); }
+setInterval(flushScores, 300);
+function flushScores() {
   const n = net; if (!n?.dirty || !online()) return; n.dirty = false;
   if (!n.host) return say({ t: 'n', n: G.chars });
-  const s = [...G.players].map(([id, p]) => id === G.me ? [id, G.chars, G.over ? 1 : 0, p.left ? 1 : 0] : [id, p.n, p.end ? 1 : 0, p.left ? 1 : 0]);
+  const s = [...G.players].map(([id, p]) => id === G.me ? [id, G.chars, G.over ? 1 : 0, p.left ? 1 : 0, G.f] : [id, p.n, p.end ? 1 : 0, p.left ? 1 : 0, p.f]);
   for (const p of n.peers.values()) if (G.players.has(p.id)) send(p, { t: 's', s });
-}, 300);
+}
 function enterRoom() {
   const n = net; if (!n) return; n.inRoom = true;
   for (const d of document.querySelectorAll('dialog[open]')) d.close();
@@ -2052,10 +2104,10 @@ function enterRoom() {
 function renderRoom() {
   const n = net; if (!n) return;
   const here = n.list.filter(x => x.st === 'room').length, busy = n.list.some(x => x.st === 'play');
-  $('lobby-no').textContent = n.code; $('lobby-count').textContent = `${n.long ? '長文（120秒）' : '単語（60秒）'}の部屋　${n.list.length}人（${MAX}人まで）`;
+  $('lobby-no').textContent = n.code; $('lobby-count').textContent = `${n.stage ? `自作「${wkName(n.stage)}」（${n.stage.clips.length}語）` : n.long ? '長文（120秒）' : '単語（60秒）'}の部屋　${n.list.length}人（${MAX}人まで）`;
   $('lobby-list').innerHTML = n.list.map(x => `<li class="${x.id === n.me ? 'me' : ''}"><b>${esc(x.name)}</b><small>${[x.id === 0 ? '部屋主' : '', x.id === n.me ? 'あなた' : '', x.st === 'play' ? '対戦中' : x.st === 'result' ? '結果を見ています' : ''].filter(Boolean).join('・')}</small></li>`).join('');
   $('lobby-go').hidden = !n.host; $('lobby-go').disabled = here < 2;
-  $('lobby-msg').textContent = n.host ? (here < 2 ? '2人以上そろうと始められます。部屋番号を友だちに教えてね' : `いま部屋にいる${here}人で始めます`) : busy ? 'いま対戦中の人がいます。部屋主が始めるのを待っています' : '部屋主が始めるのを待っています';
+  $('lobby-msg').textContent = (n.stage ? '先に最後まで打ち切った人の勝ち！　' : '') + (n.host ? (here < 2 ? '2人以上そろうと始められます。部屋番号を友だちに教えてね' : `いま部屋にいる${here}人で始めます`) : busy ? 'いま対戦中の人がいます。部屋主が始めるのを待っています' : '部屋主が始めるのを待っています');
 }
 // 部屋主が「始める」を押した：いま部屋の画面にいる人だけで始める
 function startGame() {
@@ -2085,7 +2137,7 @@ function fillOnline() { showRoom(); $('room-err').textContent = ''; setCode('');
 // text があればつないでいる途中の画面、なければ部屋を選ぶ画面
 function showRoom(text = '') { $('room-menu').hidden = !!text; $('room-wait').hidden = !text; $('room-text').textContent = text; }
 function roomErr(msg) { closeNet(); if (!$('online').open) return; showRoom(); $('room-err').textContent = msg; }
-$('room-make').onclick = e => { const b = e.target.closest('button'); if (b) connect(newCode(), true, !!b.dataset.long); };
+$('room-make').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.work) openDlg('pickwork'); else connect(newCode(), true, !!b.dataset.long); };
 // 部屋番号の欄：日本語入力がオンでも、必ず半角の英数字で入るようにする。
 // パソコンでは欄を readOnly にして日本語入力が始まらないようにし、押したキーをここで読んで入れる。スマホはキーボードを出すためにふつうの欄のままにして、入った文字を直す
 const codeBox = $('room-code'), mouse = matchMedia('(hover: hover) and (pointer: fine)');
@@ -2118,6 +2170,88 @@ $('lobby-go').onclick = startGame; $('lobby-leave').onclick = toTitle;
 $('online').addEventListener('close', () => { if (net && !net.inRoom) closeNet(); });
 addEventListener('pagehide', closeNet);
 setInterval(() => { if (G.mode.id === 'online') tick(); }, 500); // 別のタブを見ていても時間どおりに終わらせる
+/* ---------- 作品をIDで配る ----------
+   IDは6文字。前の5文字が「窓口」の名前で、うしろの1文字がその中のどの作品か。作った人がゲームを開いている間、窓口を PeerJS の待ち合わせサーバーに開けておく。
+   IDを入れた人は窓口につなぎ、作品をブラウザから直接受け取る（WebRTC）。n.share が真のものは、対戦の部屋ではなくこちらのつながり */
+const WORK_AT = 'bakuda-work-';
+let stalls = [], taking = null; // 開けている窓口と、いま受け取っている途中のつながり
+function shareSocket(n, id) {
+  const ws = n.ws = new WebSocket(`${BROKER}&id=${id}&token=${word(12)}`);
+  ws.onclose = () => { if (n.ws === ws) { n.ws = null; n.lost(); } };
+  ws.onmessage = e => {
+    if (n.ws !== ws) return; let d; try { d = JSON.parse(e.data); } catch { return; }
+    const p = n.peers.get(d.src);
+    if (d.type === 'OPEN') n.ready();
+    else if (d.type === 'ID-TAKEN') { n.ws = null; ws.close(); n.taken?.(); }
+    else if (d.type === 'EXPIRE') n.expire?.();
+    else if (d.type === 'OFFER' && n.pre && !p && typeof d.src === 'string' && n.peers.size < 20) answer(n, d.src, d.payload);
+    else if (!p) return;
+    else if (d.type === 'ANSWER' && !n.pre) chain(p, () => describe(p, d.payload.sdp));
+    else if (d.type === 'CANDIDATE') chain(p, () => p.pc.remoteDescription ? p.pc.addIceCandidate(d.payload.candidate) : p.ice.push(d.payload.candidate));
+  };
+}
+function shutShare(n) {
+  clearTimeout(n.retry); clearTimeout(n.limit); const ws = n.ws; n.ws = null; ws?.close();
+  for (const p of n.peers.values()) { p.ch?.close(); p.pc.close(); } n.peers.clear();
+}
+// 配る側。fresh は、この窓口の名前を決めたばかりの作品。同じ名前がもう使われていたら、名前を決め直す
+function openStall(pre, fresh = null) {
+  const n = { share: true, pre, fresh, owner: uid, peers: new Map(), ws: null, up: false, tries: 0, wait: [] };
+  const tellAll = () => { for (const ok of n.wait.splice(0)) ok(true); };
+  n.ready = () => { n.up = true; n.tries = 0; n.fresh = null; tellAll(); };
+  n.lost = () => { n.up = false; n.retry = setTimeout(() => { if (stalls.includes(n)) stallSocket(n); }, Math.min(60, 5 * 2 ** n.tries++) * 1000); };
+  n.taken = () => {
+    if (!n.fresh) { tellAll(); return n.lost(); } // 同じ人が別のタブで開けている。そちらが配るので、こちらは空くのを待つ
+    n.pre = word(5); n.fresh.code = n.pre + n.fresh.code[5]; putWork(n.fresh); stallSocket(n);
+  };
+  n.wire = (p, ch) => {
+    p.ch = ch; ch.onclose = () => drop(p); setTimeout(() => drop(p), 40000);
+    ch.onmessage = e => {
+      if (typeof e.data !== 'string' || e.data.length > 100) return; let d; try { d = JSON.parse(e.data); } catch { return; }
+      const w = n.owner === uid && wkLoad().find(x => !x.got && x.code === n.pre + d?.k);
+      send(p, { w: w && !wkTrouble(w) ? wkEncode(w) : '' });
+    };
+  };
+  stalls.push(n); stallSocket(n); return n;
+}
+function stallSocket(n) { clearTimeout(n.retry); shareSocket(n, WORK_AT + n.pre); }
+function openStalls() {
+  if (!window.RTCPeerConnection) return;
+  for (const n of stalls.filter(n => n.owner !== uid)) shutShare(n);
+  stalls = stalls.filter(n => n.owner === uid);
+  for (const pre of new Set(wkLoad().filter(w => w.code && !w.got).map(w => w.code.slice(0, 5)))) if (!stalls.some(n => n.pre === pre)) openStall(pre);
+}
+setInterval(() => { for (const n of stalls) if (n.ws?.readyState === 1) n.ws.send('{"type":"HEARTBEAT"}'); }, 20000);
+// 作品にIDをつけて、窓口が開くのを待つ。一度つけたIDは、作品を直しても変わらない
+function giveCode(w) {
+  if (!window.RTCPeerConnection) return Promise.resolve(false);
+  let fresh = null;
+  if (!w.code) {
+    const used = wkLoad().filter(x => x.code && !x.got).map(x => x.code), free = pre => [...ALPHA + DIGIT].filter(c => !used.includes(pre + c));
+    let pre = used.map(c => c.slice(0, 5)).find(p => free(p).length); if (!pre) { pre = word(5); fresh = w; }
+    w.code = pre + oneOf(free(pre)); putWork(w);
+  }
+  const pre = w.code.slice(0, 5), n = stalls.find(x => x.pre === pre) || openStall(pre, fresh); if (!n.ws) stallSocket(n);
+  return new Promise(ok => { if (n.up) ok(true); else { n.wait.push(ok); setTimeout(() => ok(false), 12000); } });
+}
+// 受け取る側。作品を返す。だめなときは理由を message に入れて失敗にする（途中でやめたときは空）
+function stopTaking() { taking?.end(null, ''); }
+function takeWork(code) {
+  stopTaking();
+  return new Promise((ok, ng) => {
+    if (!window.RTCPeerConnection) return ng(new Error('このブラウザでは、IDの作品を読み込めません'));
+    const NONE = '作品が見つかりません。IDが合っているか、作った人がゲームを開いているか確かめてください', LOST = 'つながりませんでした。ネットの種類によっては、つながらないことがあります';
+    const n = taking = { share: true, peers: new Map(), ws: null }; let done = false;
+    n.end = (w, why) => { if (done) return; done = true; if (taking === n) taking = null; shutShare(n); if (w) ok(w); else ng(new Error(why)); };
+    n.limit = setTimeout(() => n.end(null, LOST), 20000);
+    n.ready = () => call(n, WORK_AT + code.slice(0, 5)); n.expire = () => n.end(null, NONE); n.lost = n.fail = () => n.end(null, LOST);
+    n.wire = (p, ch) => {
+      p.ch = ch; ch.onopen = () => send(p, { k: code[5] }); ch.onclose = () => n.end(null, LOST);
+      ch.onmessage = e => { if (typeof e.data !== 'string' || e.data.length > 60000) return; let d; try { d = JSON.parse(e.data); } catch { return; } n.end(d?.w ? wkDecode(d.w) : null, NONE); };
+    };
+    shareSocket(n, 'bakuda-guest-' + word(16));
+  });
+}
 // 実績のバッジ。[ふち, 内側] の色。上の実績ほど、とがりが増える
 const RANK = [['#9b9184', '#ddd5c6'], ['#b5713a', '#f0b98a'], ['#6f8794', '#c9d8e0'], ['#2f7df6', '#a9ccff'], ['#12a150', '#9be6b8'], ['#8b3fd1', '#dab4ff'], ['#e0468f', '#ffc9e0'], ['#e5261a', '#ffb04d'], ['#17120e', '#ffc71f']];
 function badge(i, got) {
