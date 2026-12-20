@@ -79,20 +79,24 @@
   #modes strong { font-size: min(1.9375rem, 3.7vh); line-height: 1.3; }
   @media (max-width: 660px) { #modes button { gap: 10px; padding-right: 12px; } #modes strong { font-size: min(1.625rem, 6.4vw); } }
   #menu { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; width: calc(120% + 2px); } /* 上のボタンの幅に5つ入る大きさのまま、6つ目を右にはみ出して足す */
-  #menu button { display: grid; justify-items: center; gap: 2px; padding: min(6px, .8vh) 0; font-size: min(.9375rem, 2.6vh); line-height: 1.3; }
-  #menu svg { box-sizing: content-box; width: min(26px, 3.6vh); height: min(26px, 3.6vh); padding: min(4px, .5vh); border-radius: 50%; background: var(--yellow); fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; } #menu button:is(:hover, :focus-visible) svg { background: var(--white); }
+  :is(#menu, #menu-games) button { display: grid; justify-items: center; gap: 2px; padding: min(6px, .8vh) 0; font-size: min(.9375rem, 2.6vh); line-height: 1.3; }
+  :is(#menu, #menu-games) svg { box-sizing: content-box; width: min(26px, 3.6vh); height: min(26px, 3.6vh); padding: min(4px, .5vh); border-radius: 50%; background: var(--yellow); fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; } :is(#menu, #menu-games) button:is(:hover, :focus-visible) svg { background: var(--white); }
   /* スマホの幅：6つのボタンを3つずつ2段にして、絵と文字を横に並べる */
-  @media (max-width: 660px) { #menu { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 6px; width: 100%; } #menu button { display: flex; align-items: center; justify-content: center; gap: 4px; padding: min(3px, .4vh) 0; } #menu svg { flex: none; width: 18px; height: 18px; padding: 2px; } }
+  @media (max-width: 660px) { #menu { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 6px; width: 100%; } :is(#menu, #menu-games) button { display: flex; align-items: center; justify-content: center; gap: 4px; padding: min(3px, .4vh) 0; } :is(#menu, #menu-games) svg { flex: none; width: 18px; height: 18px; padding: 2px; } }
   #wallet { flex: none; display: flex; align-items: center; gap: 8px; margin-left: 6px; padding: 2px 16px 2px 5px; border: 3px solid var(--ink); border-radius: 999px; background: var(--white); color: var(--ink); font-size: 1.125rem; line-height: 1.4; white-space: nowrap; font-variant-numeric: tabular-nums; }
   #wallet i { flex: none; width: 28px; height: 28px; border-radius: 50%; background: #ffd23d; border: 4px solid #a86f00; }
+  /* 下のボタンの並びの右の矢印：2ページ目に、ほかのゲームを出す。2つのページは同じ場所に重ねて、高さが変わらないようにする */
+  #menu-box { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; } #menu-box > div { grid-area: 1 / 1; } #menu-box > .off { visibility: hidden; }
+  #menu-turn { position: absolute; left: calc(120% + 12px); top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 42px; height: 42px; padding: 0; } #menu-turn svg { width: 28px; height: 28px; fill: currentColor; stroke: currentColor; stroke-width: 3; stroke-linejoin: round; } #menu-turn.back svg { transform: scaleX(-1); }
+  #menu-games { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-content: start; gap: 10px; width: calc(120% + 2px); } #menu-games button { white-space: normal; word-break: keep-all; line-height: 1.15; } /* 2ページ目も、1ページ目と同じ大きさのボタンで並べる。幅がせまいときは「他の／ゲーム」の2行にする */
+  @media (max-width: 660px) { #menu-games { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 6px; width: 100%; } #menu-games button { gap: 2px; letter-spacing: -.08em; } /* 5文字が1行に入るように少しつめる */ #menu-box { padding-right: 46px; } #menu-turn { left: auto; right: 0; width: 38px; height: 38px; } }
   /* 選んだモードを映す大きな爆弾 */
-  #hero { position: relative; justify-self: center; width: min(52vw, 100vh - 130px, 780px, 100%); aspect-ratio: 1; container-type: inline-size; }
+  #hero { position: relative; justify-self: center; width: min(52vw, 100vh - 130px, 780px, 100%); aspect-ratio: 1; container-type: inline-size; pointer-events: none; } /* 爆弾の絵は見せるだけ。左の列にかぶっても、下のボタンが押せるようにする */
   #hero > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   #hero-in { position: absolute; left: 13%; right: 13%; top: 14%; bottom: 4%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--white); }
   #h-art { width: 29cqw; height: 29cqw; margin-bottom: 1cqw; } #h-art svg { width: 100%; height: 100%; overflow: visible; }
   #h-name { font-size: 8cqw; line-height: 1.25; white-space: nowrap; }
   #h-desc { font-size: max(.8125rem, 3cqw); line-height: 1.5; text-wrap: balance; word-break: auto-phrase; }
-  #h-best { font-size: max(.8125rem, 3cqw); color: #ffd84d; min-height: 1.6em; line-height: 1.6; }
   @media (max-height: 620px) { #title { padding: 72px 32px 20px; } }
   @media (max-width: 900px) { #title { grid-template-columns: minmax(260px, 320px) minmax(0, 1fr); gap: 20px; padding-inline: 24px; } #side h1 svg { width: min(260px, 26vh); } }
   @media (max-width: 660px) { #title { grid-template-columns: 1fr; padding-top: 128px; } #hero { display: none; } #status { left: 16px; right: 16px; flex-wrap: wrap; gap: 8px 12px; } #st-who { max-width: calc(100% - 74px); } #st-row .bar { width: 110px; } #wallet { margin-left: 0; } }
@@ -296,6 +300,11 @@
   .pop-head .pill { display: flex; align-items: center; gap: .4em; border: 4px solid var(--ink); border-radius: 999px; background: #fff; padding: 0 .8em; line-height: 1.7; } .pop-head .pill b { font-size: 1.25em; }
   button.go { border-width: 5px; border-radius: 18px; box-shadow: 0 7px 0 var(--ink); font-size: min(1.625rem, 4.2vh); padding: .3em 2em; transition: translate .12s; } button.go:not(:disabled):hover { translate: 0 -3px; } button.go:disabled { background: var(--line); color: var(--soft); box-shadow: none; } button.go:disabled span { -webkit-text-stroke: 0; }
   @media (prefers-reduced-motion: no-preference) { dialog[open] { animation: popin .22s cubic-bezier(.3, 1.5, .5, 1); } } @keyframes popin { from { scale: .86; opacity: 0; } }
+  /* 他のゲーム：設定と同じ枠の中に、1つのゲームを1行で並べる */
+  dialog#games { width: min(640px, 94vw); padding: min(24px, 3vh) 28px min(28px, 3.4vh); } #games .group { margin-top: 14px; }
+  #game-list { list-style: none; margin: 0; padding: 0; } #game-list li { display: flex; align-items: center; gap: 14px; min-height: min(64px, 8.4vh); padding: 8px 14px 8px 18px; } #game-list li + li { border-top: 2px solid var(--line); }
+  #game-list i { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--ink); } #game-list i svg { width: 26px; height: 26px; fill: none; stroke: var(--yellow); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  #game-list strong { flex: 1; min-width: 0; font-size: min(1.25rem, 3.2vh); line-height: 1.3; overflow-wrap: anywhere; } #game-list button { flex: none; padding: .3em 1.3em; font-size: 1rem; }
   /* ベスト：左にモードごとのカード、右に英単語の学年ごとの表 */
   dialog#bests { width: min(960px, 94vw); padding: min(24px, 3vh) 28px min(28px, 3.4vh); }
   #best-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 20px; }
@@ -445,14 +454,14 @@
         </svg>
       </h1>
       <div id="modes-box"><div id="modes"></div><button id="mode-turn" class="sub small"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4L17 12L8 20Z"/></svg></button></div>
-      <div id="menu">
+      <div id="menu-box"><div id="menu">
         <button class="sub small" data-open="shop">ショップ</button>
         <button class="sub small" data-open="titles">実績</button>
         <button class="sub small" data-open="settings">設定</button>
         <button class="sub small" id="full">全画面</button>
         <button class="sub small" id="to-users">ユーザー</button>
         <button class="sub small" data-open="bests">ベスト</button>
-      </div>
+      </div><div id="menu-games" class="off"><button class="sub small" data-open="games">他の<wbr>ゲーム</button></div><button id="menu-turn" class="sub small" aria-label="他のゲームを見る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4L17 12L8 20Z"/></svg></button></div>
     </div>
     <div id="hero">
       <svg viewBox="0 0 600 600" aria-hidden="true">
@@ -462,7 +471,7 @@
         <circle id="hero-tip" cx="574" cy="46" r="2" fill="none"/>
       </svg>
       <div id="hero-in">
-        <div id="h-art"></div><strong id="h-name"></strong><p id="h-desc"></p><p id="h-best"></p>
+        <div id="h-art"></div><strong id="h-name"></strong><p id="h-desc"></p>
       </div>
     </div>
   </section>
@@ -613,6 +622,10 @@
 <dialog id="bests" aria-labelledby="h-bests">
   <div class="pop-head"><h2 id="h-bests">ベスト</h2><button class="close sub small">閉じる</button></div>
   <div id="best-body"><ul id="best-list"></ul><div id="best-eigo"></div></div>
+</dialog>
+<dialog id="games" aria-labelledby="h-games">
+  <div class="pop-head"><h2 id="h-games">他のゲーム</h2><button class="close sub small">閉じる</button></div>
+  <section class="group"><h3 class="ray d"><span>遊べるゲーム</span></h3><ul id="game-list"></ul></section>
 </dialog>
 <dialog id="shop" class="wide" aria-labelledby="h-shop">
   <div class="pop-head"><h2 id="h-shop">ショップ</h2><p id="shop-coins" class="pill"></p><button class="close sub small">閉じる</button></div>
@@ -1794,23 +1807,33 @@ function record(id) {
 }
 // 選んでいるモードを、左の一覧と右の爆弾に映す
 function renderPick() {
-  const x = modeOf(save.mode), rec = record(x.id), page = pageOf(x.id);
+  const x = modeOf(save.mode), page = pageOf(x.id); // 自己ベストは、ここには出さない（「ベスト」で見る）
   if ($('modes').dataset.page !== String(page)) { // ページが変わったときだけ、ボタンを並べ直す
     $('modes').dataset.page = page; $('modes').innerHTML = MODES.slice(page * PAGE, (page + 1) * PAGE).map(x => `<button data-mode="${x.id}"><i>${svg(ART[x.id])}</i><strong>${x.name}</strong></button>`).join('');
     $('mode-turn').classList.toggle('back', page > 0); $('mode-turn').setAttribute('aria-label', page ? '前のモードにもどる' : 'ほかのモードを見る');
   }
   for (const b of $('modes').children) b.classList.toggle('sel', b.dataset.mode === x.id);
   $('h-art').innerHTML = svg(ART[x.id]); $('h-name').textContent = x.name; $('h-desc').textContent = x.desc;
-  $('h-best').textContent = !rec ? '' : x.id === 'online' ? rec : '自己ベスト ' + rec;
 }
 // メニューのボタンの絵と、オンラインのカードの絵
-const ICONS = { bests: 'M4 20H20M5 16L3 7L8.5 11L12 4L15.5 11L21 7L19 16Z', shop: 'M5 8H19L20 21H4ZM8.5 8V6.5a3.5 3.5 0 0 1 7 0V8', titles: 'M18 15a6 6 0 1 1-12 0a6 6 0 1 1 12 0M8.5 9.5L5.5 2.5M15.5 9.5L18.5 2.5', settings: 'M3 7H8M13 7H21M3 17H12M17 17H21M13 7a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0M17 17a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0', full: 'M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15', users: 'M16 8a4 4 0 1 1-8 0a4 4 0 1 1 8 0M4 21c0-5 4-7 8-7s8 2 8 7' };
-for (const b of document.querySelectorAll('#menu button')) b.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[b.dataset.open || (b.id === 'full' ? 'full' : 'users')]}"/></svg>`);
+const ICONS = { bests: 'M4 20H20M5 16L3 7L8.5 11L12 4L15.5 11L21 7L19 16Z', shop: 'M5 8H19L20 21H4ZM8.5 8V6.5a3.5 3.5 0 0 1 7 0V8', titles: 'M18 15a6 6 0 1 1-12 0a6 6 0 1 1 12 0M8.5 9.5L5.5 2.5M15.5 9.5L18.5 2.5', settings: 'M3 7H8M13 7H21M3 17H12M17 17H21M13 7a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0M17 17a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0', full: 'M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15', games: 'M7 8H17a4 4 0 0 1 4 4V15a3 3 0 0 1-5.4 1.8L14.5 15H9.5L8.4 16.8A3 3 0 0 1 3 15V12a4 4 0 0 1 4-4ZM8 10.5V14M6.25 12.25H9.75M15.5 11.5V11.6M17.5 13.5V13.6', users: 'M16 8a4 4 0 1 1-8 0a4 4 0 1 1 8 0M4 21c0-5 4-7 8-7s8 2 8 7' };
+for (const b of document.querySelectorAll('#menu-box > div button')) b.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[b.dataset.open || (b.id === 'full' ? 'full' : 'users')]}"/></svg>`);
 for (const el of document.querySelectorAll('[data-art]')) el.innerHTML = svg(ART[el.dataset.art]);
 $('modes').onclick = e => { const b = e.target.closest('button'); if (b) { select(b.dataset.mode); begin(save.mode); } };
 for (const type of ['pointermove', 'focusin']) $('modes').addEventListener(type, e => { const b = e.target.closest('button'); if (b) select(b.dataset.mode); });
 $('mode-turn').onclick = turnPage;
-$('full').hidden = !document.fullscreenEnabled;
+// 他のゲーム：下のボタンの並びの2ページ目の「他のゲーム」から開く。1つのゲームを1行で出し、「遊ぶ」で新しいタブに開く
+const GAMES = [
+  { name: 'Dragon Typing HUNTER', url: 'https://yushin880.github.io/DTH-Typing/' },
+];
+function fillGames() {
+  $('game-list').innerHTML = GAMES.map(g => `<li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4L9.5 14.5M20 4H15.5M20 4V8.5M7 12L12 17M8.5 15.5L4 20"/></svg></i><strong>${esc(g.name)}</strong><button data-url="${esc(g.url)}">遊ぶ</button></li>`).join('');
+}
+$('game-list').onclick = e => { const b = e.target.closest('button'); if (b) window.open(b.dataset.url, '_blank', 'noopener'); };
+$('menu-turn').onclick = () => {
+  const games = $('menu').classList.toggle('off'); $('menu-games').classList.toggle('off', !games);
+  $('menu-turn').classList.toggle('back', games); $('menu-turn').setAttribute('aria-label', games ? 'ボタンの並びにもどる' : '他のゲームを見る');
+};$('full').hidden = !document.fullscreenEnabled;
 $('full').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); $('full').blur(); };
 document.addEventListener('fullscreenchange', () => { $('full').lastChild.data = document.fullscreenElement ? '元に戻す' : '全画面'; });
 $('again').onclick = again; $('home').onclick = leave; $('quit').onclick = quit;
@@ -1827,7 +1850,7 @@ $('copy').onclick = async () => {
 };
 
 /* ========== ダイアログ ========== */
-const FILL = { online: fillOnline, eigo: fillEigo, create: fillCreate, maker: fillMaker, pickwork: fillPickwork, bests: fillBests, shop: fillShop, titles: fillTitles, settings: fillSettings, newuser() { $('new-face').innerHTML = userBomb(0); $('new-name').value = $('new-err').textContent = ''; } };
+const FILL = { online: fillOnline, eigo: fillEigo, create: fillCreate, maker: fillMaker, pickwork: fillPickwork, bests: fillBests, games: fillGames, shop: fillShop, titles: fillTitles, settings: fillSettings, newuser() { $('new-face').innerHTML = userBomb(0); $('new-name').value = $('new-err').textContent = ''; } };
 function openDlg(id) {
   FILL[id](); if (phase === 'play' && !pausedAt && G.mode.id !== 'online') pausedAt = performance.now(); // 開いている間は時間を止める。対戦は止めない
   $(id).showModal(); if (id === 'settings') $(id).focus(); // 名前の欄がいきなり選ばれないように
