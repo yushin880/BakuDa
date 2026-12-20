@@ -17,17 +17,22 @@
     --jp: "BIZ UDPGothic", "Yu Gothic UI", "Yu Gothic", "Hiragino Sans", Meiryo, sans-serif;
     --disp: "Dela Gothic One", "BIZ UDPGothic", "Yu Gothic UI", "Yu Gothic", "Hiragino Sans", Meiryo, sans-serif;
     --mono: "Cascadia Mono", Consolas, "BIZ UDGothic", Menlo, monospace;
-    --cy: 50vh; --ch: min(310px, 46vh);
   }
   * { box-sizing: border-box; margin: 0; }
   [hidden] { display: none !important; }
   html, body { height: 100%; overflow: hidden; background: var(--bg); }
   body { color: var(--ink); font-family: var(--jp); font-weight: 700; user-select: none; }
 
-  #stage { position: fixed; inset: 0; will-change: transform; color: var(--on); }
+  /* 遊ぶ画面の高さの分け方：key はキー1つの大きさ、kb はキーボードの下の空き、pt は単語カードの上の空き、room はカードに使える高さ */
+  #stage {
+    position: fixed; inset: 0; will-change: transform; color: var(--on);
+    --key: min(54px, 5.4vh, (100vw - 490px) / 14.4); --kb: 84px; --pt: 150px;
+    --room: calc(100vh - var(--kb) - var(--key) * 4 - 52px - var(--pt)); --ch: min(310px, var(--room)); --cy: calc(var(--pt) + var(--room) / 2);
+  }
+  #stage.bare { --kb: 20px; }
   #plate, #words, #card { color: var(--ink); }
   /* オンライン対戦は単語カードを大きくして、上に2人のキー数を出す */
-  #stage.low { --cy: 59vh; --ch: min(460px, 44vh); }
+  #stage.low { --kb: 20px; --at: 100px; --pt: calc(var(--at) + 17vh); --ch: min(460px, var(--room)); }
   #stage.low #plate, #stage.low #words { width: min(1400px, 95vw); }
   canvas.full { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .screen { position: absolute; inset: 0; }
@@ -63,7 +68,11 @@
   #side h1 svg { width: min(400px, 26vh); height: auto; overflow: visible; }
   .logo-bomb, .logo-key { cursor: pointer; } .logo-bomb { transform-box: fill-box; transform-origin: 45% 60%; }
   /* モードのボタン：絵つきの白いキー。選んでいるものは、ほかのボタンと同じうすい黄色になる */
-  #modes { display: grid; width: 100%; gap: min(12px, 1.1vh); padding-bottom: 5px; }
+  #modes-box { position: relative; width: 100%; }
+  /* 右の矢印：2ページ目へ。2ページ目では左向きになって、もどる */
+  #mode-turn { position: absolute; left: calc(100% + 10px); top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 42px; height: 42px; padding: 0; } #mode-turn svg { width: 28px; height: 28px; fill: currentColor; stroke: currentColor; stroke-width: 3; stroke-linejoin: round; } #mode-turn.back svg { transform: scaleX(-1); }
+  @media (max-width: 800px) { #modes-box { padding-right: 48px; } #mode-turn { left: auto; right: 0; width: 38px; height: 38px; } }
+  #modes { display: grid; grid-template-rows: repeat(5, 1fr); width: 100%; gap: min(12px, 1.1vh); padding-bottom: 5px; }
   #modes button { display: flex; align-items: center; gap: 14px; text-align: left; color: var(--ink); background: var(--white); border-radius: 18px; padding: min(6px, .6vh) 18px min(6px, .6vh) 10px; }
   #modes button.sel { background: #ffe27a; }
   #modes i { flex: none; width: min(48px, 5.9vh); height: min(48px, 5.9vh); border-radius: 12px; background: var(--ink); padding: 6px; } #modes i svg { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -105,15 +114,16 @@
   #words { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: min(10px, 1.2vh); }
   #words > div { -webkit-text-stroke: 9px var(--white); paint-order: stroke fill; }
   #words > #w-kana { -webkit-text-stroke-width: 6px; }
-  #w-show { font-size: min(4.25rem, 10vw, 12vh, calc(84vw / var(--s, 1)), calc(940px / var(--s, 1))); line-height: 1.15; white-space: nowrap; }
-  #w-kana { font-size: min(1.25rem, 4vh, calc(84vw / var(--k, 1))); white-space: nowrap; min-height: 1.3em; }
+  #w-show { font-size: min(4.25rem, 10vw, 10vh, calc(84vw / var(--s, 1)), calc(940px / var(--s, 1))); line-height: 1.15; white-space: nowrap; }
+  #w-kana { font-size: min(1.25rem, 3.6vh, calc(84vw / var(--k, 1))); white-space: nowrap; min-height: 1.3em; }
   #w-roma {
     font-family: var(--mono); font-weight: 700; line-height: 1.3; text-align: center; word-break: break-all; max-width: min(84vw, 940px);
-    font-size: min(3.5rem, 8.6vh, calc(84vw / var(--n, 12) / .6), calc(940px / var(--n, 12) / .6));
+    font-size: min(3.5rem, 7.6vh, calc(84vw / var(--n, 12) / .6), calc(940px / var(--n, 12) / .6));
   }
-  #stage.low #w-show { font-size: min(8rem, 12vw, 14vh, calc(88vw / var(--s, 1)), calc(1280px / var(--s, 1))); }
-  #stage.low #w-kana { font-size: min(2rem, 4.4vh, calc(88vw / var(--k, 1))); }
-  #stage.low #w-roma { font-size: min(6rem, 10.8vh, calc(88vw / var(--n, 12) / .6), calc(1280px / var(--n, 12) / .6)); max-width: min(88vw, 1280px); }
+  #stage.low #w-show { font-size: min(8rem, 12vw, 10.5vh, calc(88vw / var(--s, 1)), calc(1280px / var(--s, 1))); }
+  #stage.low #w-kana { font-size: min(2rem, 3.6vh, calc(88vw / var(--k, 1))); }
+  #stage.low #w-roma { font-size: min(6rem, 8vh, calc(88vw / var(--n, 12) / .6), calc(1280px / var(--n, 12) / .6)); max-width: min(88vw, 1280px); }
+  #stage #w-roma.two { font-size: min(3.5rem, 6vh, calc(84vw / var(--n, 12) / .6), calc(940px / var(--n, 12) / .6)); } #stage.low #w-roma.two { font-size: min(4.5rem, 6vh, calc(88vw / var(--n, 12) / .6), calc(1280px / var(--n, 12) / .6)); } /* 長くて2行になるとき */
   /* コンボ：ノーミスで続いているキーの数。カードの右上に小さく出す。0のときは出さない */
   #combo-box { position: absolute; right: 26px; top: 18px; font-size: min(1.125rem, 2.8vh); line-height: 1.2; white-space: nowrap; font-variant-numeric: tabular-nums; } #combo-box b { display: inline-block; font-size: 1.5em; color: var(--red); margin-right: .1em; }
   @media (max-width: 760px) { #combo-box { right: 18px; top: 14px; font-size: 1rem; } }
@@ -122,12 +132,21 @@
   #r-now:not(:empty)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: .14em; background: var(--red); }
   #r-now.miss { background: var(--ink); color: var(--white); -webkit-text-stroke-width: 0; animation: miss .16s linear; }
   @keyframes miss { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
-  #next { position: absolute; left: 0; right: 0; top: calc(var(--cy) + var(--ch) / 2 + 20px); text-align: center; }
+  #next { position: absolute; left: 0; right: 0; top: calc(var(--cy) + var(--ch) / 2 + 18px); text-align: center; }
   .chip { background: var(--bg); border-radius: 10px; padding: .15em .6em; }
   #score { position: absolute; left: 24px; bottom: 16px; font-size: 1.375rem; line-height: 1.2; }
   #score b { font-size: min(5rem, 11vh); line-height: 1; font-variant-numeric: tabular-nums; margin-right: .08em; }
   #points { font-size: 1.125rem; font-variant-numeric: tabular-nums; margin-left: .7em; }
   #sub { position: absolute; right: 24px; bottom: 70px; display: flex; gap: 8px; font-size: 1.0625rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  /* 画面のキーボード：今押すキーが赤く光る。押すためのものではなく、見るだけ */
+  #keys { position: absolute; left: 50%; bottom: var(--kb); width: calc(var(--key) * 14); translate: -50% 0; font-size: calc(var(--key) * .42); line-height: 1; pointer-events: none; }
+  #keys div { display: flex; height: var(--key); } #keys div:nth-child(2) { padding-left: calc(var(--key) * .5); } #keys div:nth-child(3) { padding-left: calc(var(--key) * .8); }
+  #keys i { flex: none; position: relative; display: grid; place-items: center; width: calc(var(--key) - 4px); height: calc(var(--key) - 4px); margin: 2px; border: 2px solid var(--ink); border-radius: calc(var(--key) * .18); background: var(--white); color: var(--ink); font-style: normal; }
+  #keys .shift { width: calc(var(--key) * 1.3 - 4px); font-size: .68em; } #keys .shift:last-child { width: calc(var(--key) * 1.7 - 4px); }
+  #keys .home::after { content: ""; position: absolute; bottom: 9%; width: 30%; height: 2px; background: currentColor; }
+  #keys .lit { background: var(--red); color: var(--white); }
+  /* 設定で画面のキーボードを消したとき：そのぶん単語カードを広く使う */
+  #stage.nokeys { --key: 0px; } @media (min-width: 761px) { #stage.low.nokeys { --kb: 84px; } } #stage.low.nokeys #w-show { font-size: min(8rem, 12vw, 14vh, calc(88vw / var(--s, 1)), calc(1280px / var(--s, 1))); } #stage.low.nokeys #w-roma:not(.two) { font-size: min(6rem, 10.8vh, calc(88vw / var(--n, 12) / .6), calc(1280px / var(--n, 12) / .6)); }
   /* ノーミスゲージ */
   #gauge { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); width: min(380px, 32vw); text-align: center; font-size: 1.0625rem; white-space: nowrap; }
   #g-bar { position: relative; height: 30px; margin-top: 4px; border: 5px solid var(--ink); border-radius: 12px; background: var(--white); overflow: hidden; }
@@ -135,12 +154,14 @@
   /* せまい画面：下から順に、ボタン、キー数、ゲージ。ノーミスなどは爆弾の下に出す（対戦ではゲージの所） */
   @media (max-width: 1500px) { #points { display: block; margin-left: 0; } }
   @media (max-width: 760px) {
-    #stage:not(.low) { --ch: min(310px, 46vh, 100vh - 436px); }
+    #stage { --key: min(54px, 5.4vh, (100vw - 24px) / 14); --kb: 188px; --pt: 182px; } #stage.bare { --kb: 122px; } #stage.low { --kb: 152px; }
     #score { left: 16px; bottom: 62px; white-space: nowrap; font-size: 1.125rem; } #score b { font-size: 2.5rem; } #points { display: inline; margin-left: .5em; font-size: 1rem; } #gauge { bottom: 122px; width: 60vw; }
     #sub { left: 12px; right: 12px; top: 146px; bottom: auto; flex-wrap: wrap; justify-content: center; } #stage.low #sub { top: auto; bottom: 122px; }
   }
+  @media (min-width: 761px) and (max-width: 1100px) { #sub { flex-direction: column; align-items: flex-end; gap: 2px; } }
+  @media (max-height: 620px) { #bomb { width: 84px; height: 84px; top: 14px; font-size: 1.9rem; } #bomb.long { font-size: 1.5rem; } } @media (max-height: 620px) and (min-width: 761px) { #stage { --pt: 112px; } #stage.low { --at: 78px; } }
   /* オンライン対戦の2人のキー数 */
-  #arena { position: absolute; left: 0; right: 0; top: 100px; height: calc(var(--cy) - var(--ch) / 2 - 108px); display: flex; align-items: center; justify-content: center; }
+  #arena { position: absolute; left: 0; right: 0; top: var(--at); height: calc(var(--cy) - var(--ch) / 2 - var(--at) - 8px); display: flex; align-items: center; justify-content: center; }
   #race { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(860px, 92vw); text-align: center; line-height: 1.15; } #race.three { grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(1200px, 94vw); }
   #race small { font-size: .6em; }
   #race span { display: block; font-size: min(1.5rem, 3.4vh); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -279,9 +300,9 @@
   dialog#bests { width: min(960px, 94vw); padding: min(24px, 3vh) 28px min(28px, 3.4vh); }
   #best-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 20px; }
   #best-list { list-style: none; padding: 0; display: grid; grid-auto-rows: 1fr; gap: 14px; }
-  #best-list li { position: relative; overflow: hidden; display: grid; align-content: center; min-height: min(104px, 14vh); border: 5px solid var(--ink); border-radius: 22px; padding: 0 20px; }
+  #best-list li { position: relative; overflow: hidden; display: grid; align-content: center; min-height: min(84px, 11vh); border: 5px solid var(--ink); border-radius: 22px; padding: 0 20px; }
   #best-list span { font-size: min(1.1875rem, 3vh); line-height: 1.3; } #best-list b { font-size: min(2.25rem, 5.6vh); line-height: 1.2; font-variant-numeric: tabular-nums; }
-  #best-list i { position: absolute; right: 14px; top: 50%; width: min(78px, 11vh); translate: 0 -50%; padding: 9px; border-radius: 18px; background: var(--ink); } #best-list svg { display: block; width: 100%; overflow: visible; }
+  #best-list i { position: absolute; right: 14px; top: 50%; width: min(64px, 9vh); translate: 0 -50%; padding: 8px; border-radius: 16px; background: var(--ink); } #best-list svg { display: block; width: 100%; overflow: visible; }
   #best-eigo { border: 5px solid var(--ink); border-radius: 22px; overflow: hidden; background: #fff; } #best-eigo table { width: 100%; height: 100%; border-collapse: collapse; text-align: center; font-size: min(1.0625rem, 2.8vh); line-height: 1.3; font-variant-numeric: tabular-nums; }
   #best-eigo :is(th, td) { padding: min(4px, .5vh) 6px; } #best-eigo tr + tr :is(th, td) { border-top: 2px solid var(--line); } #best-eigo thead th { background: var(--ink); color: var(--white); }
   #best-eigo tbody th { width: 4.4em; } #best-eigo .e { background: var(--yellow); } #best-eigo .j { background: #d4220f; color: var(--white); } #best-eigo .h { background: #3a3026; color: var(--white); } #best-eigo .none { color: #b9b0a4; }
@@ -383,6 +404,7 @@
   <div id="arena" hidden></div>
   <div id="plate" hidden></div>
   <canvas id="fx" class="full"></canvas>
+  <div id="keys" aria-hidden="true" hidden></div>
 
   <div id="bomb" hidden role="timer" aria-label="残り"><b id="bomb-n">60</b></div>
 
@@ -422,7 +444,7 @@
           </g>
         </svg>
       </h1>
-      <div id="modes"></div>
+      <div id="modes-box"><div id="modes"></div><button id="mode-turn" class="sub small"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4L17 12L8 20Z"/></svg></button></div>
       <div id="menu">
         <button class="sub small" data-open="shop">ショップ</button>
         <button class="sub small" data-open="titles">実績</button>
@@ -615,6 +637,7 @@
         <label><span>画面の揺れ</span><input type="checkbox" role="switch" data-opt="shake"></label>
         <label><span>焦げ跡</span><input type="checkbox" role="switch" data-opt="marks"></label>
         <label><span>ふりがな</span><input type="checkbox" role="switch" data-opt="furigana"></label>
+        <label><span>画面キーボード</span><input type="checkbox" role="switch" data-opt="keyboard"></label>
         <label><span>ローマ字を大文字にする</span><input type="checkbox" role="switch" data-opt="upper"></label>
       </section>
       <section class="group"><h3 class="ray d"><span>音</span></h3>
@@ -637,10 +660,10 @@
 
 <script>
 'use strict';
-/* ========== 単語 ==========  「表示 よみ」を足せば増やせます。読みが複数あれば「表示 よみ 別のよみ」。難しい言葉は入れない。漢字にはふりがなが出る */
+/* ========== 単語 ==========  「表示 よみ」を足せば増やせます。読みが複数あれば「表示 よみ 別のよみ」。難しい言葉は入れない。漢字にはふりがなが出る。！と？は、よみにも全角で書く（Shift+1 と Shift+/ で打つ） */
 const parse = s => s.trim().split(/[|\n]/).map(w => w.trim().split(' '));
 const WORDS = parse(`
-爆発 ばくはつ|大爆発 だいばくはつ|爆弾 ばくだん|花火 はなび|手持ち花火 てもちはなび|火花 ひばな|打ち上げ うちあげ|火山 かざん|火事 かじ|たき火 たきび
+！爆発の達人！ ！ばくはつのたつじん！|爆発 ばくはつ|大爆発 だいばくはつ|爆弾 ばくだん|花火 はなび|手持ち花火 てもちはなび|火花 ひばな|打ち上げ うちあげ|火山 かざん|火事 かじ|たき火 たきび
 雷 かみなり|台風 たいふう|流れ星 ながれぼし|宇宙 うちゅう|太陽 たいよう|星空 ほしぞら|青空 あおぞら|夕焼け ゆうやけ|雪だるま ゆきだるま|大雨 おおあめ
 天気 てんき|山登り やまのぼり|川遊び かわあそび|海 うみ|森 もり|雪合戦 ゆきがっせん|三日月 みかづき|朝日 あさひ|水たまり みずたまり|落ち葉 おちば
 寿司 すし|味噌汁 みそしる|唐揚げ からあげ|焼き肉 やきにく|ラーメン らーめん|カレーライス かれーらいす|おにぎり おにぎり|たこ焼き たこやき|納豆 なっとう|豆腐 とうふ
@@ -746,26 +769,91 @@ const WORDS = parse(`
 タイピング たいぴんぐ|マウス まうす|ネジ ねじ|歯車 はぐるま|発明 はつめい|設計図 せっけいず|工事現場 こうじげんば|機械 きかい|発電所 はつでんしょ|ゼンマイ ぜんまい
 プロペラ ぷろぺら|ダイヤモンド だいやもんど|水晶 すいしょう|金貨 きんか|銀貨 ぎんか|真珠 しんじゅ|王冠 おうかん|パラシュート ぱらしゅーと|トランポリン とらんぽりん|キャラクター きゃらくたー`);
 const LONG = parse(`
-隣の客はよく柿食う客だ となりのきゃくはよくかきくうきゃくだ
-赤巻紙青巻紙黄巻紙 あかまきがみあおまきがみきまきがみ
-庭には二羽にわとりがいる にわにはにわにわとりがいる
-生麦生米生卵を三回続けて言う なまむぎなまごめなまたまごをさんかいつづけていう
-カエルぴょこぴょこ三ぴょこぴょこ合わせてぴょこぴょこ六ぴょこぴょこ かえるぴょこぴょこみぴょこぴょこあわせてぴょこぴょこむぴょこぴょこ
-花火に火がついたので全力で逃げる はなびにひがついたのでぜんりょくでにげる
-宿題を爆発させても先生は許してくれない しゅくだいをばくはつさせてもせんせいはゆるしてくれない
-冷蔵庫に入れておいたプリンが誰かに食べられた れいぞうこにいれておいたぷりんがだれかにたべられた
-扇風機の前で宇宙人の真似をして遊ぶ せんぷうきのまえでうちゅうじんのまねをしてあそぶ
-昼休みにみんなでカレーライスを食べている ひるやすみにみんなでかれーらいすをたべている
-電車に乗り遅れて朝まで町を歩き続けた でんしゃにのりおくれてあさまでまちをあるきつづけた
-新幹線の窓から見えた富士山が大きくて驚いた しんかんせんのまどからみえたふじさんがおおきくておどろいた
-いきなり全力で走ると足がつるので気をつけよう いきなりぜんりょくではしるとあしがつるのできをつけよう
-目覚まし時計を七個並べても起きられない朝がある めざましどけいをななこならべてもおきられないあさがある
-打ち上げ花火が夜空いっぱいに広がった うちあげはなびがよぞらいっぱいにひろがった
-この文を一文字も間違えずに打てたら名人だ このぶんをひともじもまちがえずにうてたらめいじんだ このぶんをいちもじもまちがえずにうてたらめいじんだ
-火山でマシュマロを焼くのは絶対にやめましょう かざんでましゅまろをやくのはぜったいにやめましょう
-キーボードを叩きすぎて指先から煙が出てきた きーぼーどをたたきすぎてゆびさきからけむりがでてきた
-負けられない戦いの前におやつを食べておく まけられないたたかいのまえにおやつをたべておく
-犬の散歩をしていたら犬に散歩されていた いぬのさんぽをしていたらいぬにさんぽされていた`);
+おはよう今日はいい天気だね おはようきょうはいいてんきだね
+昨日の夜は何時に寝たの？ きのうのよるはなんじにねたの？
+朝ごはんはもう食べた？ あさごはんはもうたべた？
+お腹すいたから何か食べに行こうよ おなかすいたからなにかたべにいこうよ
+今日の夜ごはんは何がいい？ きょうのよるごはんはなにがいい？
+駅に着いたら電話してね えきについたらでんわしてね
+ごめんあと五分くらいで着くよ ごめんあとごふんくらいでつくよ
+電車が遅れているから少し遅刻しそう でんしゃがおくれているからすこしちこくしそう
+明日は雨が降るから傘を持って行ったほうがいいよ あしたはあめがふるからかさをもっていったほうがいいよ あすはあめがふるからかさをもっていったほうがいいよ
+宿題が終わったら一緒に遊ぼう しゅくだいがおわったらいっしょにあそぼう
+その服すごく似合ってるね！ そのふくすごくにあってるね！
+最近おすすめの映画って何かある？ さいきんおすすめのえいがってなにかある？
+週末はどこかに出かける予定ある？ しゅうまつはどこかにでかけるよていある？
+テストの勉強をまだ全然していない てすとのべんきょうをまだぜんぜんしていない
+ちょっとコンビニに寄ってもいい？ ちょっとこんびにによってもいい？
+昨日見たドラマの続きが気になって眠れない きのうみたどらまのつづきがきになってねむれない
+鍵をどこに置いたか忘れちゃった かぎをどこにおいたかわすれちゃった
+冷蔵庫のプリンを食べたのは誰？ れいぞうこのぷりんをたべたのはだれ？
+お風呂が沸いたから先に入っていいよ おふろがわいたからさきにはいっていいよ
+寒いからもう少し寝ていたいな さむいからもうすこしねていたいな
+帰りに牛乳と卵を買ってきてくれる？ かえりにぎゅうにゅうとたまごをかってきてくれる？
+スマホの充電が切れそうで困ってる すまほのじゅうでんがきれそうでこまってる
+お店が混んでいたから別の所にしよう おみせがこんでいたからべつのところにしよう
+写真を撮りたいからそこに並んで しゃしんをとりたいからそこにならんで
+久しぶりだけど元気にしてた？ ひさしぶりだけどげんきにしてた？
+今度の休みにみんなで集まろうよ こんどのやすみにみんなであつまろうよ
+このラーメン思ったより辛いね このらーめんおもったよりからいね
+犬の散歩に行ってくるね いぬのさんぽにいってくるね
+忘れ物がないかもう一回確認して わすれものがないかもういっかいかくにんして
+バスが来るまでまだ十分もあるよ ばすがくるまでまだじゅっぷんもあるよ ばすがくるまでまだじっぷんもあるよ
+手伝ってくれてありがとう助かったよ てつだってくれてありがとうたすかったよ
+眠いけどあと少しだけ頑張ろう ねむいけどあとすこしだけがんばろう
+誕生日のプレゼントは何が欲しい？ たんじょうびのぷれぜんとはなにがほしい？
+髪を切ったのに誰も気づいてくれない かみをきったのにだれもきづいてくれない
+部屋を片付けたら気分がすっきりした へやをかたづけたらきぶんがすっきりした
+次の信号を右に曲がったところだよ つぎのしんごうをみぎにまがったところだよ
+今日は早く帰ってゆっくり休んでね きょうははやくかえってゆっくりやすんでね
+この問題の答えを教えてくれない？ このもんだいのこたえをおしえてくれない？
+夏休みに家族で海へ行ったんだ なつやすみにかぞくでうみへいったんだ
+楽しかったからまた一緒に行こうね！ たのしかったからまたいっしょにいこうね！
+新しい靴を買ったら足が痛くなった あたらしいくつをかったらあしがいたくなった
+隣の席の人に消しゴムを借りた となりのせきのひとにけしごむをかりた
+お昼は友達とハンバーガーを食べたよ おひるはともだちとはんばーがーをたべたよ
+エアコンをつけたまま寝たら風邪をひいた えあこんをつけたままねたらかぜをひいた
+体調が悪いなら無理しないで休んで たいちょうがわるいならむりしないでやすんで
+荷物が重いから半分持ってくれる？ にもつがおもいからはんぶんもってくれる？
+ちょっと待って今すぐ準備するから ちょっとまっていますぐじゅんびするから
+道に迷ったから地図を送ってほしい みちにまよったからちずをおくってほしい
+いつも話を聞いてくれてありがとう いつもはなしをきいてくれてありがとう
+また明日学校で会おうね またあしたがっこうであおうね またあすがっこうであおうね`);
+
+/* ========== 国名 ==========  日本の外務省の数え方にそった196か国（日本をふくむ）。「・」は打たないので、よみには入れない */
+const COUNTRIES = parse(`
+日本 にほん にっぽん|韓国 かんこく|中国 ちゅうごく|モンゴル もんごる|インド いんど|インドネシア いんどねしあ|カンボジア かんぼじあ|シンガポール しんがぽーる|スリランカ すりらんか|タイ たい|ネパール ねぱーる|パキスタン ぱきすたん|バングラデシュ ばんぐらでしゅ|東ティモール ひがしてぃもーる|フィリピン ふぃりぴん|ブータン ぶーたん|ブルネイ ぶるねい|ベトナム べとなむ|マレーシア まれーしあ|ミャンマー みゃんまー|モルディブ もるでぃぶ|ラオス らおす
+オーストラリア おーすとらりあ|キリバス きりばす|クック諸島 くっくしょとう|サモア さもあ|ソロモン諸島 そろもんしょとう|ツバル つばる|トンガ とんが|ナウル なうる|ニウエ にうえ|ニュージーランド にゅーじーらんど|バヌアツ ばぬあつ|パプアニューギニア ぱぷあにゅーぎにあ|パラオ ぱらお|フィジー ふぃじー|マーシャル諸島 まーしゃるしょとう|ミクロネシア みくろねしあ
+アメリカ あめりか|カナダ かなだ|アルゼンチン あるぜんちん|アンティグア・バーブーダ あんてぃぐあばーぶーだ|ウルグアイ うるぐあい|エクアドル えくあどる|エルサルバドル えるさるばどる|ガイアナ がいあな|キューバ きゅーば|グアテマラ ぐあてまら|グレナダ ぐれなだ|コスタリカ こすたりか|コロンビア ころんびあ|ジャマイカ じゃまいか|スリナム すりなむ|セントクリストファー・ネービス せんとくりすとふぁーねーびす|セントビンセント・グレナディーン せんとびんせんとぐれなでぃーん|セントルシア せんとるしあ|チリ ちり|ドミニカ国 どみにかこく|ドミニカ共和国 どみにかきょうわこく|トリニダード・トバゴ とりにだーどとばご|ニカラグア にからぐあ|ハイチ はいち|パナマ ぱなま|バハマ ばはま|パラグアイ ぱらぐあい|バルバドス ばるばどす|ブラジル ぶらじる|ベネズエラ べねずえら|ベリーズ べりーず|ペルー ぺるー|ボリビア ぼりびあ|ホンジュラス ほんじゅらす|メキシコ めきしこ
+アイスランド あいすらんど|アイルランド あいるらんど|アゼルバイジャン あぜるばいじゃん|アルバニア あるばにあ|アルメニア あるめにあ|アンドラ あんどら|イギリス いぎりす|イタリア いたりあ|ウクライナ うくらいな|ウズベキスタン うずべきすたん|エストニア えすとにあ|オーストリア おーすとりあ|オランダ おらんだ|カザフスタン かざふすたん|北マケドニア きたまけどにあ|キプロス きぷろす|ギリシャ ぎりしゃ|キルギス きるぎす|クロアチア くろあちあ|コソボ こそぼ|サンマリノ さんまりの|ジョージア じょーじあ|スイス すいす|スウェーデン すうぇーでん|スペイン すぺいん|スロバキア すろばきあ|スロベニア すろべにあ
+セルビア せるびあ|タジキスタン たじきすたん|チェコ ちぇこ|デンマーク でんまーく|ドイツ どいつ|トルクメニスタン とるくめにすたん|ノルウェー のるうぇー|バチカン ばちかん|ハンガリー はんがりー|フィンランド ふぃんらんど|フランス ふらんす|ブルガリア ぶるがりあ|ベラルーシ べらるーし|ベルギー べるぎー|ポーランド ぽーらんど|ボスニア・ヘルツェゴビナ ぼすにあへるつぇごびな|ポルトガル ぽるとがる|マルタ まるた|モナコ もなこ|モルドバ もるどば|モンテネグロ もんてねぐろ|ラトビア らとびあ|リトアニア りとあにあ|リヒテンシュタイン りひてんしゅたいん|ルーマニア るーまにあ|ルクセンブルク るくせんぶるく|ロシア ろしあ
+アフガニスタン あふがにすたん|アラブ首長国連邦 あらぶしゅちょうこくれんぽう|イエメン いえめん|イスラエル いすらえる|イラク いらく|イラン いらん|オマーン おまーん|カタール かたーる|クウェート くうぇーと|サウジアラビア さうじあらびあ|シリア しりあ|トルコ とるこ|バーレーン ばーれーん|ヨルダン よるだん|レバノン ればのん
+アルジェリア あるじぇりあ|アンゴラ あんごら|ウガンダ うがんだ|エジプト えじぷと|エスワティニ えすわてぃに|エチオピア えちおぴあ|エリトリア えりとりあ|ガーナ がーな|カーボベルデ かーぼべるで|ガボン がぼん|カメルーン かめるーん|ガンビア がんびあ|ギニア ぎにあ|ギニアビサウ ぎにあびさう|ケニア けにあ|コートジボワール こーとじぼわーる|コモロ こもろ|コンゴ共和国 こんごきょうわこく|コンゴ民主共和国 こんごみんしゅきょうわこく|サントメ・プリンシペ さんとめぷりんしぺ|ザンビア ざんびあ|シエラレオネ しえられおね|ジブチ じぶち|ジンバブエ じんばぶえ|スーダン すーだん|セーシェル せーしぇる|赤道ギニア せきどうぎにあ
+セネガル せねがる|ソマリア そまりあ|タンザニア たんざにあ|チャド ちゃど|中央アフリカ ちゅうおうあふりか|チュニジア ちゅにじあ|トーゴ とーご|ナイジェリア ないじぇりあ|ナミビア なみびあ|ニジェール にじぇーる|ブルキナファソ ぶるきなふぁそ|ブルンジ ぶるんじ|ベナン べなん|ボツワナ ぼつわな|マダガスカル まだがすかる|マラウイ まらうい|マリ まり|南アフリカ みなみあふりか|南スーダン みなみすーだん|モーリシャス もーりしゃす|モーリタニア もーりたにあ|モザンビーク もざんびーく|モロッコ もろっこ|リビア りびあ|リベリア りべりあ|ルワンダ るわんだ|レソト れそと`);
+
+/* ========== 難読漢字 ==========  読みがいくつかあるものは、どれで打ってもよい */
+const NANDOKU = parse(`
+海豚 いるか|海豹 あざらし|海象 せいうち|海驢 あしか|河豚 ふぐ|河馬 かば|海月 くらげ|海星 ひとで|海老 えび|海胆 うに|烏賊 いか|蛸 たこ|栗鼠 りす|土竜 もぐら|蝙蝠 こうもり
+蜥蜴 とかげ|守宮 やもり|井守 いもり|蝸牛 かたつむり|蜘蛛 くも|蜻蛉 とんぼ|蟷螂 かまきり|飛蝗 ばった|天道虫 てんとうむし|甲虫 かぶとむし こうちゅう|百足 むかで|蚯蚓 みみず|蛞蝓 なめくじ|蟋蟀 こおろぎ|雲雀 ひばり
+啄木鳥 きつつき|家鴨 あひる|不如帰 ほととぎす|百舌 もず|翡翠 かわせみ ひすい|木菟 みみずく|梟 ふくろう|鸚鵡 おうむ|孔雀 くじゃく|駱駝 らくだ|驢馬 ろば|馴鹿 となかい|麒麟 きりん|獅子 しし|山羊 やぎ
+秋刀魚 さんま|鰯 いわし|鯖 さば|鮪 まぐろ|鰹 かつお|鮭 さけ しゃけ|鱈 たら|鰻 うなぎ|鯵 あじ|鯛 たい|鮫 さめ|鯱 しゃち|鰐 わに|柳葉魚 ししゃも|公魚 わかさぎ
+太刀魚 たちうお|細魚 さより|翻車魚 まんぼう|泥鰌 どじょう|浅蜊 あさり|蛤 はまぐり|栄螺 さざえ|牡蠣 かき|蜆 しじみ|海鼠 なまこ|寄居虫 やどかり|蝦蛄 しゃこ
+向日葵 ひまわり|紫陽花 あじさい|秋桜 こすもす|蒲公英 たんぽぽ|百合 ゆり|薔薇 ばら|菫 すみれ|土筆 つくし|山茶花 さざんか|百日紅 さるすべり|金木犀 きんもくせい|仙人掌 さぼてん|無花果 いちじく|柘榴 ざくろ|枇杷 びわ
+西瓜 すいか|南瓜 かぼちゃ|胡瓜 きゅうり|茄子 なす なすび|人参 にんじん|牛蒡 ごぼう|蓮根 れんこん|大蒜 にんにく|生姜 しょうが|山葵 わさび|玉蜀黍 とうもろこし|椎茸 しいたけ|木耳 きくらげ|若布 わかめ|昆布 こんぶ こぶ
+心太 ところてん|蒟蒻 こんにゃく|蒲鉾 かまぼこ|竹輪 ちくわ|饂飩 うどん|蕎麦 そば|素麺 そうめん|雲呑 わんたん|焼売 しゅうまい|外郎 ういろう|羊羹 ようかん|煎餅 せんべい|金平糖 こんぺいとう|善哉 ぜんざい|珈琲 こーひー
+檸檬 れもん|林檎 りんご|葡萄 ぶどう|蜜柑 みかん|胡桃 くるみ|銀杏 いちょう ぎんなん|団栗 どんぐり|糸瓜 へちま|瓢箪 ひょうたん|冬瓜 とうがん|雪花菜 おから|小豆 あずき
+案山子 かかし|風呂敷 ふろしき|箪笥 たんす|炬燵 こたつ|団扇 うちわ|扇子 せんす|行灯 あんどん|提灯 ちょうちん|蝋燭 ろうそく|硝子 がらす|釦 ぼたん|足袋 たび|草履 ぞうり|草鞋 わらじ|下駄 げた
+簪 かんざし|暖簾 のれん|屏風 びょうぶ|襖 ふすま|硯 すずり|算盤 そろばん|歌留多 かるた|双六 すごろく|独楽 こま|玩具 おもちゃ がんぐ|達磨 だるま|神輿 みこし|注連縄 しめなわ|松明 たいまつ|狼煙 のろし
+絨毯 じゅうたん|絆創膏 ばんそうこう|合羽 かっぱ|剃刀 かみそり|鋏 はさみ|鋸 のこぎり|束子 たわし|薬缶 やかん|俎板 まないた|杓文字 しゃもじ|蒸籠 せいろ せいろう|如雨露 じょうろ|喇叭 らっぱ|洋琴 ぴあの|提琴 ばいおりん
+鞦韆 ぶらんこ|洋灯 らんぷ|自鳴琴 おるごーる|頁 ぺーじ|燐寸 まっち|背広 せびろ|匙 さじ|梯子 はしご|欄干 らんかん
+五月雨 さみだれ|時雨 しぐれ|雪崩 なだれ|氷柱 つらら|霙 みぞれ|霰 あられ|雹 ひょう|陽炎 かげろう|蜃気楼 しんきろう|東雲 しののめ|黄昏 たそがれ|十六夜 いざよい|疾風 はやて しっぷう|野分 のわき|漣 さざなみ
+飛沫 しぶき ひまつ|不知火 しらぬい|旋風 つむじかぜ せんぷう|明後日 あさって みょうごにち|一昨日 おととい いっさくじつ|睦月 むつき|如月 きさらぎ|弥生 やよい|卯月 うづき|皐月 さつき|水無月 みなづき|文月 ふみづき ふづき|葉月 はづき|神無月 かんなづき|師走 しわす
+流石 さすが|所謂 いわゆる|漸く ようやく|殆ど ほとんど|強か したたか|只管 ひたすら|頗る すこぶる|暫く しばらく|悉く ことごとく|徐に おもむろに|予め あらかじめ|欠伸 あくび|吃逆 しゃっくり|鼾 いびき|嚔 くしゃみ
+黒子 ほくろ くろこ|雀斑 そばかす|火傷 やけど|痣 あざ|瘤 こぶ|眩暈 めまい|笑窪 えくぼ|悪戯 いたずら|胡坐 あぐら|土産 みやげ|老舗 しにせ|玄人 くろうと|素人 しろうと|若人 わこうど|仲人 なこうど
+息吹 いぶき|台詞 せりふ|為替 かわせ|流行る はやる|相応しい ふさわしい|夥しい おびただしい|清々しい すがすがしい|瑞々しい みずみずしい|忌々しい いまいましい|擽ったい くすぐったい|煌めく きらめく|囁く ささやく|呟く つぶやく|嘯く うそぶく|跪く ひざまずく
+躓く つまずく|蹲る うずくまる|貪る むさぼる|弄る いじる|齎す もたらす|呵責 かしゃく|矛盾 むじゅん|齟齬 そご|杜撰 ずさん|破綻 はたん|脆弱 ぜいじゃく|忖度 そんたく|辣腕 らつわん|未曽有 みぞう|御用達 ごようたし ごようたつ
+出納 すいとう|反故 ほご|凡例 はんれい|境内 けいだい|建立 こんりゅう|解熱 げねつ|律儀 りちぎ|一途 いちず|雑魚 ざこ|魑魅魍魎 ちみもうりょう|阿鼻叫喚 あびきょうかん|四面楚歌 しめんそか|臥薪嘗胆 がしんしょうたん|画竜点睛 がりょうてんせい|傍若無人 ぼうじゃくぶじん
+有象無象 うぞうむぞう|一目瞭然 いちもくりょうぜん`);
 
 /* ========== 英単語 ==========  「英語 意味 意味のよみ」を足せば増やせます。意味がひらがなだけなら、よみは書かなくてよい。学年はめやす */
 const EIGO = [
@@ -850,7 +938,12 @@ const MODES = [
   { id: 'long', name: '120秒 長文', desc: '長い文だけを120秒', unit: '文', limit: 120, gauge: 25, gain: 2, long: true, lead: '120秒で打てたキー' },
   { id: 'eigo', name: '60秒 英単語', desc: '小3から高3までの英単語', unit: '語', limit: 60, gauge: 25, gain: 2, lead: '60秒で打てたキー' },
   { id: 'create', name: 'クリエイト', desc: '自分で作って、IDで友だちに配れる', unit: '語' },
+  // ここから2ページ目
+  { id: 'kuni', name: '60秒 国名', desc: '196の国の名前だけを打つ', unit: 'か国', limit: 60, gauge: 25, gain: 2, list: COUNTRIES, lead: '60秒で打てたキー' },
+  { id: 'nandoku', name: '80秒 難読漢字', desc: '読みにくい漢字だけを80秒', unit: '語', limit: 80, gauge: 25, gain: 2, list: NANDOKU, lead: '80秒で打てたキー' },
+  { id: 'free', name: '練習', desc: '時間制限なし。「終わる」を押すまで単語が出る', unit: '語', limit: Infinity, lead: '打ったキー' },
 ];
+const PAGE = 5, pageOf = id => MODES.findIndex(x => x.id === id) / PAGE | 0; // タイトルでは5つずつ、ページに分けて出す
 // 長文の部屋のオンライン対戦。モード一覧には出さず、部屋主が長文の部屋を作ったときだけ使う
 const ONLINE_LONG = { ...MODES[1], unit: '文', limit: 120, long: true, lead: '120秒で打てたキー' };
 // 英単語は、打ち方と学年を save.eigo に覚えておき、その組み合わせごとに自己ベストを残す
@@ -860,7 +953,7 @@ function eigoMode() {
   const { to, grade } = save.eigo, g = gradeOf(grade), way = EIGO_TO[to];
   return { ...modeOf('eigo'), name: `60秒 英単語 ${g.name} ${way.name}`, key: eigoKey(to, grade), mean: way.mean, words: g.words.map(way.word) };
 }
-const KEY_IDS = ['sixty', 'long', ...Object.keys(EIGO_TO).flatMap(to => EIGO.map(g => eigoKey(to, g.id)))]; // 自己ベストを残すもの
+const KEY_IDS = ['sixty', 'long', 'kuni', 'nandoku', ...Object.keys(EIGO_TO).flatMap(to => EIGO.map(g => eigoKey(to, g.id)))]; // 自己ベストを残すもの
 
 const L = 'stroke="#17120e" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"';
 const svg = inner => `<svg viewBox="0 0 200 200" aria-hidden="true">${inner}</svg>`;
@@ -873,6 +966,9 @@ const ART = {
   long: `<path d="M40 24H160V164H40Z" fill="#fffaf0"/><rect x="24" y="8" width="152" height="26" rx="13" fill="#ffc71f"/><rect x="24" y="160" width="152" height="26" rx="13" fill="#ffc71f"/><path d="M62 58H138M62 84H138M62 110H138" stroke="#17120e" stroke-width="9" stroke-linecap="round"/><path d="M62 136H100" stroke="#e5261a" stroke-width="9" stroke-linecap="round"/>`,
   create: `<path d="M14 150H186" stroke="#fffaf0" stroke-width="12" stroke-linecap="round"/><rect x="18" y="92" width="52" height="42" rx="10" fill="#fffaf0"/><rect x="78" y="92" width="62" height="42" rx="10" fill="#e5261a"/><path d="M158 150V30" stroke="#fffaf0" stroke-width="11" stroke-linecap="round"/><path d="M152 30L92 52L152 76Z" fill="#ffc71f"/>`,
   eigo: `<rect x="10" y="22" width="112" height="126" rx="20" fill="#fffaf0"/><text x="66" y="117" font-size="88" font-weight="700" text-anchor="middle" fill="#17120e">A</text><rect x="80" y="62" width="112" height="126" rx="20" fill="#e5261a" stroke="#17120e" stroke-width="9"/><text x="136" y="155" font-size="80" font-weight="700" text-anchor="middle" fill="#fffaf0">あ</text>`,
+  nandoku: `<rect x="14" y="30" width="156" height="156" rx="24" fill="#fffaf0"/><text x="92" y="150" font-size="116" font-weight="700" text-anchor="middle" fill="#17120e">難</text><circle cx="162" cy="42" r="34" fill="#e5261a" stroke="#17120e" stroke-width="8"/><text x="162" y="60" font-size="50" font-weight="700" text-anchor="middle" fill="#fffaf0">？</text>`,
+  free: `<path d="M100 104C78 62 20 58 20 104S78 146 100 104S180 58 180 104S122 146 100 104Z" fill="none" stroke="#fffaf0" stroke-width="24" stroke-linejoin="round"/><circle cx="100" cy="104" r="20" fill="#e5261a"/>`,
+  kuni: `<circle cx="100" cy="104" r="84" fill="#fffaf0"/><path d="M16 104H184M100 20V188M30 62H170M30 146H170" stroke="#17120e" stroke-width="7"/><ellipse cx="100" cy="104" rx="42" ry="84" fill="none" stroke="#17120e" stroke-width="7"/><path d="M140 104C112 70 108 56 108 44a32 32 0 0 1 64 0C172 56 168 70 140 104Z" fill="#e5261a" stroke="#17120e" stroke-width="8" stroke-linejoin="round"/><circle cx="140" cy="44" r="11" fill="#fffaf0"/>`,
 };
 /* ========== ショップ ========== */
 const INK = '#17120e', RED = '#e5261a', WHITE = '#fffaf0';
@@ -908,7 +1004,7 @@ const fresh = () => ({
 let save = fresh(), uid = '';
 const persist = () => { if (uid) store.set('save:' + uid, save); };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const DEFAULTS = { shake: !calm, marks: true, furigana: true, upper: false, sound: true, sfxVol: 70, music: true, bgmVol: 45 };
+const DEFAULTS = { shake: !calm, marks: true, furigana: true, keyboard: true, upper: false, sound: true, sfxVol: 70, music: true, bgmVol: 45 };
 const opt = { ...DEFAULTS };
 
 const lvNeed = l => 80 + (l - 1) * 40;
@@ -950,9 +1046,9 @@ const ROMA = {};
   Object.assign(ROMA, {
     'し': ['shi', 'si', 'ci'], 'ち': ['chi', 'ti'], 'つ': ['tsu', 'tu'], 'ふ': ['fu', 'hu'], 'じ': ['ji', 'zi'],
     'か': ['ka', 'ca'], 'く': ['ku', 'cu', 'qu'], 'こ': ['ko', 'co'], 'せ': ['se', 'ce'],
-    'わ': ['wa'], 'を': ['wo'], 'ゔ': ['vu'], 'ー': ['-'],
+    'わ': ['wa'], 'を': ['wo'], 'ゔ': ['vu'], 'ー': ['-'], '！': ['!'], '？': ['?'],
     'ふぁ': ['fa'], 'ふぃ': ['fi'], 'ふぇ': ['fe'], 'ふぉ': ['fo'], 'てぃ': ['thi'], 'でぃ': ['dhi'],
-    'うぃ': ['wi'], 'うぇ': ['we'], 'とぅ': ['twu'], 'でゅ': ['dhu'],
+    'うぃ': ['wi'], 'うぇ': ['we'], 'とぅ': ['twu'], 'でゅ': ['dhu'], 'つぁ': ['tsa'], 'つぇ': ['tse'], 'つぉ': ['tso'],
   });
   const yoon = { 'き': ['ky'], 'ぎ': ['gy'], 'し': ['sh', 'sy'], 'じ': ['j', 'zy', 'jy'], 'ち': ['ch', 'ty', 'cy'], 'ぢ': ['dy'],
     'に': ['ny'], 'ひ': ['hy'], 'び': ['by'], 'ぴ': ['py'], 'み': ['my'], 'り': ['ry'] };
@@ -971,7 +1067,7 @@ function romaOptions(text, p) {
     return out;
   }
   if (c === 'っ') {
-    for (const [r, n] of romaOptions(text, p + 1)) if (/^[^aiueon\-lx]/.test(r)) out.push([r[0] + r, n + 1]);
+    for (const [r, n] of romaOptions(text, p + 1)) if (/^[^aiueon\-lx!?]/.test(r)) out.push([r[0] + r, n + 1]);
     for (const r of ['ltu', 'xtu', 'ltsu', 'xtsu']) out.push([r, 1]);
     return out;
   }
@@ -1204,7 +1300,7 @@ function drawSpark(g, p, f) {
 const alive = p => p.t < p.life;
 function drawFx(dt) {
   fx.clearRect(0, 0, W, H);
-  if (phase === 'ready' || phase === 'play') { if (!G.race) drawFuse(); } else if (phase === 'title') drawHeroSpark();
+  if (phase === 'ready' || phase === 'play') { if (!timeless()) drawFuse(); } else if (phase === 'title') drawHeroSpark();
   for (const r of rings) {
     r.t += dt; const k = Math.min(1, r.t / r.life);
     fx.strokeStyle = r.c; fx.lineWidth = 11 * (1 - k) + .1; fx.beginPath(); fx.arc(r.x, r.y, r.r * (1 - (1 - k) ** 3), 0, 7); fx.stroke();
@@ -1264,8 +1360,9 @@ function drawFinale(dt) {
 // 導火線：残り時間ぶんだけ描き、先端で火花を散らす
 function drawFuse() {
   const left = remain() / G.mode.limit;
-  const x0 = 130, x1 = W - 36, f = Math.min(1, Math.max(0, left)), end = x0 + (x1 - x0) * f;
-  const yAt = x => 78 + Math.sin((x - x0) / 58) * 11 * Math.min(1, (x - x0) / 60);
+  const b = $('bomb'), x0 = b.offsetLeft + b.offsetWidth - 6, y0 = b.offsetTop + b.offsetHeight / 2; // 爆弾の右はしの、まん中の高さから出す
+  const x1 = W - 36, f = Math.min(1, Math.max(0, left)), end = x0 + (x1 - x0) * f;
+  const yAt = x => y0 + Math.sin((x - x0) / 58) * 11 * Math.min(1, (x - x0) / 60);
   fx.lineCap = 'round'; fx.lineJoin = 'round'; fx.strokeStyle = INK; fx.lineWidth = 13; fx.beginPath();
   for (let x = x0; x <= end; x += 5) fx.lineTo(x, yAt(x));
   fx.lineTo(end, yAt(end)); fx.stroke();
@@ -1286,6 +1383,7 @@ const modeOf = id => MODES.find(x => x.id === id);
 const elapsed = () => phase === 'play' ? ((pausedAt || performance.now()) - startAt) / 1000 : 0;
 const remain = () => G.mode.limit + G.bonus - elapsed();
 const hurry = () => remain() <= 10;
+const timeless = () => G.mode.limit === Infinity; // 自作と練習は時間の決まりがないので、上の爆弾と導火線を出さない
 const ghostOn = () => G.mode.id === 'sixty' && save.pace.length > 0;
 const letter = s => opt.upper ? s.toUpperCase() : s; // 画面に出すローマ字。判定はいつも小文字でする
 
@@ -1295,7 +1393,7 @@ const toWord = w => ({ show: w[0], kana: w[1], reads: w.slice(1) });
 const rand = () => G.rand ? G.rand() : Math.random();
 function seeded(a) { return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function shuffled() {
-  const a = G.mode.words?.slice() || (G.mode.long ? LONG : WORDS).map(toWord);
+  const a = G.mode.words?.slice() || (G.mode.list || (G.mode.long ? LONG : WORDS)).map(toWord);
   for (let i = a.length - 1; i > 0; i--) { const j = rand() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
@@ -1307,15 +1405,26 @@ function advance() {
   if (G.race) { cur = G.race[G.count]; nxt = G.race[G.count + 1]; m = new Matcher(cur.reads); return; } // 自作は作った順に出す。打ち終わるまで次へは進めない
   cur = nxt || draw(); nxt = draw(); m = new Matcher(cur.reads);
 }
+/* ---------- 画面のキーボード（JIS配列） ---------- */
+const KEY_ROWS = ['1234567890-^¥', 'qwertyuiop@[', 'asdfghjkl;:]', 'zxcvbnm,./\\'], KEY_AT = { '!': '1', '?': '/' }; // KEY_AT：Shift といっしょに押す記号と、そのキー
+$('keys').innerHTML = KEY_ROWS.map((row, i) => { const shift = i === 3 ? '<i class="shift" data-k="shift">Shift</i>' : ''; return `<div>${shift}${[...row].map(c => `<i data-k="${c}"${'fj'.includes(c) ? ' class="home"' : ''}>${{ 1: '1 !', '/': '/ ?' }[c] || c.toUpperCase()}</i>`).join('')}${shift}</div>`; }).join('');
+const keyCaps = [...$('keys').querySelectorAll('i')];
+// 次に押せるキーをぜんぶ光らせる。「し」の s と c のように打ち方が分かれるときは、同時に光る
+function lightKeys() {
+  const on = new Set(); if (!G.wait) for (const { rest } of m.states) { const at = KEY_AT[rest[0]]; on.add(at || rest[0]); if (at) on.add('shift'); }
+  for (const k of keyCaps) k.classList.toggle('lit', on.has(k.dataset.k));
+}
 const nextText = () => nxt ? '次は ' + nxt.show : 'このあとゴール';
 function showWord() {
   $('w-show').textContent = cur.show; $('w-kana').hidden = kanaOff();
   $('w-show').style.setProperty('--s', cur.show.length);
-  $('w-roma').style.setProperty('--n', Math.min(40, Math.max(9, m.guide().length + 1))); // 40字を超えたら折り返す
+  const n = m.guide().length + 1, two = n > 40; $('w-roma').classList.toggle('two', two);
+  $('w-roma').style.setProperty('--n', two ? Math.max(40, Math.ceil(n / 2) + 1) : Math.max(9, n)); // 40字を超えたら2行にする
   $('next-text').textContent = nextText();
   renderWord();
 }
 function renderWord() {
+  lightKeys();
   if (G.wait) return; // 対戦の秒読み中は単語を出さない
   const g = m.guide(), kana = cur.hint ?? (m.states[0]?.text || cur.kana); // 読みが複数ある語は、打った文字に合う読みを出す
   $('w-kana').textContent = cur.show !== kana ? kana : ''; $('w-kana').style.setProperty('--k', kana.length);
@@ -1329,14 +1438,14 @@ function renderScore() {
 }
 function layout() {
   const word = phase === 'ready' || phase === 'play';
-  $('stage').classList.toggle('low', word && !!G.mode.low);
-  $('plate').hidden = $('words').hidden = !word;
-  $('arena').hidden = !(word && G.mode.low); $('quit').hidden = !word; $('gauge').hidden = !(word && G.mode.gauge); $('open-set').hidden = phase === 'users' || phase === 'title'; // タイトルでは、ボタンの並びの「設定」を使う
+  $('stage').classList.toggle('low', word && !!G.mode.low); $('stage').classList.toggle('bare', word && !G.mode.low && !G.mode.gauge);
+  $('plate').hidden = $('words').hidden = !word; $('keys').hidden = !word || !opt.keyboard; $('stage').classList.toggle('nokeys', !opt.keyboard);
+  $('arena').hidden = !(word && G.mode.low); $('quit').hidden = !word; $('quit').textContent = G.mode.id === 'free' ? '終わる（Esc）' : 'やめる（Esc）'; $('gauge').hidden = !(word && G.mode.gauge); $('open-set').hidden = phase === 'users' || phase === 'title'; // タイトルでは、ボタンの並びの「設定」を使う
 }
 function show(p) {
   phase = p;
   $('users').hidden = p !== 'users'; $('title').hidden = p !== 'title'; $('result').hidden = p !== 'result'; $('room').hidden = p !== 'room';
-  $('play').hidden = !(p === 'ready' || p === 'play'); $('bomb').hidden = $('play').hidden || !!G.race; // 自作は時間の決まりがないので、上の爆弾と導火線を出さない
+  $('play').hidden = !(p === 'ready' || p === 'play'); $('bomb').hidden = $('play').hidden || timeless();
   layout();
   if (document.activeElement) document.activeElement.blur();
 }
@@ -1361,7 +1470,7 @@ function start(id) {
 function ignite() { phase = 'play'; startAt = performance.now(); $('next-text').textContent = nextText(); }
 // 単語を隠して、まん中に大きく text を出す
 function cover(text) {
-  for (const k of ['w-kana', 'r-done', 'r-now', 'r-rest']) $(k).textContent = '';
+  for (const k of ['w-kana', 'r-done', 'r-now', 'r-rest']) $(k).textContent = ''; lightKeys();
   $('w-show').style.setProperty('--s', [...text].length); $('w-show').textContent = text;
 }
 // ひとりで遊ぶときは、スペースを押すと3、2、1が始まる
@@ -1475,8 +1584,8 @@ function wordDone() {
 
 function finish() {
   if (phase !== 'play') return;
-  G.sec = G.race ? Math.max(1, +elapsed().toFixed(1)) : G.mode.limit + G.bonus;
-  const [bx, by] = center($(G.race ? 'plate' : 'bomb')), id = runId, words = G.done.map(d => d.show);
+  G.sec = timeless() ? Math.max(1, +elapsed().toFixed(1)) : G.mode.limit + G.bonus;
+  const [bx, by] = center($(timeless() ? 'plate' : 'bomb')), id = runId, words = G.done.map(d => d.show);
   show('blast');
   if (G.mode.id === 'online') { G.over = true; report(); if (net?.host) flushScores(); G.due = performance.now() + 7000; }
   boom(bx, by, 3.4); runFinale(words);
@@ -1496,10 +1605,10 @@ function result() {
   if (id === 'online') setState('result');
   const won = G.win > 0, before = save.keys[key] || 0, news = [], lv0 = level().l, better = G.chars > before;
   let award = '', best = better ? '自己ベスト更新' : `自己ベスト ${before}キー`;
-  if (id !== 'online' && !G.race && better) { save.keys[key] = G.chars; if (id === 'sixty') save.pace = G.hits.map(t => +t.toFixed(2)); }
+  if (id !== 'online' && id !== 'free' && !G.race && better) { save.keys[key] = G.chars; if (id === 'sixty') save.pace = G.hits.map(t => +t.toFixed(2)); }
   if (won) save.wins++; else if (G.win < 0) save.losses++;
   if (versus) jingle(won ? [72, 76, 79, 84, 79, 84, 88] : many && at <= 3 ? [72, 76, 79, 84] : [64, 60, 55, 48], won ? .1 : .13);
-  let coins = Math.floor(G.points / 100) + (won ? 20 : 0); save.xp += G.chars + G.count * 5;
+  const free = id === 'free'; let coins = free ? 0 : Math.floor(G.points / 100) + (won ? 20 : 0); if (!free) save.xp += G.chars + G.count * 5; // 練習では、コインも経験値も増えない
   const up = level().l - lv0; if (up > 0) { coins += up * 50; news.push(`レベル${level().l}に上がった（+${up * 50}）`); }
   if (versus) best = `あなた ${scoreOf(me)}　${many ? place(list, other) + '位 ' : ''}${other.name} ${scoreOf(other)}`;
   else if (id === 'online') best = G.hostGone ? '部屋主が途中で抜けました' : 'ほかの人がみんな途中で抜けました';
@@ -1509,6 +1618,7 @@ function result() {
     if (got) award = `<b class="${isNew ? 'new' : ''}">${isNew ? '新しい実績：' : ''}${got.name}</b>`;
     best += next ? `／次の実績まであと${next.need - G.chars}キー` : '／最高の実績です';
   }
+  if (free) best = `${G.count}語・${G.sec < 60 ? '' : Math.floor(G.sec / 60) + '分'}${Math.floor(G.sec % 60)}秒`; // 練習は自己ベストを残さない
   if (id === 'create') { best = `${G.count}語・${G.chars}キー`; award = '<b class="new">クリア！</b>'; jingle([72, 76, 79, 84, 79, 84, 88], .1); }
   save.coins += coins; persist();
   const text = !versus ? (G.f ? (G.f / 1000).toFixed(2) : shownScore(me?.n ?? G.chars).toLocaleString()) : many ? at + '位' : won ? '勝ち' : G.win ? '負け' : '引き分け';
@@ -1517,7 +1627,7 @@ function result() {
   $('award').innerHTML = award; $('best').textContent = best;
   const acc = G.chars + G.miss ? Math.round(G.chars / (G.chars + G.miss) * 100) + '%' : '0%';
   for (const [k, v] of Object.entries({ words: G.count + G.mode.unit, acc, combo: G.maxCombo, speed: Math.round(G.chars / G.sec * 60), miss: G.miss, points: G.points })) $('s-' + k).textContent = v.toLocaleString();
-  const lv = level(); $('g-lv').textContent = `レベル${lv.l}`; $('g-xp').style.width = lv.f * 100 + '%'; $('g-coins').textContent = `+${coins}コイン`;
+  const lv = level(); $('g-lv').textContent = `レベル${lv.l}`; $('g-xp').style.width = lv.f * 100 + '%'; $('g-coins').textContent = `+${coins}コイン`; $('gain').hidden = free;
   $('detail').hidden = G.chars < 5 && !versus; $('card').classList.toggle('solo', $('detail').hidden); if (!$('detail').hidden) fillDetail();
   $('news').innerHTML = news.slice(0, 4).map(t => `<li>${t}</li>`).join('') + (news.length > 4 ? `<li>ほか${news.length - 4}件</li>` : '');
   $('copied').textContent = ''; renderAgain();
@@ -1541,14 +1651,14 @@ function fillDetail() {
   $('facts').innerHTML = rows.map(([k, t]) => `<li><span>${k}</span><b>${t}</b></li>`).join('');
 }
 function toTitle() { runId++; finale = []; G.wait = false; closeNet(); clearMarks(); renderTitle(); show('title'); }
-// 対戦の途中でやめたときは、部屋にもどる
-function quit() { persist(); if (G.mode.id === 'online' && net?.inRoom) { G.players.get(G.me).left = true; report(); enterRoom(); } else leave(); }
+// 対戦の途中でやめたときは、部屋にもどる。練習は「終わる」で結果を出す
+function quit() { persist(); if (G.mode.id === 'free' && phase === 'play') finish(); else if (G.mode.id === 'online' && net?.inRoom) { G.players.get(G.me).left = true; report(); enterRoom(); } else leave(); }
 // 作る画面からためしたときは、作る画面にもどる
 const testing = () => !!G.race && G.mode.test;
 function leave() { const back = testing(); toTitle(); if (back) openDlg('maker'); }
 
 function renderBomb() {
-  if (G.race) return;
+  if (timeless()) return;
   const s = Math.max(0, Math.ceil(remain() * 10) / 10).toFixed(1), [a, b] = s.split('.'); // 小数点から下は小さく出す
   if ($('bomb-n').textContent !== s) { $('bomb-n').innerHTML = `${a}<small>.${b}</small>`; $('bomb').classList.toggle('long', a.length > 2); }
   $('bomb').classList.toggle('hot', phase === 'play' && hurry());
@@ -1571,9 +1681,10 @@ addEventListener('keydown', e => {
   const on = e.target instanceof Element && e.target.closest('button');
   if (on && (e.key === 'Enter' || e.key === ' ')) return; // ボタン自身の動作に任せる
   // 日本語入力がオンのときは key が 'Process' になるので、物理キーから読む
-  let ch = e.key.length === 1 ? e.key.toLowerCase() : '';
+  let ch = e.key.length === 1 ? e.key.normalize('NFKC').toLowerCase() : '';
   if (!ch && /^Key[A-Z]$/.test(e.code)) ch = e.code[3].toLowerCase();
   if (!ch && e.code === 'Minus') ch = '-';
+  if (!ch && e.shiftKey) ch = { Digit1: '!', Slash: '?' }[e.code] || ''; // JIS配列：！は Shift+1、？は Shift+/
   const space = e.key === ' ' || e.code === 'Space', go = e.key === 'Enter' || space;
   if (go || ch === "'" || ch === '/' || e.key.startsWith('Arrow')) e.preventDefault();
   if (phase === 'users') { if (e.key.startsWith('Arrow')) moveUser(e.key); else if (go && !e.repeat) focusUser(); return; }
@@ -1582,7 +1693,7 @@ addEventListener('keydown', e => {
   if (phase === 'ready' || phase === 'play') {
     if (e.key === 'Escape') quit();
     else if (space && G.await) countdown(); // スペースで3、2、1が始まる
-    else if (/^[a-z\-]$/.test(ch)) typeChar(ch);
+    else if (/^[a-z\-!?]$/.test(ch)) typeChar(ch);
   } else if (phase === 'blast') {
     if ((go || e.key === 'Escape') && settled()) { runId++; finale = []; result(); } // 最後の爆破は飛ばせる
   } else if (phase === 'result') {
@@ -1592,8 +1703,11 @@ addEventListener('keydown', e => {
   }
 });
 function select(id) { if (save.mode === id) return; save.mode = id; persist(); renderPick(); $('hero').animate([{ scale: .965 }, { scale: 1 }], 130); }
-function moveSel(key) {
-  const i = MODES.findIndex(x => x.id === save.mode) + (key === 'ArrowUp' || key === 'ArrowLeft' ? -1 : 1);
+// モードのページをめくって、そのページのいちばん上を選ぶ
+function turnPage() { select(MODES[(pageOf(save.mode) + 1) % Math.ceil(MODES.length / PAGE) * PAGE].id); }
+function moveSel(key) { // 上下でモード、左右でページ
+  if (key === 'ArrowLeft' || key === 'ArrowRight') return turnPage();
+  const i = MODES.findIndex(x => x.id === save.mode) + (key === 'ArrowUp' ? -1 : 1);
   select(MODES[(i + MODES.length) % MODES.length].id);
 }
 // 爆発をカードやロゴの手前に出す
@@ -1670,7 +1784,6 @@ function renderTitle() {
   $('st-name').textContent = userName();
   $('st-lv').textContent = `レベル${lv.l}`; $('st-xp').style.width = lv.f * 100 + '%'; $('st-title').textContent = titleOf(save); $('st-coins').textContent = save.coins.toLocaleString() + 'コイン';
   $('st-face').innerHTML = `<svg viewBox="-4 -20 220 220" aria-hidden="true">${FUSE}<circle cx="100" cy="112" r="88" fill="${INK}"/><path d="M27 143A79 79 0 0 1 129 39A89 89 0 0 0 27 143Z" fill="#3b2d21"/><text x="100" y="143" font-size="${lv.l > 999 ? 42 : lv.l > 99 ? 56 : 84}" fill="#fffaf0" text-anchor="middle">${lv.l}</text></svg>`;
-  $('modes').innerHTML = MODES.map(x => `<button data-mode="${x.id}"><i>${svg(ART[x.id])}</i><strong>${x.name}</strong></button>`).join('');
   renderPick();
 }
 function record(id) {
@@ -1681,7 +1794,11 @@ function record(id) {
 }
 // 選んでいるモードを、左の一覧と右の爆弾に映す
 function renderPick() {
-  const x = modeOf(save.mode), rec = record(x.id);
+  const x = modeOf(save.mode), rec = record(x.id), page = pageOf(x.id);
+  if ($('modes').dataset.page !== String(page)) { // ページが変わったときだけ、ボタンを並べ直す
+    $('modes').dataset.page = page; $('modes').innerHTML = MODES.slice(page * PAGE, (page + 1) * PAGE).map(x => `<button data-mode="${x.id}"><i>${svg(ART[x.id])}</i><strong>${x.name}</strong></button>`).join('');
+    $('mode-turn').classList.toggle('back', page > 0); $('mode-turn').setAttribute('aria-label', page ? '前のモードにもどる' : 'ほかのモードを見る');
+  }
   for (const b of $('modes').children) b.classList.toggle('sel', b.dataset.mode === x.id);
   $('h-art').innerHTML = svg(ART[x.id]); $('h-name').textContent = x.name; $('h-desc').textContent = x.desc;
   $('h-best').textContent = !rec ? '' : x.id === 'online' ? rec : '自己ベスト ' + rec;
@@ -1692,6 +1809,7 @@ for (const b of document.querySelectorAll('#menu button')) b.insertAdjacentHTML(
 for (const el of document.querySelectorAll('[data-art]')) el.innerHTML = svg(ART[el.dataset.art]);
 $('modes').onclick = e => { const b = e.target.closest('button'); if (b) { select(b.dataset.mode); begin(save.mode); } };
 for (const type of ['pointermove', 'focusin']) $('modes').addEventListener(type, e => { const b = e.target.closest('button'); if (b) select(b.dataset.mode); });
+$('mode-turn').onclick = turnPage;
 $('full').hidden = !document.fullscreenEnabled;
 $('full').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); $('full').blur(); };
 document.addEventListener('fullscreenchange', () => { $('full').lastChild.data = document.fullscreenElement ? '元に戻す' : '全画面'; });
@@ -1728,7 +1846,7 @@ for (const d of document.querySelectorAll('dialog')) {
 // ベスト：全部のモードの自己ベストと、オンライン対戦の勝ち負け
 const RAY = { e: 'y', j: 'r', h: 'd' }; // 小学は黄、中学は赤、高校は黒
 function fillBests() {
-  $('best-list').innerHTML = [['sixty', 'r', record('sixty')], ['long', 'd', record('long')], ['online', 'y', `${save.wins}勝${save.losses}敗`]].map(([id, c, v]) => `<li class="ray ${c}"><span>${modeOf(id).name}</span><b>${v || '--'}</b><i>${svg(ART[id])}</i></li>`).join('');
+  $('best-list').innerHTML = [['sixty', 'r', record('sixty')], ['long', 'd', record('long')], ['kuni', 'r', record('kuni')], ['nandoku', 'd', record('nandoku')], ['online', 'y', `${save.wins}勝${save.losses}敗`]].map(([id, c, v]) => `<li class="ray ${c}"><span>${modeOf(id).name}</span><b>${v || '--'}</b><i>${svg(ART[id])}</i></li>`).join('');
   const ways = Object.entries(EIGO_TO);
   $('best-eigo').innerHTML = `<table><thead><tr><th>英単語</th>${ways.map(([, w]) => `<th>${w.name}</th>`).join('')}</tr></thead><tbody>${EIGO.map(g => `<tr><th class="${g.id[0]}">${g.name}</th>${ways.map(([to]) => { const n = save.keys[eigoKey(to, g.id)]; return n ? `<td>${n}キー</td>` : '<td class="none">--</td>'; }).join('')}</tr>`).join('')}</tbody></table>`;
 }
@@ -1761,8 +1879,8 @@ $('eigo').addEventListener('keydown', e => { // 矢印キーで、となりの�
    code は配るための6文字のID、got はほかの人からもらった作品の印。サーバーには置かず、作った人のブラウザから直接送る（「作品をIDで配る」を見る） */
 const WK_CLIPS = 100, WK_TEXT = 40, WK_YOMI = 80, WK_MAX = 50; // 1作品100個まで、1人50作品まで
 const wkText = (s, n) => [...String(s ?? '').replace(/[\p{Cc}\p{Cs}\p{Co}\p{Cn}\u200e\u200f\u202a-\u202e\u2066-\u2069]/gu, '').replace(/\s+/g, ' ')].slice(0, n).join('');
-// よみは、ひらがな・ー・小文字のアルファベットにそろえる。打たない記号は消す
-const wkYomi = s => [...String(s ?? '').normalize('NFKC').toLowerCase().replace(/[ァ-ヴ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96)).replace(/[-−‐–—]/g, 'ー').replace(/[\s、。，．,.！!？?「」『』（）()・…〜~'’"“”]/g, '')].slice(0, WK_YOMI).join('');
+// よみは、ひらがな・ー・！・？・小文字のアルファベットにそろえる。打たない記号は消す
+const wkYomi = s => [...String(s ?? '').normalize('NFKC').toLowerCase().replace(/[ァ-ヴ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96)).replace(/[-−‐–—]/g, 'ー').replace(/!/g, '！').replace(/\?/g, '？').replace(/[\s、。，．,.「」『』（）()・…〜~'’"“”]/g, '')].slice(0, WK_YOMI).join('');
 const wkCanType = y => !!y && [...y].every(c => ROMA[c] || c === 'ん' || c === 'っ');
 const wkPlain = t => { const y = wkYomi(t); return wkCanType(y) ? y : ''; }; // かなとアルファベットだけの文字なら、そのままよみになる
 // 保存やIDから読んだものを、使える形に直す
@@ -1779,13 +1897,13 @@ function wkTrouble(w) {
   for (const [i, c] of w.clips.entries()) {
     if (!c.t.trim()) return [i, '文字を入れてください'];
     if (!c.y) return [i, 'よみを、ひらがなで入れてください'];
-    if (!wkCanType(c.y)) return [i, 'よみは、ひらがなかアルファベットだけにしてください'];
+    if (!wkCanType(c.y)) return [i, 'よみに使えるのは、ひらがな、アルファベット、！、？だけです'];
   }
   return null;
 }
 /* 送るときの形：中身をできるだけ短いバイトの列にして、最後に写しまちがいを見つける2バイトを足し、0〜9・A〜Z・a〜z の62文字で書く。先頭の2は形の番号 */
 const B62 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
-const YOMI_SET = [...Array.from({ length: 86 }, (_, i) => String.fromCharCode(0x3041 + i)), 'ー', ...'abcdefghijklmnopqrstuvwxyz'];
+const YOMI_SET = [...Array.from({ length: 86 }, (_, i) => String.fromCharCode(0x3041 + i)), 'ー', ...'abcdefghijklmnopqrstuvwxyz', '！', '？'];
 const wkSum = a => { let h = 2166136261; for (const b of a) h = Math.imul(h ^ b, 16777619) >>> 0; return [h >>> 24, h >>> 16 & 255]; };
 function wkEncode(w) {
   const out = [2], num = n => { while (n > 127) { out.push(n & 127 | 128); n >>= 7; } out.push(n); };
@@ -1953,7 +2071,7 @@ $('mk-line').addEventListener('click', e => { const el = e.target.closest('.mk-c
 let mkTyped = ''; // 変換する前のひらがな
 function mkText() { const c = mkSel; if (!c) return; c.t = wkText($('mk-t').value, WK_TEXT); if (!c.hand) c.y = mkGuess(c.t); mkChanged('mk-t'); }
 $('mk-t').addEventListener('compositionstart', () => { mkTyped = ''; });
-$('mk-t').addEventListener('compositionupdate', e => { const k = e.data.replace(/[nｎ]$/, 'ん'); if (/^[ぁ-ゖー]+$/.test(k)) mkTyped = k; });
+$('mk-t').addEventListener('compositionupdate', e => { const k = e.data.replace(/[nｎ]$/, 'ん'); if (/^[ぁ-ゖー！？!?]+$/.test(k)) mkTyped = k; });
 $('mk-t').addEventListener('compositionend', e => { if (mkTyped && /[一-龠々]/.test(e.data)) mkWords.set(e.data, mkTyped); mkText(); });
 $('mk-t').oninput = mkText;
 $('mk-y').oninput = () => { const c = mkSel; if (!c) return; c.y = wkYomi($('mk-y').value); c.hand = !!c.y; mkChanged('mk-y'); };
