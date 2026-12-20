@@ -48,7 +48,7 @@
   .buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 20px; }
 
   /* タイトル */
-  #title { display: grid; grid-template-columns: minmax(300px, min(34vw, 520px)) minmax(0, 1fr); gap: min(5vw, 90px); align-items: center; align-content: safe center; width: min(1500px, 100%); margin: 0 auto; padding: 92px 40px 28px; overflow: auto; }
+  #title { display: grid; grid-template-columns: minmax(300px, min(34vw, 520px)) minmax(0, 1fr); gap: min(5vw, 90px); align-items: center; align-content: safe center; width: min(1500px, 100%); margin: 0 auto; padding: min(84px, 12.4vh) 40px 20px; overflow: auto; }
   /* 上のバー：レベルの入った爆弾、名前、経験値、コイン */
   #status { --bar: "Zen Kaku Gothic New", var(--jp); position: absolute; left: 24px; right: 24px; top: min(16px, 2vh); display: flex; align-items: center; gap: 14px; font-family: var(--bar); font-weight: 900; }
   #st-face { flex: none; width: min(62px, 9vh); height: min(62px, 9vh); } #st-face svg { display: block; width: 100%; height: 100%; overflow: visible; } #st-face text { font-family: var(--disp); font-weight: 400; }
@@ -58,16 +58,16 @@
   #st-title { background: var(--ink); color: var(--white); border-radius: 999px; padding: .2em .9em; } #st-title:empty { display: none; }
   .bar { height: 16px; border: 3px solid currentColor; border-radius: 999px; background: var(--white); overflow: hidden; }
   .bar i { display: block; height: 100%; width: 0; background: var(--red); }
-  #side { display: grid; gap: min(18px, 2.2vh); justify-items: start; }
+  #side { display: grid; gap: min(16px, 1.9vh); justify-items: start; }
   #side h1 { line-height: 0; }
-  #side h1 svg { width: min(440px, 34vh); height: auto; overflow: visible; }
+  #side h1 svg { width: min(400px, 26vh); height: auto; overflow: visible; }
   .logo-bomb, .logo-key { cursor: pointer; } .logo-bomb { transform-box: fill-box; transform-origin: 45% 60%; }
   /* モードのボタン：絵つきの白いキー。選んでいるものは、ほかのボタンと同じうすい黄色になる */
-  #modes { display: grid; width: 100%; gap: min(12px, 1.3vh); padding-bottom: 5px; }
-  #modes button { display: flex; align-items: center; gap: 14px; text-align: left; color: var(--ink); background: var(--white); border-radius: 18px; padding: min(6px, .8vh) 18px min(6px, .8vh) 10px; }
+  #modes { display: grid; width: 100%; gap: min(12px, 1.1vh); padding-bottom: 5px; }
+  #modes button { display: flex; align-items: center; gap: 14px; text-align: left; color: var(--ink); background: var(--white); border-radius: 18px; padding: min(6px, .6vh) 18px min(6px, .6vh) 10px; }
   #modes button.sel { background: #ffe27a; }
-  #modes i { flex: none; width: min(50px, 7vh); height: min(50px, 7vh); border-radius: 12px; background: var(--ink); padding: 6px; } #modes i svg { display: block; width: 100%; height: 100%; overflow: visible; }
-  #modes strong { font-size: min(2rem, 3.8vh); line-height: 1.3; }
+  #modes i { flex: none; width: min(48px, 5.9vh); height: min(48px, 5.9vh); border-radius: 12px; background: var(--ink); padding: 6px; } #modes i svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  #modes strong { font-size: min(1.9375rem, 3.7vh); line-height: 1.3; }
   @media (max-width: 660px) { #modes button { gap: 10px; padding-right: 12px; } #modes strong { font-size: min(1.625rem, 6.4vw); } }
   #menu { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; width: calc(120% + 2px); } /* 上のボタンの幅に5つ入る大きさのまま、6つ目を右にはみ出して足す */
   #menu button { display: grid; justify-items: center; gap: 2px; padding: min(6px, .8vh) 0; font-size: min(.9375rem, 2.6vh); line-height: 1.3; }
@@ -85,7 +85,7 @@
   #h-desc { font-size: max(.8125rem, 3cqw); line-height: 1.5; text-wrap: balance; word-break: auto-phrase; }
   #h-best { font-size: max(.8125rem, 3cqw); color: #ffd84d; min-height: 1.6em; line-height: 1.6; }
   @media (max-height: 620px) { #title { padding: 72px 32px 20px; } }
-  @media (max-width: 900px) { #title { grid-template-columns: minmax(260px, 320px) minmax(0, 1fr); gap: 20px; padding-inline: 24px; } #side h1 svg { width: min(260px, 34vh); } }
+  @media (max-width: 900px) { #title { grid-template-columns: minmax(260px, 320px) minmax(0, 1fr); gap: 20px; padding-inline: 24px; } #side h1 svg { width: min(260px, 26vh); } }
   @media (max-width: 660px) { #title { grid-template-columns: 1fr; padding-top: 128px; } #hero { display: none; } #status { left: 16px; right: 16px; flex-wrap: wrap; gap: 8px 12px; } #st-who { max-width: calc(100% - 74px); } #st-row .bar { width: 110px; } #wallet { margin-left: 0; } }
 
   /* プレイ中 */
@@ -117,6 +117,8 @@
   /* コンボ：ノーミスで続いているキーの数。カードの右上に小さく出す。0のときは出さない */
   #combo-box { position: absolute; right: 26px; top: 18px; font-size: min(1.125rem, 2.8vh); line-height: 1.2; white-space: nowrap; font-variant-numeric: tabular-nums; } #combo-box b { display: inline-block; font-size: 1.5em; color: var(--red); margin-right: .1em; }
   @media (max-width: 760px) { #combo-box { right: 18px; top: 14px; font-size: 1rem; } }
+  /* クリエイトで遊ぶとき：いまの文字を打てる残り時間 */
+  #clip-bar { position: absolute; left: 28px; right: 28px; bottom: 18px; height: 16px; border: 4px solid var(--ink); border-radius: 999px; background: var(--white); overflow: hidden; } #clip-bar i { display: block; height: 100%; background: var(--red); }
   #r-done { color: var(--burnt); }
   #r-now { position: relative; display: inline-block; }
   #r-now:not(:empty)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: .14em; background: var(--red); }
@@ -314,6 +316,33 @@
   #room-form button { border-width: 5px; border-radius: 16px; }
   #room-menu .note { font-size: min(.9375rem, 2.4vh); line-height: 1.4; } #room-form button { padding-inline: 1.8em; font-size: min(1.375rem, 3.4vh); height: min(54px, 7.6vh); padding-block: 0; }
   #room-wait { font-size: min(1.625rem, 4vh); margin: 0; padding: min(56px, 8vh) 16px; border: 5px solid var(--ink); border-radius: 22px; } #online .err { font-size: min(1.125rem, 2.8vh); } #online .err:empty { display: none; }
+  /* クリエイト：作ったものの一覧と、IDで遊ぶ枠 */
+  dialog#create { width: min(900px, 94vw); padding: min(24px, 3vh) 28px min(30px, 3.6vh); }
+  #wk-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 18px; } #wk-new { font-size: min(1.75rem, 4.4vh); border-width: 5px; border-radius: 22px; box-shadow: 0 7px 0 var(--ink); }
+  #wk-form { border: 5px solid var(--ink); border-radius: 22px; padding: min(14px, 1.8vh) 18px min(18px, 2.2vh); } #wk-form label { font-size: min(1.375rem, 3.6vh); } #wk-form > div { display: flex; gap: 12px; margin-top: 6px; } #wk-form input { flex: 1; width: 0; background: #fff; } #wk-form button { border-radius: 16px; }
+  #create h3 { margin: min(18px, 2.2vh) 0 min(8px, 1vh); } #create .err:empty { display: none; }
+  #wk-list { list-style: none; padding: 0; display: grid; gap: 10px; } #wk-list li { display: flex; align-items: center; gap: 10px; border: 4px solid var(--ink); border-radius: 18px; background: #fff; padding: 8px 12px 10px 16px; }
+  #wk-list div { flex: 1; min-width: 0; } #wk-list b { display: block; font-size: 1.1875rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #wk-list small { font-size: .9375rem; color: var(--soft); } #wk-list button { flex: none; padding-inline: .9em; }
+  /* IDを見せる画面 */
+  dialog#workid { width: min(640px, 94vw); } #wk-code { display: block; width: 100%; height: min(150px, 22vh); resize: none; border: 5px solid var(--ink); border-radius: 18px; background: #fff; color: var(--ink); padding: 12px 14px; font: 700 1.0625rem/1.5 var(--mono); word-break: break-all; outline: none; user-select: text; }
+  #workid p { margin-top: 10px; } #workid .go { display: block; margin: 14px auto 8px; }
+  /* 作る画面：上に作品の名前、まん中にタイムライン、下に選んだ文字の欄 */
+  dialog#maker { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; border: 0; border-radius: 0; padding: min(24px, 3vh) 32px min(28px, 3.4vh); } dialog#maker[open] { display: flex; flex-direction: column; } #maker > * { flex: none; } #mk-title { flex: 1 1 180px; background: #fff; }
+  #maker > #mk-line { flex: 1 0 190px; } #mk-line { overflow-x: auto; overflow-y: hidden; border: 5px solid var(--ink); border-radius: 22px; background: #fff; }
+  #mk-track { position: relative; height: 100%; min-width: 100%; background: repeating-linear-gradient(90deg, var(--line) 0 2px, transparent 2px calc(var(--pps) * 1px)); }
+  #mk-rule { position: relative; height: 32px; background: var(--ink); color: var(--white); font-size: .875rem; line-height: 32px; } #mk-rule span { position: absolute; padding-left: 5px; white-space: nowrap; } #mk-rule span::before { content: ""; position: absolute; left: 0; top: 20px; width: 2px; height: 12px; background: var(--white); }
+  .mk-clip { position: absolute; top: calc(50% + 16px); translate: 0 -50%; height: min(200px, 100% - 64px); display: grid; align-content: center; border: 4px solid var(--ink); border-radius: 14px; background: #ffe9a8; text-align: center; line-height: 1.35; cursor: grab; touch-action: none; } .mk-clip > :is(b, small) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 12px; pointer-events: none; } .mk-clip b { font-size: 1.375rem; } .mk-clip small { font-size: 1rem; }
+  .mk-clip.on { background: var(--yellow); box-shadow: 0 0 0 4px var(--red); z-index: 1; } .mk-clip.bad { background: #ffd2cb; } .mk-clip i { position: absolute; top: 0; bottom: 0; width: 12px; cursor: ew-resize; touch-action: none; } .mk-clip i::after { content: ""; position: absolute; left: 4px; top: 24px; bottom: 24px; width: 4px; border-radius: 4px; background: var(--ink); } .mk-clip .l { left: 0; } .mk-clip .r { right: 0; }
+  #mk-after { position: absolute; top: 32px; right: 0; bottom: 0; background: rgba(23, 18, 14, .16); pointer-events: none; }
+  #mk-goal { position: absolute; top: 0; bottom: 0; width: 6px; margin-left: -3px; background: var(--red); cursor: ew-resize; touch-action: none; z-index: 2; } #mk-goal span { position: absolute; left: 0; top: 0; height: 32px; line-height: 32px; background: var(--red); color: var(--white); padding: 0 14px 0 10px; font-size: .9375rem; white-space: nowrap; clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%); } #mk-goal::after { content: ""; position: absolute; inset: 0 -10px; }
+  #mk-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: min(16px, 2vh) 0; } #mk-info { margin-left: auto; font-variant-numeric: tabular-nums; }
+  #mk-edit { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.5fr) 128px 128px auto; align-items: end; gap: 8px 12px; border: 5px solid var(--ink); border-radius: 22px; padding: min(14px, 1.8vh) 18px; } #mk-edit label { display: grid; gap: 4px; } #mk-edit input { width: 100%; background: #fff; } #mk-edit p { grid-column: 1 / -1; min-height: 1.6em; }
+  input[type=number] { font: inherit; font-size: 1.125rem; color: var(--ink); border: 4px solid var(--ink); border-radius: 12px; padding: .45em .4em .45em .7em; min-width: 0; }
+  #mk-err { font-size: 1.0625rem; margin-top: 8px; }
+  @media (max-width: 760px) {
+    #wk-top { grid-template-columns: minmax(0, 1fr); gap: 16px; } #wk-form { padding-inline: 12px; } #wk-form button { padding-inline: 1em; } #wk-list li { flex-wrap: wrap; } #wk-list div { flex-basis: 100%; }
+    #maker .pop-head { flex-wrap: wrap; gap: 8px; } #maker .pop-head button, #mk-tools button, #wk-list button { padding-inline: .6em; } #mk-tools { gap: 8px; } #mk-title { order: 1; flex-basis: 100%; } #mk-edit { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-inline: 12px; } #mk-edit label:nth-child(-n+2) { grid-column: 1 / -1; } #mk-del { grid-column: 1 / -1; } #mk-info { margin-left: 0; flex-basis: 100%; }
+  }
   @media (max-width: 1000px) { .shop > div { padding-inline: 5px; } .shop button { font-size: .9375rem; gap: .2em; } }
   @media (max-width: 760px) {
     dialog:not(#_) { padding-inline: 14px; } .pop-head { gap: 6px; } .pop-head h2 { font-size: 1.375rem; } dialog .pop-head .close { padding-inline: .8em; } .pop-head p { font-size: 1rem; } .pop-head .pill { padding: 0 .6em; } .pop-head .pill .unit { display: none; }
@@ -362,6 +391,7 @@
     <div id="w-show"></div>
     <div id="w-roma"><span id="r-done"></span><span id="r-now"></span><span id="r-rest"></span></div>
     <p id="combo-box" hidden><b id="combo">0</b>コンボ</p>
+    <span id="clip-bar" hidden><i></i></span>
   </div>
 
   <section id="users" class="screen" hidden>
@@ -522,6 +552,36 @@
     </section>
     <section><h3>学年を押すとスタート</h3><div id="eigo-grades"></div></section>
   </div>
+</dialog>
+<!-- クリエイト：IDを見せる画面（workid）は、作る画面（maker）の上に重ねて出す -->
+<dialog id="workid" aria-labelledby="h-workid">
+  <div class="pop-head"><h2 id="h-workid">作品のID</h2><button class="close sub small">閉じる</button></div>
+  <textarea id="wk-code" readonly aria-label="ID"></textarea>
+  <button id="wk-copy" class="go ray r"><span>IDをコピー</span></button>
+  <p>このIDを友だちに送ります。受け取った人は、「クリエイト」の「IDで遊ぶ」に貼ると遊べます。作り直したら、IDも新しくなります。</p>
+</dialog>
+<dialog id="create" aria-labelledby="h-create">
+  <div class="pop-head"><h2 id="h-create">クリエイト</h2><button class="close sub small">閉じる</button></div>
+  <div id="wk-top">
+    <button id="wk-new" autofocus>新しく作る</button>
+    <form id="wk-form" class="ray y"><label for="wk-id">IDで遊ぶ</label><div><input type="text" id="wk-id" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="IDを貼る" aria-describedby="wk-err"><button>遊ぶ</button></div><p class="err" id="wk-err" role="alert"></p></form>
+  </div>
+  <h3>作ったもの</h3>
+  <ul id="wk-list"></ul>
+</dialog>
+<dialog id="maker" aria-labelledby="h-maker">
+  <div class="pop-head"><h2 id="h-maker">作る</h2><input type="text" id="mk-title" maxlength="30" autocomplete="off" placeholder="作品の名前" aria-label="作品の名前"><button id="mk-test" class="sub small">ためす</button><button id="mk-id" class="small">IDを出す</button><button class="close sub small">閉じる</button></div>
+  <div id="mk-line"><div id="mk-track"><div id="mk-rule"></div><div id="mk-after"></div><div id="mk-clips"></div><div id="mk-goal"><span>ゴール</span></div></div></div>
+  <div id="mk-tools"><button id="mk-add" class="small">＋文字を追加</button><button id="mk-out" class="sub small" aria-label="タイムラインを縮める">縮める</button><button id="mk-in" class="sub small" aria-label="タイムラインを広げる">広げる</button><span id="mk-info"></span></div>
+  <div id="mk-edit" class="ray y">
+    <label>文字<input type="text" id="mk-t" maxlength="40" autocomplete="off" autofocus></label>
+    <label>よみ（打つ文字）<input type="text" id="mk-y" maxlength="80" autocomplete="off"></label>
+    <label>始まり（秒）<input type="number" id="mk-s" min="0" max="300" step="0.1"></label>
+    <label>長さ（秒）<input type="number" id="mk-d" min="0.5" max="300" step="0.1"></label>
+    <button id="mk-del" class="sub small">消す</button>
+    <p id="mk-hint"></p>
+  </div>
+  <p class="err" id="mk-err" role="alert"></p>
 </dialog>
 <dialog id="bests" aria-labelledby="h-bests">
   <div class="pop-head"><h2 id="h-bests">ベスト</h2><button class="close sub small">閉じる</button></div>
@@ -697,6 +757,7 @@ const MODES = [
   { id: 'online', name: 'オンライン対戦', desc: '部屋番号で友だちと勝負', unit: '語', limit: 60, low: true, lead: '60秒で打てたキー' },
   { id: 'long', name: '120秒 長文', desc: '長い文だけを120秒', unit: '文', limit: 120, gauge: 30, gain: 1, long: true, lead: '120秒で打てたキー' },
   { id: 'eigo', name: '60秒 英単語', desc: '小3から高3までの英単語', unit: '語', limit: 60, gauge: 30, gain: 1, lead: '60秒で打てたキー' },
+  { id: 'create', name: 'クリエイト', desc: '自分で作って、IDで友だちに配れる', unit: '語' },
 ];
 // 長文の部屋のオンライン対戦。モード一覧には出さず、部屋主が長文の部屋を作ったときだけ使う
 const ONLINE_LONG = { ...MODES[1], unit: '文', limit: 120, long: true, lead: '120秒で打てたキー' };
@@ -718,6 +779,7 @@ const ART = {
   sixty: `<circle cx="100" cy="106" r="82" fill="#fffaf0"/><path d="M100 106V24A82 82 0 1 1 29 147Z" fill="#e5261a"/><path d="M100 36V50M170 106H156M100 176V162M30 106H44" stroke="#17120e" stroke-width="8" stroke-linecap="round"/><path d="M100 106V52M100 106L62 128" stroke="#17120e" stroke-width="10" stroke-linecap="round"/><circle cx="100" cy="106" r="9" fill="#17120e"/><path d="M86 8H114" stroke="#fffaf0" stroke-width="13" stroke-linecap="round"/>`,
   online: `<g transform="translate(-34 30) scale(.8)"><circle cx="96" cy="116" r="84" fill="#fffaf0"/>${face('#17120e')}</g><g transform="translate(80 30) scale(.8)"><circle cx="96" cy="116" r="84" fill="#fffaf0"/>${face('#e5261a')}</g>`,
   long: `<path d="M40 24H160V164H40Z" fill="#fffaf0"/><rect x="24" y="8" width="152" height="26" rx="13" fill="#ffc71f"/><rect x="24" y="160" width="152" height="26" rx="13" fill="#ffc71f"/><path d="M62 58H138M62 84H138M62 110H138" stroke="#17120e" stroke-width="9" stroke-linecap="round"/><path d="M62 136H100" stroke="#e5261a" stroke-width="9" stroke-linecap="round"/>`,
+  create: `<path d="M14 150H186" stroke="#fffaf0" stroke-width="12" stroke-linecap="round"/><rect x="18" y="92" width="52" height="42" rx="10" fill="#fffaf0"/><rect x="78" y="92" width="62" height="42" rx="10" fill="#e5261a"/><path d="M158 150V30" stroke="#fffaf0" stroke-width="11" stroke-linecap="round"/><path d="M152 30L92 52L152 76Z" fill="#ffc71f"/>`,
   eigo: `<rect x="10" y="22" width="112" height="126" rx="20" fill="#fffaf0"/><text x="66" y="117" font-size="88" font-weight="700" text-anchor="middle" fill="#17120e">A</text><rect x="80" y="62" width="112" height="126" rx="20" fill="#e5261a" stroke="#17120e" stroke-width="9"/><text x="136" y="155" font-size="80" font-weight="700" text-anchor="middle" fill="#fffaf0">あ</text>`,
 };
 /* ========== ショップ ========== */
@@ -1148,8 +1210,14 @@ function draw() { // 全単語を一巡するまで同じ語は出ない
   if (!bag.length) bag = shuffled();
   return bag.pop();
 }
-function advance() { cur = nxt || draw(); nxt = draw(); m = new Matcher(cur.reads); }
-const nextText = () => '次は ' + nxt.show;
+function advance() {
+  if (G.clips) { cur = G.clips[G.at]; m = new Matcher(cur.reads); return; } // クリエイトは、置いてある順に出す
+  cur = nxt || draw(); nxt = draw(); m = new Matcher(cur.reads);
+}
+function nextText() {
+  if (!G.clips) return '次は ' + nxt.show;
+  const c = G.clips[G.at + (G.live ? 1 : 0)]; return c ? '次は ' + c.show : 'このあとゴール';
+}
 function showWord() {
   $('w-show').textContent = cur.show; $('w-kana').hidden = kanaOff();
   $('w-show').style.setProperty('--s', cur.show.length);
@@ -1182,11 +1250,12 @@ function show(p) {
   layout();
   if (document.activeElement) document.activeElement.blur();
 }
-function begin(id) { if (id === 'online' || id === 'eigo') openDlg(id); else start(id); }
+function begin(id) { if (id === 'online' || id === 'eigo' || id === 'create') openDlg(id); else start(id); }
 function start(id) {
   const from = phase === 'title' && $('hero').offsetWidth ? center($('hero')) : null;
   initAudio(); runId++; save.mode = id; persist();
-  G = { mode: id === 'online' && net?.long ? ONLINE_LONG : id === 'eigo' ? eigoMode() : modeOf(id), count: 0, chars: 0, miss: 0, combo: 0, maxCombo: 0, points: 0, win: 0, hits: [], done: [], bad: {}, from: 0, charge: 0, bonus: 0 };
+  G = { mode: id === 'online' && net?.long ? ONLINE_LONG : id === 'eigo' ? eigoMode() : id === 'create' ? wkMode() : modeOf(id), count: 0, chars: 0, miss: 0, combo: 0, maxCombo: 0, points: 0, win: 0, hits: [], done: [], bad: {}, from: 0, charge: 0, bonus: 0 };
+  if (G.mode.clips) Object.assign(G, { clips: G.mode.clips, at: 0, live: false }); $('clip-bar').hidden = true;
   bag = []; nxt = null; clearMarks(); pops = []; finale = []; show('ready'); song.pause(); song.currentTime = 0; fade = 0;
   advance(); showWord(); renderScore(); renderBomb(); initGauge();
   $('ghost').hidden = !ghostOn(); $('ghost').textContent = '自己ベストとの差 ±0';
@@ -1217,7 +1286,8 @@ function countdown() {
     if (solo && document.querySelector('dialog[open]')) return waitSpace(); // ひとりのときに設定などを開いたら、スペースからやり直す
     const past = performance.now() - at, left = 3 - Math.round(past / 1000);
     if (left > 0) { $('w-show').textContent = left; jingle([72]); setTimeout(step, (4 - left) * 1000 - past); return; }
-    G.wait = false; showWord(); ignite(); jingle([84]);
+    if (G.clips) cover(''); else { G.wait = false; showWord(); }
+    ignite(); jingle([84]); if (G.clips) runClips();
   })();
 }
 function center(el) { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r.width, r.height]; }
@@ -1300,7 +1370,20 @@ function wordDone() {
   const [cx, cy, w] = center($('w-show')), [px, py, pw, ph] = center($('plate'));
   blow(cur, m.typed, cx, cy, w, px, py, px + pw / 2 - 110, py - ph / 2 - 22);
   if (opt.marks) addMark();
-  advance(); showWord();
+  if (G.clips) endClip(); else { advance(); showWord(); }
+}
+// クリエイト：時間になったら文字を出し、打ち終わるか時間が切れたら消す。文字と文字のあいだは何も打てない
+function endClip() { G.at++; G.live = false; G.wait = true; cover(''); $('clip-bar').hidden = true; $('next-text').textContent = nextText(); }
+function runClips() {
+  const t = elapsed();
+  for (let c; (c = G.clips[G.at]);) {
+    if (t >= c.end) { const shown = G.live; endClip(); G.combo = 0; renderScore(); if (shown) { dudSound(); pop('時間切れ', ...center($('plate')).slice(0, 2), 44); } continue; }
+    if (t >= c.start) {
+      if (!G.live) { G.live = true; G.wait = false; G.from = c.start; advance(); showWord(); $('clip-bar').hidden = false; }
+      $('clip-bar').firstElementChild.style.width = (c.end - t) / (c.end - c.start) * 100 + '%';
+    }
+    break;
+  }
 }
 
 function finish() {
@@ -1326,7 +1409,7 @@ function result() {
   if (id === 'online') setState('result');
   const won = G.win > 0, before = save.keys[key] || 0, news = [], lv0 = level().l, better = G.chars > before;
   let award = '', best = better ? '自己ベスト更新' : `自己ベスト ${before}キー`;
-  if (id !== 'online' && better) { save.keys[key] = G.chars; if (id === 'sixty') save.pace = G.hits.map(t => +t.toFixed(2)); }
+  if (id !== 'online' && !G.clips && better) { save.keys[key] = G.chars; if (id === 'sixty') save.pace = G.hits.map(t => +t.toFixed(2)); }
   if (won) save.wins++; else if (G.win < 0) save.losses++;
   if (versus) jingle(won ? [72, 76, 79, 84, 79, 84, 88] : many && at <= 3 ? [72, 76, 79, 84] : [64, 60, 55, 48], won ? .1 : .13);
   let coins = Math.floor(G.points / 100) + (won ? 20 : 0); save.xp += G.chars + G.count * 5;
@@ -1339,10 +1422,14 @@ function result() {
     if (got) award = `<b class="${isNew ? 'new' : ''}">${isNew ? '新しい実績：' : ''}${got.name}</b>`;
     best += next ? `／次の実績まであと${next.need - G.chars}キー` : '／最高の実績です';
   }
+  if (G.clips) {
+    best = `打てたキー ${G.chars}キー`;
+    if (G.count === G.clips.length) { award = '<b class="new">ぜんぶ打てた！</b>'; jingle([72, 76, 79, 84, 79, 84, 88], .1); }
+  }
   save.coins += coins; persist();
-  const text = !versus ? G.chars.toLocaleString() : many ? at + '位' : won ? '勝ち' : G.win ? '負け' : '引き分け';
+  const text = G.clips ? `${G.count}／${G.clips.length}` : !versus ? G.chars.toLocaleString() : many ? at + '位' : won ? '勝ち' : G.win ? '負け' : '引き分け';
   $('lead').textContent = !versus ? (G.bonus ? G.mode.lead.replace('秒', `秒＋延長${G.bonus}秒`) : G.mode.lead) : many ? `${list.length}人で対戦` : `${other.name}との対戦`;
-  $('total').style.setProperty('--d', versus ? (many ? text.length + 1 : G.win ? 3 : 11) : text.length); $('total').innerHTML = text + (versus ? '' : `<small>キー</small>`);
+  $('total').style.setProperty('--d', versus ? (many ? text.length + 1 : G.win ? 3 : 11) : text.length); $('total').innerHTML = text + (versus ? '' : `<small>${G.clips ? '語' : 'キー'}</small>`);
   $('award').innerHTML = award; $('best').textContent = best;
   const acc = G.chars + G.miss ? Math.round(G.chars / (G.chars + G.miss) * 100) + '%' : '0%';
   for (const [k, v] of Object.entries({ words: G.count + G.mode.unit, acc, combo: G.maxCombo, speed: Math.round(G.chars / G.sec * 60), miss: G.miss, points: G.points })) $('s-' + k).textContent = v.toLocaleString();
@@ -1359,7 +1446,7 @@ function fillDetail() {
   const max = Math.max(1, ...bins), top = bins.indexOf(max);
   $('graph').innerHTML = bins.map((n, i) => `<div class="${i === top ? 'top' : ''}" data-t="${s(i * step)}〜${s((i + 1) * step)}秒　${n}キー">${i === top ? `<b style="bottom:100%">${n}</b>` : ''}<i style="height:${n / max * 100}%"></i></div>`).join('');
   $('graph').setAttribute('aria-label', `${s(step)}秒ごとに打ったキー数：${bins.join('、')}`); $('axis-end').textContent = G.sec + '秒';
-  const speed = d => d.n / Math.max(.05, d.sec), list = [...G.done].sort((a, b) => speed(b) - speed(a)), word = d => `${d.show}（${d.sec.toFixed(1)}秒）`;
+  const speed = d => d.n / Math.max(.05, d.sec), list = [...G.done].sort((a, b) => speed(b) - speed(a)), word = d => `${esc(d.show)}（${d.sec.toFixed(1)}秒）`;
   const bad = Object.entries(G.bad).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([c, n]) => `${c.toUpperCase()}（${n}回）`).join('　');
   const rows = []; if (list.length) rows.push(['いちばん速く打てた', word(list[0])]); if (list.length > 1) rows.push(['いちばん手こずった', word(list[list.length - 1])]);
   rows.push(['間違えたキー', bad || 'なし']);
@@ -1371,7 +1458,10 @@ function fillDetail() {
 }
 function toTitle() { runId++; finale = []; G.wait = false; closeNet(); clearMarks(); renderTitle(); show('title'); }
 // 対戦の途中でやめたときは、部屋にもどる
-function quit() { persist(); if (G.mode.id === 'online' && net?.inRoom) { G.players.get(G.me).left = true; report(); enterRoom(); } else toTitle(); }
+function quit() { persist(); if (G.mode.id === 'online' && net?.inRoom) { G.players.get(G.me).left = true; report(); enterRoom(); } else leave(); }
+// 作る画面からためしたときは、作る画面にもどる
+const testing = () => !!G.clips && G.mode.test;
+function leave() { const back = testing(); toTitle(); if (back) openDlg('maker'); }
 
 function renderBomb() {
   const s = Math.max(0, Math.ceil(remain() * 10) / 10).toFixed(1), [a, b] = s.split('.'); // 小数点から下は小さく出す
@@ -1386,6 +1476,7 @@ function tick() {
     const d = G.chars - save.pace.filter(t => t <= now).length, s = '自己ベストとの差 ' + (d > 0 ? '+' + d : d < 0 ? d : '±0');
     if ($('ghost').textContent !== s) $('ghost').textContent = s;
   }
+  if (G.clips) runClips();
   if (remain() <= 0) finish();
 }
 
@@ -1411,7 +1502,7 @@ addEventListener('keydown', e => {
   } else if (phase === 'blast') {
     if ((go || e.key === 'Escape') && settled()) { runId++; finale = []; result(); } // 最後の爆破は飛ばせる
   } else if (phase === 'result') {
-    if (e.key === 'Enter') again(); else if (e.key === 'Escape') toTitle();
+    if (e.key === 'Enter') again(); else if (e.key === 'Escape') leave();
   } else if (phase === 'room') {
     if (go) startGame(); else if (e.key === 'Escape') toTitle();
   }
@@ -1520,7 +1611,7 @@ for (const type of ['pointermove', 'focusin']) $('modes').addEventListener(type,
 $('full').hidden = !document.fullscreenEnabled;
 $('full').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); $('full').blur(); };
 document.addEventListener('fullscreenchange', () => { $('full').lastChild.data = document.fullscreenElement ? '元に戻す' : '全画面'; });
-$('again').onclick = again; $('home').onclick = toTitle; $('quit').onclick = quit;
+$('again').onclick = again; $('home').onclick = leave; $('quit').onclick = quit;
 async function copyText(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch {}
   const t = document.createElement('textarea'); let ok = false; t.value = text;
@@ -1534,7 +1625,7 @@ $('copy').onclick = async () => {
 };
 
 /* ========== ダイアログ ========== */
-const FILL = { online: fillOnline, eigo: fillEigo, bests: fillBests, shop: fillShop, titles: fillTitles, settings: fillSettings, newuser() { $('new-face').innerHTML = userBomb(0); $('new-name').value = $('new-err').textContent = ''; } };
+const FILL = { online: fillOnline, eigo: fillEigo, create: fillCreate, maker: fillMaker, bests: fillBests, shop: fillShop, titles: fillTitles, settings: fillSettings, newuser() { $('new-face').innerHTML = userBomb(0); $('new-name').value = $('new-err').textContent = ''; } };
 function openDlg(id) {
   FILL[id](); if (phase === 'play' && !pausedAt && G.mode.id !== 'online') pausedAt = performance.now(); // 開いている間は時間を止める。対戦は止めない
   $(id).showModal(); if (id === 'settings') $(id).focus(); // 名前の欄がいきなり選ばれないように
@@ -1542,7 +1633,7 @@ function openDlg(id) {
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) openDlg(b.dataset.open); });
 for (const d of document.querySelectorAll('dialog')) {
-  d.addEventListener('mousedown', e => { if (e.target === d && !(d.id === 'online' && net) && d.id !== 'terms') d.close(); }); // 枠の外を押しても閉じる。部屋につないでいる間と利用規約は閉じない
+  d.addEventListener('mousedown', e => { if (e.target === d && !(d.id === 'online' && net) && d.id !== 'terms' && d.id !== 'maker') d.close(); }); // 枠の外を押しても閉じる。部屋につないでいる間と利用規約は閉じない
   d.querySelector('.close')?.addEventListener('click', () => d.close());
   d.addEventListener('close', () => {
     if (pausedAt && !document.querySelector('dialog[open]')) { startAt += performance.now() - pausedAt; pausedAt = 0; }
@@ -1581,6 +1672,228 @@ $('eigo').addEventListener('keydown', e => { // 矢印キーで、となりの�
   const all = [...$('eigo').querySelectorAll('button')], i = all.indexOf(document.activeElement) + (e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 1);
   all[(i + all.length) % all.length].focus();
 });
+/* ========== クリエイト ==========
+   作品は { id, title, goal, clips: [{ s, d, t, y }] }。s は始まり、d は長さ、goal はゴールで、どれも 0.1秒を1とした整数。t は出す文字、y は打つよみ。
+   サーバーは使わない。作品の中身をそのまま英数字に直したものがIDなので、IDだけでどのブラウザでも遊べる */
+const WK_TIME = 3000, WK_MIN = 5, WK_CLIPS = 100, WK_TEXT = 40, WK_YOMI = 80, WK_MAX = 50; // 5分まで、1つ0.5秒から、100個まで。1人50作品まで
+const wkText = (s, n) => [...String(s ?? '').replace(/[\p{Cc}\p{Cs}\p{Co}\p{Cn}\u200e\u200f\u202a-\u202e\u2066-\u2069]/gu, '').replace(/\s+/g, ' ')].slice(0, n).join('');
+// よみは、ひらがな・ー・小文字のアルファベットにそろえる。打たない記号は消す
+const wkYomi = s => [...String(s ?? '').normalize('NFKC').toLowerCase().replace(/[ァ-ヴ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96)).replace(/[-−‐–—]/g, 'ー').replace(/[\s、。，．,.！!？?「」『』（）()・…〜~'’"“”]/g, '')].slice(0, WK_YOMI).join('');
+const wkCanType = y => !!y && [...y].every(c => ROMA[c] || c === 'ん' || c === 'っ');
+const wkPlain = t => { const y = wkYomi(t); return wkCanType(y) ? y : ''; }; // かなとアルファベットだけの文字なら、そのままよみになる
+const wkEnd = c => c.s + c.d;
+const wkLast = w => w.clips.length ? wkEnd(w.clips[w.clips.length - 1]) : 0;
+const wkSec = n => (n / 10).toFixed(1);
+// 保存やIDから読んだものを、使える形に直す
+function wkClean(r) {
+  if (!r || typeof r !== 'object') return null;
+  const int = (v, a, b) => Number.isFinite(v) ? Math.min(b, Math.max(a, Math.round(v))) : a, w = { id: String(r.id || newId()), title: wkText(r.title, 30), goal: 0, clips: [] };
+  for (const c of (Array.isArray(r.clips) ? r.clips.filter(c => c && typeof c === 'object') : []).slice(0, WK_CLIPS).map(c => ({ s: int(c.s, 0, WK_TIME), d: int(c.d, WK_MIN, WK_TIME), t: wkText(c.t, WK_TEXT), y: wkYomi(c.y), hand: !!c.hand })).sort((a, b) => a.s - b.s)) {
+    c.s = Math.max(c.s, wkLast(w)); if (wkEnd(c) <= WK_TIME) w.clips.push(c);
+  }
+  w.goal = int(r.goal, Math.max(10, wkLast(w)), WK_TIME); return w;
+}
+// 遊べない所があれば [何番目, 理由] を返す
+function wkTrouble(w) {
+  if (!w.clips.length) return [-1, '文字を1つ以上入れてください'];
+  for (const [i, c] of w.clips.entries()) {
+    if (!c.t.trim()) return [i, '文字を入れてください'];
+    if (!c.y) return [i, 'よみを、ひらがなで入れてください'];
+    if (!wkCanType(c.y)) return [i, 'よみは、ひらがなかアルファベットだけにしてください'];
+  }
+  return null;
+}
+/* ID：中身をできるだけ短いバイトの列にして、最後に写しまちがいを見つける2バイトを足し、0〜9・A〜Z・a〜z の62文字で書く。先頭の1は形の番号 */
+const B62 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+const YOMI_SET = [...Array.from({ length: 86 }, (_, i) => String.fromCharCode(0x3041 + i)), 'ー', ...'abcdefghijklmnopqrstuvwxyz'];
+const wkSum = a => { let h = 2166136261; for (const b of a) h = Math.imul(h ^ b, 16777619) >>> 0; return [h >>> 24, h >>> 16 & 255]; };
+function wkEncode(w) {
+  const out = [1], num = n => { while (n > 127) { out.push(n & 127 | 128); n >>= 7; } out.push(n); };
+  const text = s => { for (const ch of s) { const c = ch.codePointAt(0), x = c - 0x3000; if (c < 128) out.push(c); else if (x >= 0 && x < 0x7000) out.push(128 | x >> 8, x & 255); else out.push(240 | c >> 16, c >> 8 & 255, c & 255); } };
+  const title = w.title.trim(); num([...title].length); text(title); num(w.goal); num(w.clips.length);
+  let at = 0;
+  for (const c of w.clips) {
+    const t = c.t.trim(), same = wkPlain(t) === c.y; // よみがそのままなら入れない
+    num(c.s - at); num(c.d); at = wkEnd(c); num([...t].length * 2 + (same ? 0 : 1)); text(t);
+    if (!same) { num(c.y.length); for (const ch of c.y) out.push(YOMI_SET.indexOf(ch)); }
+  }
+  out.push(...wkSum(out));
+  let n = BigInt('0x' + out.map(b => b.toString(16).padStart(2, '0')).join('')), s = '';
+  for (; n; n /= 62n) s = B62[Number(n % 62n)] + s;
+  return s;
+}
+function wkDecode(id) {
+  const s = String(id).normalize('NFKC').replace(/\s/g, ''); if (!/^[0-9A-Za-z]{8,20000}$/.test(s)) return null;
+  let n = 0n; for (const ch of s) n = n * 62n + BigInt(B62.indexOf(ch));
+  let hex = n.toString(16); if (hex.length % 2) hex = '0' + hex;
+  const a = hex.match(/../g).map(h => parseInt(h, 16)), sum = a.splice(-2); if (a[0] !== 1 || wkSum(a).join() !== sum.join()) return null;
+  let p = 1, broken = false;
+  const byte = () => { if (p >= a.length) { broken = true; return 0; } return a[p++]; };
+  const num = () => { let n = 0, k = 0, b; do { b = byte(); n |= (b & 127) << k; k += 7; } while (b > 127 && k < 28); return n; };
+  const text = k => { let s = ''; while (k-- > 0 && !broken) { const b = byte(); s += String.fromCodePoint(b < 128 ? b : b < 240 ? 0x3000 + ((b & 127) << 8 | byte()) : (b & 15) << 16 | byte() << 8 | byte()); } return s; };
+  const w = { title: text(num()), goal: num(), clips: [] }; let at = 0;
+  for (let k = num(); k > 0 && !broken; k--) {
+    const c = { s: at + num(), d: num() }; at = wkEnd(c); const len = num(); c.t = text(len >> 1); c.y = len & 1 ? '' : wkPlain(c.t);
+    if (len & 1) for (let j = num(); j > 0 && !broken; j--) c.y += YOMI_SET[byte()] ?? '';
+    w.clips.push(c);
+  }
+  const ok = !broken && p === a.length && wkClean(w); return ok && !wkTrouble(ok) ? ok : null;
+}
+/* 遊ぶ */
+let wkNow = null, wkTest = false; // いま遊ぶ作品と、作る画面からためしているか
+function wkMode() {
+  return { ...modeOf('create'), name: wkNow.title.trim() || '名前のない作品', lead: wkNow.title.trim() || '名前のない作品', limit: wkNow.goal / 10, test: wkTest,
+    clips: wkNow.clips.map(c => ({ show: c.t.trim(), kana: c.y, reads: [c.y], start: c.s / 10, end: wkEnd(c) / 10 })) };
+}
+function wkPlay(w, test) { wkNow = wkClean(w); wkTest = test; start('create'); for (const d of document.querySelectorAll('dialog[open]')) d.close(); }
+/* 作ったものの一覧 */
+const wkLoad = () => { const a = store.get('works:' + uid); return Array.isArray(a) ? a.map(wkClean).filter(Boolean) : []; };
+const wkStore = list => store.set('works:' + uid, list);
+let mk = null, mkSel = null, mkPps = 48; // 作っている作品、選んでいる文字、1秒の幅
+const swapDlg = (from, to) => { $(from).addEventListener('close', () => openDlg(to), { once: true }); $(from).close(); };
+function fillCreate() {
+  $('wk-id').value = $('wk-err').textContent = '';
+  $('wk-list').innerHTML = wkLoad().reverse().map(w => `<li data-id="${esc(w.id)}"><div><b>${esc(w.title.trim() || '名前のない作品')}</b><small>${w.clips.length}語・${wkSec(w.goal)}秒</small></div><button class="small" data-do="play">遊ぶ</button><button class="sub small" data-do="edit">直す</button><button class="sub small" data-do="id">ID</button><button class="sub small" data-do="del">消す</button></li>`).join('') || '<li>まだありません。「新しく作る」から作れます。</li>';
+}
+$('wk-new').onclick = () => {
+  if (wkLoad().length >= WK_MAX) { $('wk-err').textContent = `作れるのは${WK_MAX}個までです。いらないものを消してください`; return; }
+  mk = { id: newId(), title: '', goal: 100, clips: [] }; mkSel = null; swapDlg('create', 'maker');
+};
+$('wk-form').onsubmit = e => {
+  e.preventDefault(); const w = wkDecode($('wk-id').value);
+  if (w) wkPlay(w, false); else { $('wk-err').textContent = $('wk-id').value.trim() ? 'IDがちがうか、途中で切れています' : 'IDを貼ってください'; $('wk-id').focus(); }
+};
+$('wk-list').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const id = b.closest('li').dataset.id, list = wkLoad(), w = list.find(x => x.id === id), todo = b.dataset.do; if (!w) return;
+  if (todo === 'del') { if (b.dataset.sure) { wkStore(list.filter(x => x !== w)); fillCreate(); } else { b.dataset.sure = 1; b.textContent = '本当に消す'; } return; }
+  const bad = wkTrouble(w);
+  if (todo === 'edit' || bad) { mk = w; mkSel = w.clips[bad ? bad[0] : 0] || null; swapDlg('create', 'maker'); }
+  else if (todo === 'play') wkPlay(w, false); else wkShowId(w);
+};
+function wkShowId(w) { $('wk-code').value = wkEncode(w); $('wk-copy').firstChild.textContent = 'IDをコピー'; $('workid').showModal(); $('wk-copy').focus(); }
+$('wk-copy').onclick = async () => { $('wk-copy').firstChild.textContent = await copyText($('wk-code').value) ? 'コピーしました' : 'コピーできませんでした'; };
+$('wk-code').onfocus = () => $('wk-code').select();
+
+/* ---------- 作る画面 ---------- */
+// 漢字のよみ。ゲームの中の単語と、いま日本語入力で変換した言葉から分かる分は、自動で入れる
+const mkWords = new Map([...WORDS.map(w => [w[0], w[1]]), ...EIGO.flatMap(g => g.words.map(w => [w.ja, w.yomi]))]);
+function mkGuess(t) {
+  let y = '';
+  for (let i = 0; i < t.length;) {
+    let j = Math.min(t.length, i + 20); while (j > i && !mkWords.has(t.slice(i, j))) j--;
+    if (j > i) { y += mkWords.get(t.slice(i, j)); i = j; continue; }
+    const c = wkYomi(t[i++]); if (c && !wkCanType(c) || !c && /[^\s、。，．,.！!？?「」『』（）()・…〜～~'’"“”]/.test(t[i - 1])) return '';
+    y += c;
+  }
+  return wkYomi(y);
+}
+function mkSave() { // 変えるたびに保存する。文字も名前もないものは残さない
+  if (!uid || !mk) return; const list = wkLoad(), i = list.findIndex(w => w.id === mk.id);
+  if (!mk.clips.length && !mk.title.trim()) { if (i >= 0) list.splice(i, 1); } else if (i < 0) list.push(mk); else list[i] = mk;
+  if (!wkStore(list)) $('mk-err').textContent = 'このブラウザに保存できませんでした。閉じる前にIDをコピーしておいてください';
+}
+function fillMaker() {
+  $('mk-title').value = mk.title; $('mk-err').textContent = ''; if (!mk.clips.length) mkAdd(); mkRender(); mkFields();
+}
+// タイムラインを描く
+function mkRender() {
+  const x = n => n / 10 * mkPps, secs = Math.min(WK_TIME, mk.goal + 100) / 10, step = [1, 2, 5, 10, 30].find(s => s * mkPps >= 44);
+  $('mk-track').style.width = x(secs * 10) + 'px'; $('mk-track').style.setProperty('--pps', mkPps);
+  const marks = Math.floor(Math.max(secs, $('mk-line').clientWidth / mkPps) / step); let rule = ''; for (let i = 0; i <= marks; i++) { const gap = i * step * mkPps - x(mk.goal); if (gap < -26 || gap > 74) rule += `<span style="left:${i * step * mkPps}px">${i * step}</span>`; } // 旗にかくれる数字は出さない
+  $('mk-rule').innerHTML = rule;
+  $('mk-clips').innerHTML = mk.clips.map((c, i) => `<div class="mk-clip${c === mkSel ? ' on' : ''}${c.t.trim() && wkCanType(c.y) ? '' : ' bad'}" data-i="${i}" style="left:${x(c.s)}px;width:${x(c.d)}px"><b>${esc(c.t) || '？'}</b><small>${wkSec(c.d)}秒</small><i class="l"></i><i class="r"></i></div>`).join('');
+  $('mk-goal').style.left = $('mk-after').style.left = x(mk.goal) + 'px';
+  $('mk-info').textContent = `${mk.clips.length}語　ゴール ${wkSec(mk.goal)}秒`;
+  $('mk-out').disabled = mkPps <= 12; $('mk-in').disabled = mkPps >= 96;
+}
+new ResizeObserver(() => { if ($('maker').open) mkRender(); }).observe($('mk-line')); // 開いたときと画面の大きさが変わったときに、目もりを右はしまで描き直す
+// 下の欄に、選んでいる文字を映す。skip は、いま打っている欄（書きかえると入力が止まる）
+function mkFields(skip) {
+  const c = mkSel; $('mk-edit').hidden = !c; if (!c) return;
+  for (const [k, v] of [['mk-t', c.t], ['mk-y', c.y], ['mk-s', wkSec(c.s)], ['mk-d', wkSec(c.d)]]) if (k !== skip) $(k).value = v;
+  const ok = wkCanType(c.y), keys = ok ? spell(c.y) : '';
+  $('mk-hint').textContent = ok ? `${keys}　${keys.length}キー（1秒に${(keys.length / c.d * 10).toFixed(1)}キー）` : c.t.trim() ? 'よみを、ひらがなで入れてください' : '出したい文字を入れてください';
+}
+function mkChanged(skip) { $('mk-err').textContent = ''; mkRender(); mkFields(skip); mkSave(); }
+function mkReveal() { // 選んだ文字が見える所までタイムラインを動かす
+  if (!mkSel) return; const box = $('mk-line'), a = mkSel.s / 10 * mkPps, b = wkEnd(mkSel) / 10 * mkPps;
+  if (a < box.scrollLeft) box.scrollLeft = a - 30; else if (b > box.scrollLeft + box.clientWidth) box.scrollLeft = b - box.clientWidth + 60;
+}
+function mkSelect(c) { mkSel = c; mkRender(); mkFields(); }
+// i 番目より後ろの、重なった文字を右に押す。5分からはみ出した分を返す
+function mkPush(i) { for (let k = i + 1; k < mk.clips.length; k++) mk.clips[k].s = Math.max(mk.clips[k].s, wkEnd(mk.clips[k - 1])); return Math.max(0, wkLast(mk) - WK_TIME); }
+const mkSnap = () => ({ goal: mk.goal, at: mk.clips.map(c => [c, c.s, c.d]) });
+function mkBack(snap) { mk.goal = snap.goal; mk.clips = snap.at.map(([c, s, d]) => Object.assign(c, { s, d })); }
+const mkGoal = n => { mk.goal = Math.min(WK_TIME, Math.max(n, wkLast(mk), 10)); };
+// 動かす：ほかの文字と重ならない、いちばん近い所に置く
+function mkMove(c, s) {
+  const rest = mk.clips.filter(o => o !== c), gaps = [0, ...rest.map(wkEnd)].map((a, i) => [a, (rest[i]?.s ?? WK_TIME) - c.d]).filter(([a, b]) => b >= a).map(([a, b]) => Math.min(b, Math.max(a, s)));
+  if (!gaps.length) return; c.s = gaps.reduce((p, q) => Math.abs(q - s) < Math.abs(p - s) ? q : p);
+  mk.clips.sort((a, b) => a.s - b.s); mkGoal(mk.goal);
+}
+// 長さを変える：後ろの文字は右に押される
+function mkSize(c, d) {
+  c.d = Math.min(WK_TIME, Math.max(WK_MIN, d)); const i = mk.clips.indexOf(c), old = mk.clips.slice(i + 1).map(o => o.s), over = mkPush(i);
+  if (over) { mk.clips.slice(i + 1).forEach((o, k) => { o.s = old[k]; }); c.d = Math.max(WK_MIN, c.d - over); mkPush(i); }
+  mkGoal(mk.goal);
+}
+function mkAdd() { // 選んでいる文字のすぐ後ろ（なければ最後）に足す
+  if (mk.clips.length >= WK_CLIPS) { $('mk-err').textContent = `文字は${WK_CLIPS}個までです`; return; }
+  const snap = mkSnap(), i = mkSel ? mk.clips.indexOf(mkSel) : mk.clips.length - 1, c = { s: i < 0 ? 0 : wkEnd(mk.clips[i]), d: mk.clips[i]?.d ?? 30, t: '', y: '', hand: false };
+  mk.clips.splice(i + 1, 0, c); if (mkPush(i + 1)) { mkBack(snap); $('mk-err').textContent = 'もう入りません。長さは5分までです'; return; }
+  mkGoal(mk.goal); mkSel = c; mkChanged(); mkReveal(); if ($('maker').open) $('mk-t').focus();
+}
+function mkDelete() {
+  if (!mkSel) return; const i = mk.clips.indexOf(mkSel); mk.clips.splice(i, 1); mkSel = mk.clips[i] || mk.clips[i - 1] || null; mkChanged();
+}
+$('mk-add').onclick = mkAdd; $('mk-del').onclick = mkDelete;
+$('mk-title').oninput = () => { mk.title = wkText($('mk-title').value, 30); mkSave(); };
+for (const [k, f] of [['mk-out', .5], ['mk-in', 2]]) $(k).onclick = () => { const box = $('mk-line'), mid = (box.scrollLeft + box.clientWidth / 2) / mkPps; mkPps = Math.min(96, Math.max(12, mkPps * f)); mkRender(); box.scrollLeft = mid * mkPps - box.clientWidth / 2; };
+// つかんで動かす。まん中は移動、両はしは長さ、赤い旗はゴール。動かすたびに、つかんだときの並びから計算し直す
+let mkDrag = null;
+$('mk-track').addEventListener('pointerdown', e => {
+  const el = e.target.closest('.mk-clip'), flag = e.target.closest('#mk-goal'); if (e.button || !el && !flag) return;
+  e.preventDefault(); if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+  if (el) mkSelect(mk.clips[+el.dataset.i]);
+  mkDrag = { kind: flag ? 'goal' : e.target.className === 'l' ? 'l' : e.target.className === 'r' ? 'r' : 'move', x: e.clientX + $('mk-line').scrollLeft, snap: mkSnap() };
+  $('mk-track').setPointerCapture(e.pointerId);
+});
+$('mk-track').addEventListener('pointermove', e => {
+  if (!mkDrag) return; const box = $('mk-line'), r = box.getBoundingClientRect(), c = mkSel;
+  if (e.clientX > r.right - 30) box.scrollLeft += 14; else if (e.clientX < r.left + 30) box.scrollLeft -= 14; // はしまで持っていくと、先へ送る
+  const by = Math.round((e.clientX + box.scrollLeft - mkDrag.x) / mkPps * 10); mkBack(mkDrag.snap);
+  if (mkDrag.kind === 'goal') mkGoal(mk.goal + by); else if (mkDrag.kind === 'move') mkMove(c, c.s + by); else if (mkDrag.kind === 'r') mkSize(c, c.d + by);
+  else { const i = mk.clips.indexOf(c), end = wkEnd(c); c.s = Math.min(end - WK_MIN, Math.max(i ? wkEnd(mk.clips[i - 1]) : 0, c.s + by)); c.d = end - c.s; }
+  mkRender(); mkFields();
+});
+for (const type of ['pointerup', 'pointercancel']) $('mk-track').addEventListener(type, () => { if (mkDrag) { mkDrag = null; mkChanged(); } });
+// 文字とよみの欄
+let mkTyped = ''; // 変換する前のひらがな
+function mkText() { const c = mkSel; if (!c) return; c.t = wkText($('mk-t').value, WK_TEXT); if (!c.hand) c.y = mkGuess(c.t); mkChanged('mk-t'); }
+$('mk-t').addEventListener('compositionstart', () => { mkTyped = ''; });
+$('mk-t').addEventListener('compositionupdate', e => { const k = e.data.replace(/[nｎ]$/, 'ん'); if (/^[ぁ-ゖー]+$/.test(k)) mkTyped = k; });
+$('mk-t').addEventListener('compositionend', e => { if (mkTyped && /[一-龠々]/.test(e.data)) mkWords.set(e.data, mkTyped); mkText(); });
+$('mk-t').oninput = mkText;
+$('mk-y').oninput = () => { const c = mkSel; if (!c) return; c.y = wkYomi($('mk-y').value); c.hand = !!c.y; mkChanged('mk-y'); };
+$('mk-y').onchange = () => mkFields();
+$('mk-s').onchange = () => { const v = parseFloat($('mk-s').value); if (mkSel && Number.isFinite(v)) mkMove(mkSel, Math.round(v * 10)); mkChanged(); mkReveal(); };
+$('mk-d').onchange = () => { const v = parseFloat($('mk-d').value); if (mkSel && Number.isFinite(v)) mkSize(mkSel, Math.round(v * 10)); mkChanged(); };
+$('maker').addEventListener('keydown', e => {
+  if (e.isComposing || e.keyCode === 229) return; const id = e.target.id;
+  if (e.key === 'Enter' && (id === 'mk-t' || id === 'mk-y')) { // Enter だけで、次々に足していける
+    e.preventDefault(); if (!mkSel?.t.trim()) return; if (wkCanType(mkSel.y)) mkAdd(); else $('mk-y').focus();
+  } else if (e.target.tagName !== 'INPUT' && mkSel && (e.key === 'Delete' || e.key === 'Backspace')) { e.preventDefault(); mkDelete(); }
+});
+// 遊べるかを見る。直す所があれば、その文字を選んで理由を出す
+function mkReady() {
+  const bad = wkTrouble(mk); if (!bad) return true;
+  if (bad[0] >= 0) { mkSelect(mk.clips[bad[0]]); mkReveal(); $(bad[1].startsWith('よみ') ? 'mk-y' : 'mk-t').focus(); }
+  $('mk-err').textContent = bad[1]; return false;
+}
+$('mk-test').onclick = () => { if (mkReady()) wkPlay(mk, true); };
+$('mk-id').onclick = () => { if (mkReady()) wkShowId(mk); };
+$('maker').addEventListener('close', () => { if (phase === 'title') openDlg('create'); }); // 閉じたら一覧にもどる。ためすときはもどらない
 /* ========== オンライン対戦 ==========
    部屋を作った人（部屋主）のブラウザに、ほかの人がそれぞれ直接つながる（WebRTC）。最初の待ち合わせだけ、無料の公開サーバー PeerJS を使う。
    部屋番号がそのまま待ち合わせの名前になるので、番号を知っている人だけが入れる。部屋主は待ち合わせを開けたままにするので、部屋にいる間はいつでも入れる。
@@ -1764,7 +2077,7 @@ function again() {
   toTitle(); openDlg('online');
 }
 function renderAgain() {
-  const on = G.mode.id === 'online';
+  const on = G.mode.id === 'online'; $('home').textContent = testing() ? '作る画面へ（Esc）' : 'タイトルへ（Esc）';
   $('again').textContent = !on ? 'もう一度（Enter）' : net ? '部屋にもどる（Enter）' : '部屋を選び直す（Enter）';
   if (on) $('copied').textContent = net ? '' : '部屋がなくなりました';
 }
@@ -1895,7 +2208,7 @@ let asking = '';
 function ask(kind) {
   asking = kind; $('ask-menu').hidden = !!kind; $('ask').hidden = !kind; if (!kind) return;
   $('reset-done').textContent = ''; $('ask-yes').textContent = kind === 'reset' ? '消す' : '削除する';
-  $('ask-text').textContent = kind === 'reset' ? `${userName()}の自己ベスト、実績、コイン、買ったもの、設定をすべて消します。元には戻せません。` : `${userName()}を、記録ごと削除します。元には戻せません。`;
+  $('ask-text').textContent = kind === 'reset' ? `${userName()}の自己ベスト、実績、コイン、買ったもの、設定をすべて消します。元には戻せません。クリエイトで作ったものは残ります。` : `${userName()}を、記録とクリエイトで作ったものごと削除します。元には戻せません。`;
   $('ask-no').focus();
 }
 $('reset').onclick = () => ask('reset'); $('del-user').onclick = () => ask('delete');
@@ -1903,7 +2216,7 @@ $('ask-no').onclick = () => { const from = asking === 'reset' ? 'reset' : 'del-u
 $('ask-yes').onclick = () => {
   pausedAt = 0;
   if (asking === 'delete') {
-    const u = loadUsers(), name = userName(); u.list = u.list.filter(x => x.id !== uid); u.last = ''; store.set('users', u); store.del('save:' + uid); store.del('settings:' + uid);
+    const u = loadUsers(), name = userName(); u.list = u.list.filter(x => x.id !== uid); u.last = ''; store.set('users', u); for (const k of ['save:', 'settings:', 'works:']) store.del(k + uid);
     showUsers(`${name}を削除しました`); return $('settings').close();
   }
   save = fresh(); Object.assign(opt, DEFAULTS); persist(); store.set('settings:' + uid, opt); syncOpts(); drawMarks(); toTitle(); applySettings();
@@ -1930,4 +2243,3 @@ setInterval(tick, 250); setInterval(bgmTick, 50);
 </script>
 </body>
 </html>
-
