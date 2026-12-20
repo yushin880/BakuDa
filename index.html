@@ -117,8 +117,6 @@
   /* コンボ：ノーミスで続いているキーの数。カードの右上に小さく出す。0のときは出さない */
   #combo-box { position: absolute; right: 26px; top: 18px; font-size: min(1.125rem, 2.8vh); line-height: 1.2; white-space: nowrap; font-variant-numeric: tabular-nums; } #combo-box b { display: inline-block; font-size: 1.5em; color: var(--red); margin-right: .1em; }
   @media (max-width: 760px) { #combo-box { right: 18px; top: 14px; font-size: 1rem; } }
-  /* クリエイトで遊ぶとき：いまの文字を打てる残り時間 */
-  #clip-bar { position: absolute; left: 28px; right: 28px; bottom: 18px; height: 16px; border: 4px solid var(--ink); border-radius: 999px; background: var(--white); overflow: hidden; } #clip-bar i { display: block; height: 100%; background: var(--red); }
   #r-done { color: var(--burnt); }
   #r-now { position: relative; display: inline-block; }
   #r-now:not(:empty)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: .14em; background: var(--red); }
@@ -330,17 +328,15 @@
   /* IDを見せる画面 */
   dialog#workid { width: min(640px, 94vw); } #wk-code { display: block; border: 5px solid var(--ink); border-radius: 22px; background: #fff; padding: min(14px, 2vh) 0; text-align: center; font: 700 min(5rem, 14vh, 15vw)/1.15 var(--mono); letter-spacing: .12em; text-indent: .12em; user-select: all; cursor: text; } #wk-state:empty { display: none; } #wk-err.busy { color: var(--ink); }
   #workid p { margin-top: 10px; } #workid .go { display: block; margin: 14px auto 8px; }
-  /* 作る画面：上に作品の名前、まん中にタイムライン、下に選んだ文字の欄 */
+  /* 作る画面：上に作品の名前、まん中に文字の並び、下に選んだ文字の欄 */
   dialog#maker { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; border: 0; border-radius: 0; padding: min(24px, 3vh) 32px min(28px, 3.4vh); } dialog#maker[open] { display: flex; flex-direction: column; } #maker > * { flex: none; } #mk-title { flex: 1 1 180px; background: #fff; }
-  #maker > #mk-line { flex: 1 0 190px; } #mk-line { overflow-x: auto; overflow-y: hidden; border: 5px solid var(--ink); border-radius: 22px; background: #fff; }
-  #mk-track { position: relative; height: 100%; min-width: 100%; background: repeating-linear-gradient(90deg, var(--line) 0 2px, transparent 2px calc(var(--pps) * 1px)); }
-  #mk-rule { position: relative; height: 32px; background: var(--ink); color: var(--white); font-size: .875rem; line-height: 32px; } #mk-rule span { position: absolute; padding-left: 5px; white-space: nowrap; } #mk-rule span::before { content: ""; position: absolute; left: 0; top: 20px; width: 2px; height: 12px; background: var(--white); }
-  .mk-clip { position: absolute; top: calc(50% + 16px); translate: 0 -50%; height: min(200px, 100% - 64px); display: grid; align-content: center; border: 4px solid var(--ink); border-radius: 14px; background: #ffe9a8; text-align: center; line-height: 1.35; cursor: grab; touch-action: none; } .mk-clip > :is(b, small) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 12px; pointer-events: none; } .mk-clip b { font-size: 1.375rem; } .mk-clip small { font-size: 1rem; }
-  .mk-clip.on { background: var(--yellow); box-shadow: 0 0 0 4px var(--red); z-index: 1; } .mk-clip.bad { background: #ffd2cb; } .mk-clip i { position: absolute; top: 0; bottom: 0; width: 12px; cursor: ew-resize; touch-action: none; } .mk-clip i::after { content: ""; position: absolute; left: 4px; top: 24px; bottom: 24px; width: 4px; border-radius: 4px; background: var(--ink); } .mk-clip .l { left: 0; } .mk-clip .r { right: 0; }
-  #mk-after { position: absolute; top: 32px; right: 0; bottom: 0; background: rgba(23, 18, 14, .16); pointer-events: none; }
-  #mk-goal { position: absolute; top: 0; bottom: 0; width: 6px; margin-left: -3px; background: var(--red); cursor: ew-resize; touch-action: none; z-index: 2; } #mk-goal span { position: absolute; left: 0; top: 0; height: 32px; line-height: 32px; background: var(--red); color: var(--white); padding: 0 14px 0 10px; font-size: .9375rem; white-space: nowrap; clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%); } #mk-goal::after { content: ""; position: absolute; inset: 0 -10px; }
+  #maker > #mk-line { flex: 1 0 190px; } #mk-line { overflow-y: auto; border: 5px solid var(--ink); border-radius: 22px; background: #fff; }
+  #mk-clips { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 14px; padding: 18px; }
+  .mk-clip { position: relative; display: grid; align-content: center; min-width: 132px; max-width: 100%; height: 100px; padding: 14px 18px 0; border: 4px solid var(--ink); border-radius: 16px; background: #ffe9a8; text-align: center; line-height: 1.35; cursor: grab; user-select: none; } .mk-clip b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.375rem; } .mk-clip small { font-size: .9375rem; }
+  .mk-clip i { position: absolute; left: 0; top: 0; min-width: 28px; padding: 0 7px; border-radius: 10px 0 10px 0; background: var(--ink); color: var(--white); font-style: normal; font-size: .9375rem; line-height: 1.6; } .mk-clip.on { background: var(--yellow); box-shadow: 0 0 0 4px var(--red); } .mk-clip.bad { background: #ffd2cb; }
+  #mk-goal { display: grid; place-items: center; height: 100px; padding: 0 44px 0 24px; background: var(--red); color: var(--white); font-size: 1.375rem; clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 50%, 100% 100%, 0 100%); }
   #mk-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: min(16px, 2vh) 0; } #mk-info { margin-left: auto; font-variant-numeric: tabular-nums; }
-  #mk-edit { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.5fr) 128px 128px auto; align-items: end; gap: 8px 12px; border: 5px solid var(--ink); border-radius: 22px; padding: min(14px, 1.8vh) 18px; } #mk-edit label { display: grid; gap: 4px; } #mk-edit input { width: 100%; background: #fff; } #mk-edit p { grid-column: 1 / -1; min-height: 1.6em; }
+  #mk-edit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; gap: 8px 12px; border: 5px solid var(--ink); border-radius: 22px; padding: min(14px, 1.8vh) 18px; } #mk-edit label { display: grid; gap: 4px; } #mk-edit input { width: 100%; background: #fff; } #mk-edit p { grid-column: 1 / -1; min-height: 1.6em; }
   input[type=number] { font: inherit; font-size: 1.125rem; color: var(--ink); border: 4px solid var(--ink); border-radius: 12px; padding: .45em .4em .45em .7em; min-width: 0; }
   #mk-err { font-size: 1.0625rem; margin-top: 8px; }
   @media (max-width: 760px) {
@@ -395,7 +391,6 @@
     <div id="w-show"></div>
     <div id="w-roma"><span id="r-done"></span><span id="r-now"></span><span id="r-rest"></span></div>
     <p id="combo-box" hidden><b id="combo">0</b>コンボ</p>
-    <span id="clip-bar" hidden><i></i></span>
   </div>
 
   <section id="users" class="screen" hidden>
@@ -549,7 +544,7 @@
 <!-- オンライン対戦で使う、自分の作品を選ぶ画面。オンライン対戦の画面の上に重ねて出す -->
 <dialog id="pickwork" aria-labelledby="h-pickwork">
   <div class="pop-head"><h2 id="h-pickwork">どれで対戦する？</h2><button class="close sub small">もどる</button></div>
-  <p>作った順に文字が出ます。先に最後まで打ち切った人の勝ちです。</p>
+  <p>作った順に文字が出ます。打ち終わるまで次には進めません。先に全部打ち切った人の勝ちです。</p>
   <div id="pick-list"></div>
 </dialog>
 
@@ -583,13 +578,11 @@
 </dialog>
 <dialog id="maker" aria-labelledby="h-maker">
   <div class="pop-head"><h2 id="h-maker">作る</h2><input type="text" id="mk-title" maxlength="30" autocomplete="off" placeholder="作品の名前" aria-label="作品の名前"><button id="mk-test" class="sub small">ためす</button><button id="mk-id" class="small">IDを出す</button><button class="close sub small">閉じる</button></div>
-  <div id="mk-line"><div id="mk-track"><div id="mk-rule"></div><div id="mk-after"></div><div id="mk-clips"></div><div id="mk-goal"><span>ゴール</span></div></div></div>
-  <div id="mk-tools"><button id="mk-add" class="small">＋文字を追加</button><button id="mk-out" class="sub small" aria-label="タイムラインを縮める">縮める</button><button id="mk-in" class="sub small" aria-label="タイムラインを広げる">広げる</button><span id="mk-info"></span></div>
+  <div id="mk-line"><div id="mk-clips"></div></div>
+  <div id="mk-tools"><button id="mk-add" class="small">＋文字を追加</button><button id="mk-prev" class="sub small">← 前へ</button><button id="mk-next" class="sub small">後ろへ →</button><span id="mk-info"></span></div>
   <div id="mk-edit" class="ray y">
     <label>文字<input type="text" id="mk-t" maxlength="40" autocomplete="off" autofocus></label>
     <label>よみ（打つ文字）<input type="text" id="mk-y" maxlength="80" autocomplete="off"></label>
-    <label>始まり（秒）<input type="number" id="mk-s" min="0" max="300" step="0.1"></label>
-    <label>長さ（秒）<input type="number" id="mk-d" min="0.5" max="300" step="0.1"></label>
     <button id="mk-del" class="sub small">消す</button>
     <p id="mk-hint"></p>
   </div>
@@ -661,10 +654,97 @@ const WORDS = parse(`
 地下鉄 ちかてつ|消防車 しょうぼうしゃ|パトカー ぱとかー|映画 えいが|公園 こうえん|学校 がっこう|病院 びょういん|本屋 ほんや|東京 とうきょう|大阪 おおさか
 宿題 しゅくだい|給食 きゅうしょく|放課後 ほうかご|夏休み なつやすみ|冬休み ふゆやすみ|目覚まし時計 めざましどけい|冷蔵庫 れいぞうこ|扇風機 せんぷうき|消しゴム けしごむ|鉛筆 えんぴつ
 教科書 きょうかしょ|黒板 こくばん|体育館 たいいくかん|運動会 うんどうかい|理科室 りかしつ|音楽室 おんがくしつ|作文 さくぶん|漢字 かんじ|算数 さんすう|ランドセル らんどせる
-サッカー さっかー|野球 やきゅう|相撲 すもう|ホームラン ほーむらん|水泳 すいえい|縄跳び なわとび|ドッジボール どっじぼーる|バスケットボール ばすけっとぼーる|鬼ごっこ おにごっこ|かくれんぼ かくれんぼ
+サッカー さっかー|野球 やきゅう|相撲 すもう|ホームラン ほーむらん|水泳 すいえい|縄跳び なわとび|バスケットボール ばすけっとぼーる|鬼ごっこ おにごっこ|かくれんぼ かくれんぼ
 ロケット ろけっと|ロボット ろぼっと|エンジン えんじん|ドラゴン どらごん|ハンマー はんまー|パワー ぱわー|キーボード きーぼーど|パソコン ぱそこん|インターネット いんたーねっと|ゲーム げーむ
-ジェットコースター じぇっとこーすたー|モンスター もんすたー|ヘリコプター へりこぷたー|スピーカー すぴーかー|サイレン さいれん|ブラックホール ぶらっくほーる|スーパーヒーロー すーぱーひーろー|テレビ てれび|カメラ かめら|ピアノ ぴあの
-クリスマス くりすます|プレゼント ぷれぜんと|シャボン玉 しゃぼんだま|お正月 おしょうがつ|お年玉 おとしだま|友達 ともだち|宝物 たからもの|大成功 だいせいこう|春夏秋冬 しゅんかしゅうとう|一石二鳥 いっせきにちょう`);
+ジェットコースター じぇっとこーすたー|モンスター もんすたー|ヘリコプター へりこぷたー|スピーカー すぴーかー|サイレン さいれん|ブラックホール ぶらっくほーる|テレビ てれび|カメラ かめら|ピアノ ぴあの
+クリスマス くりすます|プレゼント ぷれぜんと|シャボン玉 しゃぼんだま|お正月 おしょうがつ|お年玉 おとしだま|友達 ともだち|宝物 たからもの|大成功 だいせいこう|春夏秋冬 しゅんかしゅうとう|一石二鳥 いっせきにちょう
+虹 にじ|雲 くも|風 かぜ|雪 ゆき|氷 こおり|霧 きり|嵐 あらし|竜巻 たつまき|稲妻 いなずま|夕立 ゆうだち
+入道雲 にゅうどうぐも|粉雪 こなゆき|吹雪 ふぶき|梅雨 つゆ|満月 まんげつ|月 つき|天の川 あまのがわ|日の出 ひので|夜明け よあけ|木漏れ日 こもれび
+川 かわ|池 いけ|湖 みずうみ|滝 たき|谷 たに|島 しま|砂浜 すなはま|洞窟 どうくつ|温泉 おんせん|草原 そうげん
+波 なみ|砂漠 さばく|無人島 むじんとう|氷山 ひょうざん|流氷 りゅうひょう|噴火 ふんか|溶岩 ようがん|化石 かせき|隕石 いんせき|地球 ちきゅう
+銀河 ぎんが|彗星 すいせい|惑星 わくせい|土星 どせい|火星 かせい|木星 もくせい|月食 げっしょく|日食 にっしょく|重力 じゅうりょく|人工衛星 じんこうえいせい
+桜 さくら|ひまわり ひまわり|朝顔 あさがお|紅葉 もみじ こうよう|竹林 ちくりん|四つ葉 よつば|どんぐり どんぐり|松ぼっくり まつぼっくり|たんぽぽ たんぽぽ|切り株 きりかぶ
+あじさい あじさい|コスモス こすもす|すみれ すみれ|サボテン さぼてん|木の実 きのみ このみ|花束 はなたば|種まき たねまき|花びら はなびら|つぼみ つぼみ|草むら くさむら
+森林 しんりん|椿 つばき|梅 うめ|芝生 しばふ|苗 なえ|チューリップ ちゅーりっぷ|落とし穴 おとしあな|石ころ いしころ|水平線 すいへいせん|地平線 ちへいせん
+馬 うま|牛 うし|羊 ひつじ|豚 ぶた|鶏 にわとり|猿 さる|鹿 しか|熊 くま|狼 おおかみ|狐 きつね
+狸 たぬき|猪 いのしし|虎 とら|亀 かめ|蛇 へび|鳩 はと|カラス からす|スズメ すずめ|ツバメ つばめ|フクロウ ふくろう
+ワニ わに|カバ かば|サイ さい|キリン きりん|シマウマ しまうま|ラクダ らくだ|コアラ こあら|ナマケモノ なまけもの|カワウソ かわうそ|ラッコ らっこ
+アザラシ あざらし|オットセイ おっとせい|シャチ しゃち|サメ さめ|タコ たこ|イカ いか|カニ かに|エビ えび|クラゲ くらげ|ヒトデ ひとで
+マンボウ まんぼう|ウナギ うなぎ|メダカ めだか|カエル かえる|トカゲ とかげ|ヤモリ やもり|カタツムリ かたつむり|トンボ とんぼ|セミ せみ|バッタ ばった
+カマキリ かまきり|テントウムシ てんとうむし|ホタル ほたる|ミツバチ みつばち|アリ あり|ダンゴムシ だんごむし|コオロギ こおろぎ|スズムシ すずむし|ハリネズミ はりねずみ|モモンガ ももんが
+子犬 こいぬ|子猫 こねこ|黒猫 くろねこ|柴犬 しばいぬ しばけん|招き猫 まねきねこ|リス りす|ハヤブサ はやぶさ|クジャク くじゃく|白鳥 はくちょう|ダチョウ だちょう
+フラミンゴ ふらみんご|ヒヨコ ひよこ|インコ いんこ|キツツキ きつつき|ヤドカリ やどかり|アサリ あさり|ハマグリ はまぐり|ティラノサウルス てぃらのさうるす|トリケラトプス とりけらとぷす|マンモス まんもす
+うどん うどん|そば そば|そうめん そうめん|冷やし中華 ひやしちゅうか|焼き鳥 やきとり|焼き魚 やきざかな|刺身 さしみ|手巻き寿司 てまきずし|海鮮丼 かいせんどん|牛丼 ぎゅうどん
+天丼 てんどん|カツ丼 かつどん|うな重 うなじゅう|すき焼き すきやき|しゃぶしゃぶ しゃぶしゃぶ|豚汁 とんじる ぶたじる|肉じゃが にくじゃが|角煮 かくに|生姜焼き しょうがやき|とんかつ とんかつ
+コロッケ ころっけ|目玉焼き めだまやき|茶碗蒸し ちゃわんむし|漬物 つけもの|梅干し うめぼし|海苔 のり|ふりかけ ふりかけ|お茶漬け おちゃづけ|炊き込みご飯 たきこみごはん|赤飯 せきはん
+白米 はくまい|雑炊 ぞうすい|もち もち|お雑煮 おぞうに|大福 だいふく|団子 だんご|たい焼き たいやき|どら焼き どらやき|今川焼き いまがわやき|せんべい せんべい
+綿あめ わたあめ|かき氷 かきごおり|りんご飴 りんごあめ|ようかん ようかん|きなこ きなこ|あんこ あんこ|栗きんとん くりきんとん|ぜんざい ぜんざい|甘酒 あまざけ|駄菓子 だがし
+春巻き はるまき|シュウマイ しゅうまい|チャーハン ちゃーはん|肉まん にくまん|小籠包 しょうろんぽう|酢豚 すぶた|エビフライ えびふらい|グラタン ぐらたん|ピザ ぴざ|パスタ ぱすた
+ステーキ すてーき|サラダ さらだ|スープ すーぷ|食パン しょくぱん|クロワッサン くろわっさん|ケチャップ けちゃっぷ|マヨネーズ まよねーず|ドーナツ どーなつ|クッキー くっきー|ケーキ けーき
+マカロン まかろん|キャラメル きゃらめる|マシュマロ ましゅまろ|チーズ ちーず|はちみつ はちみつ|ジャム じゃむ|みかん みかん|桃 もも|梨 なし|柿 かき
+栗 くり|メロン めろん|さくらんぼ さくらんぼ|パイナップル ぱいなっぷる|キウイ きうい|レモン れもん|トマト とまと|きゅうり きゅうり|なす なす|にんじん にんじん
+玉ねぎ たまねぎ|じゃがいも じゃがいも|さつまいも さつまいも|大根 だいこん|白菜 はくさい|キャベツ きゃべつ|ほうれん草 ほうれんそう|かぼちゃ かぼちゃ|とうもろこし とうもろこし|ピーマン ぴーまん
+しいたけ しいたけ|松茸 まつたけ|たけのこ たけのこ|落花生 らっかせい|焼き芋 やきいも|麦茶 むぎちゃ|緑茶 りょくちゃ|紅茶 こうちゃ|水筒 すいとう|炭酸水 たんさんすい
+豆乳 とうにゅう|朝ごはん あさごはん|昼ごはん ひるごはん|晩ごはん ばんごはん|夜食 やしょく|大盛り おおもり|特盛り とくもり|食べ放題 たべほうだい|早食い はやぐい|味見 あじみ
+隠し味 かくしあじ|激辛 げきから|甘口 あまくち|屋台 やたい|出前 でまえ|おやつ おやつ|お子様ランチ おこさまらんち|おかわり おかわり|満腹 まんぷく|空腹 くうふく
+先生 せんせい|校長先生 こうちょうせんせい|転校生 てんこうせい|教室 きょうしつ|職員室 しょくいんしつ|保健室 ほけんしつ|校庭 こうてい|図工 ずこう|国語 こくご|理科 りか
+社会 しゃかい|英語 えいご|体育 たいいく|音楽 おんがく|道徳 どうとく|九九 くく|分数 ぶんすう|掛け算 かけざん|割り算 わりざん|足し算 たしざん
+引き算 ひきざん|通知表 つうちひょう|連絡帳 れんらくちょう|時間割 じかんわり|席替え せきがえ|日直 にっちょく|掃除当番 そうじとうばん|学級委員 がっきゅういいん|集団下校 しゅうだんげこう|避難訓練 ひなんくんれん
+身体測定 しんたいそくてい|遠足 えんそく|修学旅行 しゅうがくりょこう|文化祭 ぶんかさい|卒業式 そつぎょうしき|入学式 にゅうがくしき|授業参観 じゅぎょうさんかん|自由研究 じゆうけんきゅう|読書感想文 どくしょかんそうぶん|学級新聞 がっきゅうしんぶん
+休み時間 やすみじかん|一時間目 いちじかんめ|筆箱 ふでばこ|定規 じょうぎ|分度器 ぶんどき|三角定規 さんかくじょうぎ|絵の具 えのぐ|色鉛筆 いろえんぴつ|画用紙 がようし|折り紙 おりがみ
+上履き うわばき|下敷き したじき|虫眼鏡 むしめがね|顕微鏡 けんびきょう|実験 じっけん|磁石 じしゃく|百点満点 ひゃくてんまんてん|居残り いのこり|忘れ物 わすれもの|部活 ぶかつ
+柔道 じゅうどう|剣道 けんどう|空手 からて|弓道 きゅうどう|卓球 たっきゅう|体操 たいそう|マラソン まらそん|駅伝 えきでん|短距離走 たんきょりそう|走り幅跳び はしりはばとび
+玉入れ たまいれ|綱引き つなひき|騎馬戦 きばせん|徒競走 ときょうそう|二人三脚 ににんさんきゃく|跳び箱 とびばこ|鉄棒 てつぼう|逆上がり さかあがり|一輪車 いちりんしゃ|竹馬 たけうま
+腕相撲 うでずもう|指相撲 ゆびずもう|缶蹴り かんけり|けん玉 けんだま|こま回し こままわし|凧揚げ たこあげ|福笑い ふくわらい|羽根つき はねつき|水鉄砲 みずでっぽう|砂遊び すなあそび
+滑り台 すべりだい|砂場 すなば|秘密基地 ひみつきち|宝探し たからさがし|肝試し きもだめし|虫取り むしとり|魚釣り さかなつり|潮干狩り しおひがり|紙飛行機 かみひこうき|じゃんけん じゃんけん
+しりとり しりとり|なぞなぞ なぞなぞ|早口言葉 はやくちことば|神経衰弱 しんけいすいじゃく|将棋 しょうぎ|囲碁 いご|積み木 つみき|福引き ふくびき|人形劇 にんぎょうげき|紙芝居 かみしばい
+金メダル きんめだる|優勝 ゆうしょう|逆転勝利 ぎゃくてんしょうり|引き分け ひきわけ|準決勝 じゅんけっしょう|決勝戦 けっしょうせん|延長戦 えんちょうせん|新記録 しんきろく|応援団 おうえんだん|作戦会議 さくせんかいぎ
+ゴール ごーる|シュート しゅーと|スケート すけーと|プール ぷーる|ボウリング ぼうりんぐ|キャンプ きゃんぷ|トランプ とらんぷ|パズル ぱずる|ブランコ ぶらんこ|ジャングルジム じゃんぐるじむ
+救急車 きゅうきゅうしゃ|船 ふね|潜水艦 せんすいかん|気球 ききゅう|観覧車 かんらんしゃ|機関車 きかんしゃ|三輪車 さんりんしゃ|宇宙船 うちゅうせん|路面電車 ろめんでんしゃ|人力車 じんりきしゃ
+駅 えき|駅前 えきまえ|空港 くうこう|港 みなと|橋 はし|灯台 とうだい|横断歩道 おうだんほどう|踏切 ふみきり|交差点 こうさてん|高速道路 こうそくどうろ
+警察署 けいさつしょ|消防署 しょうぼうしょ|市役所 しやくしょ|郵便局 ゆうびんきょく|銀行 ぎんこう|美術館 びじゅつかん|博物館 はくぶつかん|映画館 えいがかん|植物園 しょくぶつえん|銭湯 せんとう
+八百屋 やおや|魚屋 さかなや|花屋 はなや|パン屋 ぱんや|薬局 やっきょく|床屋 とこや|文房具屋 ぶんぼうぐや|駄菓子屋 だがしや|回転寿司 かいてんずし|自動販売機 じどうはんばいき
+神社 じんじゃ|お寺 おてら|お城 おしろ|鳥居 とりい|五重塔 ごじゅうのとう|大仏 だいぶつ|迷路 めいろ|地下室 ちかしつ|屋上 おくじょう|展望台 てんぼうだい
+デパート でぱーと|エレベーター えれべーたー|トンネル とんねる|トラック とらっく|バス ばす|タクシー たくしー|ヨット よっと|コンビニ こんびに|レストラン れすとらん|ホテル ほてる
+北海道 ほっかいどう|京都 きょうと|沖縄 おきなわ|富士山 ふじさん|奈良 なら|福岡 ふくおか|名古屋 なごや|広島 ひろしま|仙台 せんだい|横浜 よこはま
+日本 にほん にっぽん|世界 せかい|世界一 せかいいち|外国 がいこく|田舎 いなか|都会 とかい|隣町 となりまち|近道 ちかみち|帰り道 かえりみち|待ち合わせ まちあわせ
+洗濯機 せんたくき せんたっき|掃除機 そうじき|炊飯器 すいはんき|電子レンジ でんしれんじ|電球 でんきゅう|懐中電灯 かいちゅうでんとう|乾電池 かんでんち|お風呂 おふろ|歯磨き はみがき|歯ブラシ はぶらし
+石けん せっけん|洗面器 せんめんき|布団 ふとん|枕 まくら|毛布 もうふ|座布団 ざぶとん|押し入れ おしいれ|階段 かいだん|玄関 げんかん|屋根 やね
+窓 まど|鍵 かぎ|台所 だいどころ|茶碗 ちゃわん|お箸 おはし|湯たんぽ ゆたんぽ|こたつ こたつ|風鈴 ふうりん|うちわ うちわ|蚊取り線香 かとりせんこう
+鏡 かがみ|傘 かさ|折りたたみ傘 おりたたみがさ|長靴 ながぐつ|手袋 てぶくろ|靴下 くつした|帽子 ぼうし|麦わら帽子 むぎわらぼうし|眼鏡 めがね|浴衣 ゆかた
+着物 きもの|財布 さいふ|貯金箱 ちょきんばこ|写真 しゃしん|絵本 えほん|漫画 まんが|新聞 しんぶん|切手 きって|年賀状 ねんがじょう|手紙 てがみ
+地図 ちず|虫かご むしかご|植木鉢 うえきばち|金庫 きんこ|望遠鏡 ぼうえんきょう|双眼鏡 そうがんきょう|砂時計 すなどけい|風船 ふうせん|糸電話 いとでんわ|万華鏡 まんげきょう
+時計 とけい|電話 でんわ|留守番 るすばん|大掃除 おおそうじ|模様替え もようがえ|引っ越し ひっこし|早起き はやおき|早寝早起き はやねはやおき|寝坊 ねぼう|昼寝 ひるね
+ハンカチ はんかち|ポケット ぽけっと|リュックサック りゅっくさっく|パジャマ ぱじゃま|タオル たおる|カレンダー かれんだー|リモコン りもこん|アイロン あいろん|ドライヤー どらいやー|ぬいぐるみ ぬいぐるみ
+家族 かぞく|兄弟 きょうだい|双子 ふたご|赤ちゃん あかちゃん|おじいさん おじいさん|おばあさん おばあさん|親友 しんゆう|幼なじみ おさななじみ|仲間 なかま|隣の席 となりのせき
+医者 いしゃ|歯医者 はいしゃ|看護師 かんごし|警察官 けいさつかん|消防士 しょうぼうし|運転手 うんてんしゅ|宇宙飛行士 うちゅうひこうし|大工 だいく|漁師 りょうし|農家 のうか
+料理人 りょうりにん|漫画家 まんがか|小説家 しょうせつか|画家 がか|歌手 かしゅ|俳優 はいゆう|科学者 かがくしゃ|発明家 はつめいか|探検家 たんけんか|名探偵 めいたんてい
+怪盗 かいとう|勇者 ゆうしゃ|魔王 まおう|妖精 ようせい|天使 てんし|悪魔 あくま|鬼 おに|妖怪 ようかい|天狗 てんぐ|座敷わらし ざしきわらし
+お化け おばけ|お化け屋敷 おばけやしき|幽霊 ゆうれい|雪女 ゆきおんな|雪男 ゆきおとこ|人魚 にんぎょ|巨人 きょじん|怪獣 かいじゅう|透明人間 とうめいにんげん|吸血鬼 きゅうけつき
+桃太郎 ももたろう|金太郎 きんたろう|浦島太郎 うらしまたろう|一寸法師 いっすんぼうし|かぐや姫 かぐやひめ|竜宮城 りゅうぐうじょう|玉手箱 たまてばこ|お姫様 おひめさま|王子様 おうじさま|武士 ぶし
+手裏剣 しゅりけん|巻物 まきもの|刀 かたな|盾 たて|伝説の剣 でんせつのけん|宝箱 たからばこ|魔法 まほう|呪文 じゅもん|変身 へんしん|必殺技 ひっさつわざ
+合体 がったい|瞬間移動 しゅんかんいどう|冒険 ぼうけん|大冒険 だいぼうけん|暗号 あんごう|予言 よげん|奇跡 きせき|秘密 ひみつ|正体 しょうたい|最終兵器 さいしゅうへいき
+ゾンビ ぞんび|ミイラ みいら|サンタクロース さんたくろーす|トナカイ となかい|ピエロ ぴえろ|マジシャン まじしゃん|アイドル あいどる|ラスボス らすぼす|ダンジョン だんじょん|タイムマシン たいむましん
+頭 あたま|髪の毛 かみのけ|耳 みみ|鼻水 はなみず|涙 なみだ|笑顔 えがお|筋肉 きんにく|背中 せなか|爪 つめ|手のひら てのひら
+足跡 あしあと|指紋 しもん|心臓 しんぞう|骨 ほね|くしゃみ くしゃみ|しゃっくり しゃっくり|あくび あくび|いびき いびき|寝言 ねごと|寝癖 ねぐせ
+筋肉痛 きんにくつう|深呼吸 しんこきゅう|大笑い おおわらい|苦笑い にがわらい|大声 おおごえ|拍手 はくしゅ|握手 あくしゅ|約束 やくそく|指切り ゆびきり|内緒話 ないしょばなし
+独り言 ひとりごと|勇気 ゆうき|元気 げんき|本気 ほんき|根性 こんじょう|自信 じしん|感動 かんどう|幸せ しあわせ|平和 へいわ|自由 じゆう
+夢 ゆめ|失敗 しっぱい|大失敗 だいしっぱい|努力 どりょく|挑戦 ちょうせん|練習 れんしゅう|特訓 とっくん|全力 ぜんりょく|集中力 しゅうちゅうりょく|想像力 そうぞうりょく
+楽しい たのしい|嬉しい うれしい|面白い おもしろい|眠い ねむい|美味しい おいしい|懐かしい なつかしい|恥ずかしい はずかしい|怖い こわい|素晴らしい すばらしい|かっこいい かっこいい
+火薬 かやく|導火線 どうかせん|点火 てんか|発射 はっしゃ|着火 ちゃっか|炎 ほのお|煙 けむり|煙突 えんとつ|線香花火 せんこうはなび|打ち上げ花火 うちあげはなび
+花火大会 はなびたいかい|爆風 ばくふう|爆音 ばくおん|衝撃波 しょうげきは|大砲 たいほう|閃光 せんこう|消火器 しょうかき|非常口 ひじょうぐち|緊急事態 きんきゅうじたい|秒読み びょうよみ
+全速力 ぜんそくりょく|急停止 きゅうていし|大混乱 だいこんらん|大騒ぎ おおさわぎ|大逆転 だいぎゃくてん|一発逆転 いっぱつぎゃくてん|最終回 さいしゅうかい|最強 さいきょう|無敵 むてき|限界突破 げんかいとっぱ
+夏祭り なつまつり|盆踊り ぼんおどり|七夕 たなばた|節分 せつぶん|豆まき まめまき|ひな祭り ひなまつり|子どもの日 こどものひ|お月見 おつきみ|大晦日 おおみそか|除夜の鐘 じょやのかね
+初詣 はつもうで|初日の出 はつひので|初夢 はつゆめ|誕生日 たんじょうび|記念日 きねんび|お花見 おはなみ|紅葉狩り もみじがり|海水浴 かいすいよく|雪祭り ゆきまつり|金魚すくい きんぎょすくい
+射的 しゃてき|おみくじ おみくじ|大吉 だいきち|お守り おまもり|太鼓 たいこ|笛 ふえ|獅子舞 ししまい|おみこし おみこし|千羽鶴 せんばづる|短冊 たんざく
+春休み はるやすみ|日曜日 にちようび|土曜日 どようび|月曜日 げつようび|明日 あした あす|昨日 きのう|今日 きょう|一年生 いちねんせい|六年生 ろくねんせい|百万円 ひゃくまんえん
+ハロウィン はろうぃん|バレンタイン ばれんたいん|サーカス さーかす|カラオケ からおけ|ダンス だんす|コンサート こんさーと|ギター ぎたー|トランペット とらんぺっと|バイオリン ばいおりん|カスタネット かすたねっと
+木琴 もっきん|鉄琴 てっきん|合唱 がっしょう|合奏 がっそう|指揮者 しきしゃ|校歌 こうか|子守歌 こもりうた|三味線 しゃみせん|口笛 くちぶえ|鼻歌 はなうた
+一生懸命 いっしょうけんめい|一期一会 いちごいちえ|十人十色 じゅうにんといろ|七転び八起き ななころびやおき|百発百中 ひゃっぱつひゃくちゅう|絶体絶命 ぜったいぜつめい|弱肉強食 じゃくにくきょうしょく|正々堂々 せいせいどうどう|以心伝心 いしんでんしん|自給自足 じきゅうじそく
+花より団子 はなよりだんご|猫に小判 ねこにこばん|三日坊主 みっかぼうず|油断大敵 ゆだんたいてき|一心同体 いっしんどうたい|自画自賛 じがじさん|電光石火 でんこうせっか|目標達成 もくひょうたっせい|意味不明 いみふめい|前代未聞 ぜんだいみもん
+スマホ すまほ|マイク まいく|アンテナ あんてな|電波 でんぱ|充電 じゅうでん|電池切れ でんちぎれ|検索 けんさく|動画 どうが|画面 がめん|人工知能 じんこうちのう
+タイピング たいぴんぐ|マウス まうす|ネジ ねじ|歯車 はぐるま|発明 はつめい|設計図 せっけいず|工事現場 こうじげんば|機械 きかい|発電所 はつでんしょ|ゼンマイ ぜんまい
+プロペラ ぷろぺら|ダイヤモンド だいやもんど|水晶 すいしょう|金貨 きんか|銀貨 ぎんか|真珠 しんじゅ|王冠 おうかん|パラシュート ぱらしゅーと|トランポリン とらんぽりん|キャラクター きゃらくたー`);
 const LONG = parse(`
 隣の客はよく柿食う客だ となりのきゃくはよくかきくうきゃくだ
 赤巻紙青巻紙黄巻紙 あかまきがみあおまきがみきまきがみ
@@ -765,10 +845,10 @@ const EIGO_TO = {
 // 成績は打てたキーの数。unit は、横に小さくそえる語や文の数の単位
 // gauge：ノーミスでこの数だけキーを打つとゲージが満タンになり、残り時間が gain 秒増える
 const MODES = [
-  { id: 'sixty', name: '60秒 単語', desc: '60秒で何キー打てるか', unit: '語', limit: 60, gauge: 30, gain: 1, lead: '60秒で打てたキー' },
+  { id: 'sixty', name: '60秒 単語', desc: '60秒で何キー打てるか', unit: '語', limit: 60, gauge: 25, gain: 2, lead: '60秒で打てたキー' },
   { id: 'online', name: 'オンライン対戦', desc: '部屋番号で友だちと勝負', unit: '語', limit: 60, low: true, lead: '60秒で打てたキー' },
-  { id: 'long', name: '120秒 長文', desc: '長い文だけを120秒', unit: '文', limit: 120, gauge: 30, gain: 1, long: true, lead: '120秒で打てたキー' },
-  { id: 'eigo', name: '60秒 英単語', desc: '小3から高3までの英単語', unit: '語', limit: 60, gauge: 30, gain: 1, lead: '60秒で打てたキー' },
+  { id: 'long', name: '120秒 長文', desc: '長い文だけを120秒', unit: '文', limit: 120, gauge: 25, gain: 2, long: true, lead: '120秒で打てたキー' },
+  { id: 'eigo', name: '60秒 英単語', desc: '小3から高3までの英単語', unit: '語', limit: 60, gauge: 25, gain: 2, lead: '60秒で打てたキー' },
   { id: 'create', name: 'クリエイト', desc: '自分で作って、IDで友だちに配れる', unit: '語' },
 ];
 // 長文の部屋のオンライン対戦。モード一覧には出さず、部屋主が長文の部屋を作ったときだけ使う
@@ -836,7 +916,8 @@ function level(xp = save.xp) { let l = 1; while (xp >= lvNeed(l)) xp -= lvNeed(l
 
 // 実績：「60秒 単語」で打ったキー数で決まる。その回で届いた実績1つだけを解放する。
 // 左の数は前の版の条件だった語数で、保存してある id に使う。キー数の条件は、1語を8キー（単語の平均）として直したもの
-const TITLES = [[1, '超初心者'], [15, '初心者'], [30, '中級者'], [45, '上級者'], [55, 'エクセレント'], [60, 'プロ'], [75, 'パーフェクト'], [90, 'スーパーパーフェクト'], [110, '！爆発の達人！']].map(([words, name]) => ({ id: 's' + words, words, need: words > 1 ? words * 8 : 1, name }));
+// [保存に使う番号, 必要なキー数, 名前]。番号は前の版の記録とつながっているので変えない。キー数は「ノーミス25キーで＋2秒」で伸びるぶんに合わせてある
+const TITLES = [[1, 1, '超初心者'], [15, 130, '初心者'], [30, 280, '中級者'], [45, 450, '上級者'], [55, 600, 'エクセレント'], [60, 680, 'プロ'], [75, 950, 'パーフェクト'], [90, 1300, 'スーパーパーフェクト'], [110, 1900, '！爆発の達人！']].map(([words, need, name]) => ({ id: 's' + words, words, need, name }));
 const titleOf = s => TITLES.filter(t => s.titles.includes(t.id)).pop()?.name || ''; // 取った中でいちばん上
 // 前の版の記録が残っていても、使える値だけを取り出す
 const num = v => Number.isFinite(v) && v > 0 ? Math.min(v, 1e9) : 0;
@@ -1123,7 +1204,7 @@ function drawSpark(g, p, f) {
 const alive = p => p.t < p.life;
 function drawFx(dt) {
   fx.clearRect(0, 0, W, H);
-  if (phase === 'ready' || phase === 'play') drawFuse(); else if (phase === 'title') drawHeroSpark();
+  if (phase === 'ready' || phase === 'play') { if (!G.race) drawFuse(); } else if (phase === 'title') drawHeroSpark();
   for (const r of rings) {
     r.t += dt; const k = Math.min(1, r.t / r.life);
     fx.strokeStyle = r.c; fx.lineWidth = 11 * (1 - k) + .1; fx.beginPath(); fx.arc(r.x, r.y, r.r * (1 - (1 - k) ** 3), 0, 7); fx.stroke();
@@ -1223,14 +1304,10 @@ function draw() { // 全単語を一巡するまで同じ語は出ない
   return bag.pop();
 }
 function advance() {
-  if (G.clips) { cur = G.clips[G.at]; m = new Matcher(cur.reads); return; } // クリエイトは、置いてある順に出す
-  if (G.race) { cur = G.race[G.count]; nxt = G.race[G.count + 1]; m = new Matcher(cur.reads); return; } // 自作の対戦も順番どおり。打ち終わったらすぐ次を出す
+  if (G.race) { cur = G.race[G.count]; nxt = G.race[G.count + 1]; m = new Matcher(cur.reads); return; } // 自作は作った順に出す。打ち終わるまで次へは進めない
   cur = nxt || draw(); nxt = draw(); m = new Matcher(cur.reads);
 }
-function nextText() {
-  if (!G.clips) return nxt ? '次は ' + nxt.show : 'これで最後';
-  const c = G.clips[G.at + (G.live ? 1 : 0)]; return c ? '次は ' + c.show : 'このあとゴール';
-}
+const nextText = () => nxt ? '次は ' + nxt.show : 'このあとゴール';
 function showWord() {
   $('w-show').textContent = cur.show; $('w-kana').hidden = kanaOff();
   $('w-show').style.setProperty('--s', cur.show.length);
@@ -1259,7 +1336,7 @@ function layout() {
 function show(p) {
   phase = p;
   $('users').hidden = p !== 'users'; $('title').hidden = p !== 'title'; $('result').hidden = p !== 'result'; $('room').hidden = p !== 'room';
-  $('bomb').hidden = $('play').hidden = !(p === 'ready' || p === 'play');
+  $('play').hidden = !(p === 'ready' || p === 'play'); $('bomb').hidden = $('play').hidden || !!G.race; // 自作は時間の決まりがないので、上の爆弾と導火線を出さない
   layout();
   if (document.activeElement) document.activeElement.blur();
 }
@@ -1268,15 +1345,14 @@ function start(id) {
   const from = phase === 'title' && $('hero').offsetWidth ? center($('hero')) : null;
   initAudio(); runId++; save.mode = id; persist();
   G = { mode: id === 'online' && net?.stage ? stageMode(net.stage) : id === 'online' && net?.long ? ONLINE_LONG : id === 'eigo' ? eigoMode() : id === 'create' ? wkMode() : modeOf(id), count: 0, chars: 0, miss: 0, combo: 0, maxCombo: 0, points: 0, win: 0, hits: [], done: [], bad: {}, from: 0, charge: 0, bonus: 0, f: 0 };
-  G.race = G.mode.race; // 自作の対戦で出す文字の並び。G.f は最後まで打ち切るのにかかった時間（ミリ秒）で、打ち切るまでは 0
-  if (G.mode.clips) Object.assign(G, { clips: G.mode.clips, at: 0, live: false }); $('clip-bar').hidden = true;
+  G.race = G.mode.race; G.prog = 0; G.total = G.race?.reduce((n, w) => n + w.len, 0); // 自作で出す文字の並び。G.f は最後まで打ち切るのにかかった時間（ミリ秒）で、打ち切るまでは 0
   bag = []; nxt = null; clearMarks(); pops = []; finale = []; show('ready'); song.pause(); song.currentTime = 0; fade = 0;
   advance(); showWord(); renderScore(); renderBomb(); initGauge();
   $('ghost').hidden = !ghostOn(); $('ghost').textContent = '自己ベストとの差 ±0';
   if (id === 'online') {
     G.rand = seeded(net.seed); bag = []; nxt = null; advance(); G.me = net.me; G.over = false;
     G.players = new Map(net.ps.map(([pid, name]) => [pid, { name, n: 0, f: 0, end: false, left: false }]));
-    const many = G.players.size > 2, u = 'キー';
+    const many = G.players.size > 2, u = G.race ? '%' : 'キー';
     $('arena').innerHTML = `<div id="race" class="${many ? 'three' : ''}"><div><span>あなた</span><p><b id="n-me">0</b>${u}</p></div>${many ? `<div><span>順位</span><p><b id="n-rank">1</b>位<small>／${G.players.size}人</small></p></div>` : ''}<div><span id="foe-name"></span><p><b id="n-foe">0</b>${u}</p></div></div>`;
     setState('play'); renderRace(); countdown(); // 対戦は部屋主が始めたら、スペースを押さなくても3、2、1が始まる
   } else waitSpace();
@@ -1300,28 +1376,34 @@ function countdown() {
     if (solo && document.querySelector('dialog[open]')) return waitSpace(); // ひとりのときに設定などを開いたら、スペースからやり直す
     const past = performance.now() - at, left = 3 - Math.round(past / 1000);
     if (left > 0) { $('w-show').textContent = left; jingle([72]); setTimeout(step, (4 - left) * 1000 - past); return; }
-    if (G.clips) cover(''); else { G.wait = false; showWord(); }
-    ignite(); jingle([84]); if (G.clips) runClips();
+    G.wait = false; showWord(); ignite(); jingle([84]);
   })();
 }
 function center(el) { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r.width, r.height]; }
 
 /* オンライン対戦：自分と、2人なら相手、3人からは順位とトップの人のキー数を出す。増えた数字は軽くはずむ */
-// 自作の対戦では、先に打ち切った人が上。打ち切っていない人どうしはキー数でくらべる
+// 自作の対戦では、先に打ち切った人が上。打ち切っていない人どうしは、どこまで進んだかでくらべる
 const inOrder = (a, b) => a.f && b.f ? a.f - b.f : a.f ? -1 : b.f ? 1 : b.n - a.n;
-const scoreOf = o => o.f ? (o.f / 1000).toFixed(2) + '秒で打ち切り' : o.n + 'キー';
-const raceWon = () => !!G.race && [...G.players.values()].some(p => p.f); // だれかが打ち切ったら、その回は全員終わり
+const scoreOf = o => o.f ? (o.f / 1000).toFixed(2) + '秒で突破' : shownScore(o.n) + (G.race ? '%' : 'キー');
+// 成績の数。ふつうは打てたキー数。自作は全体のどこまで進んだか（0〜1000）で、shi と si のように打つ数がちがう書き方でも差が出ない
+function myScore() {
+  if (!G.race) return G.chars;
+  const rest = G.race.slice(G.count + 1).reduce((n, w) => n + w.len, 0) + (G.count < G.race.length ? m.guide().length : 0);
+  return G.prog = Math.max(G.prog, Math.floor((1 - rest / G.total) * 1000));
+}
+const shownScore = n => G.race ? Math.floor(n / 10) : n;
+const raceWon = () => !!G.race && online() && [...G.players.values()].some(p => p.f); // だれかが打ち切ったら、その回は全員終わり
 // 途中で抜けた人を除いて、成績のよい順に並べる。place は同じキー数なら同じ順位
 function standings() {
-  return [...G.players].filter(([id, p]) => id === G.me || !p.left).map(([id, p]) => ({ id, me: id === G.me, name: id === G.me ? 'あなた' : p.name, n: id === G.me ? G.chars : p.n, f: id === G.me ? G.f : p.f })).sort((a, b) => inOrder(a, b) || b.me - a.me);
+  return [...G.players].filter(([id, p]) => id === G.me || !p.left).map(([id, p]) => ({ id, me: id === G.me, name: id === G.me ? 'あなた' : p.name, n: id === G.me ? myScore() : p.n, f: id === G.me ? G.f : p.f })).sort((a, b) => inOrder(a, b) || b.me - a.me);
 }
 const place = (list, x) => 1 + list.filter(o => inOrder(o, x) < 0).length;
 function renderRace() {
   const bump = (k, v) => { const el = $(k); if (!el || el.textContent === String(v)) return; el.textContent = v; el.animate([{ scale: 1.22 }, { scale: 1 }], 140); };
   const list = standings(), me = list.find(o => o.me), top = list.find(o => !o.me);
-  bump('n-me', G.chars);
-  if (G.players.size === 2) { const foe = [...G.players].find(([id]) => id !== G.me)[1]; $('foe-name').textContent = foe.name + (foe.left ? '（抜けました）' : ''); bump('n-foe', foe.n); }
-  else { bump('n-rank', place(list, me)); $('foe-name').textContent = top ? `${place(list, top)}位 ${top.name}` : 'みんな抜けました'; bump('n-foe', top ? top.n : 0); }
+  bump('n-me', shownScore(me.n));
+  if (G.players.size === 2) { const foe = [...G.players].find(([id]) => id !== G.me)[1]; $('foe-name').textContent = foe.name + (foe.left ? '（抜けました）' : ''); bump('n-foe', shownScore(foe.n)); }
+  else { bump('n-rank', place(list, me)); $('foe-name').textContent = top ? `${place(list, top)}位 ${top.name}` : 'みんな抜けました'; bump('n-foe', top ? shownScore(top.n) : 0); }
   if (G.hostGone) $('foe-name').textContent = '部屋主が抜けました';
 }
 const mult = () => 1 + Math.min(20, G.combo / 10 | 0) * .1; // ノーミス10文字ごとに1割増し、最大3倍
@@ -1388,26 +1470,13 @@ function wordDone() {
   const [cx, cy, w] = center($('w-show')), [px, py, pw, ph] = center($('plate'));
   blow(cur, m.typed, cx, cy, w, px, py, px + pw / 2 - 110, py - ph / 2 - 22);
   if (opt.marks) addMark();
-  if (G.clips) endClip(); else if (G.race && G.count >= G.race.length) { G.f = Math.max(1, Math.round(elapsed() * 1000)); finish(); } else { advance(); showWord(); }
-}
-// クリエイト：時間になったら文字を出し、打ち終わるか時間が切れたら消す。文字と文字のあいだは何も打てない
-function endClip() { G.at++; G.live = false; G.wait = true; cover(''); $('clip-bar').hidden = true; $('next-text').textContent = nextText(); }
-function runClips() {
-  const t = elapsed();
-  for (let c; (c = G.clips[G.at]);) {
-    if (t >= c.end) { const shown = G.live; endClip(); G.combo = 0; renderScore(); if (shown) { dudSound(); pop('時間切れ', ...center($('plate')).slice(0, 2), 44); } continue; }
-    if (t >= c.start) {
-      if (!G.live) { G.live = true; G.wait = false; G.from = c.start; advance(); showWord(); $('clip-bar').hidden = false; }
-      $('clip-bar').firstElementChild.style.width = (c.end - t) / (c.end - c.start) * 100 + '%';
-    }
-    break;
-  }
+  if (G.race && G.count >= G.race.length) { G.f = Math.max(1, Math.round(elapsed() * 1000)); finish(); } else { advance(); showWord(); }
 }
 
 function finish() {
   if (phase !== 'play') return;
-  G.sec = G.race ? Math.max(1, +Math.min(G.mode.limit, elapsed()).toFixed(1)) : G.mode.limit + G.bonus;
-  const [bx, by] = center($('bomb')), id = runId, words = G.done.map(d => d.show);
+  G.sec = G.race ? Math.max(1, +elapsed().toFixed(1)) : G.mode.limit + G.bonus;
+  const [bx, by] = center($(G.race ? 'plate' : 'bomb')), id = runId, words = G.done.map(d => d.show);
   show('blast');
   if (G.mode.id === 'online') { G.over = true; report(); if (net?.host) flushScores(); G.due = performance.now() + 7000; }
   boom(bx, by, 3.4); runFinale(words);
@@ -1427,7 +1496,7 @@ function result() {
   if (id === 'online') setState('result');
   const won = G.win > 0, before = save.keys[key] || 0, news = [], lv0 = level().l, better = G.chars > before;
   let award = '', best = better ? '自己ベスト更新' : `自己ベスト ${before}キー`;
-  if (id !== 'online' && !G.clips && better) { save.keys[key] = G.chars; if (id === 'sixty') save.pace = G.hits.map(t => +t.toFixed(2)); }
+  if (id !== 'online' && !G.race && better) { save.keys[key] = G.chars; if (id === 'sixty') save.pace = G.hits.map(t => +t.toFixed(2)); }
   if (won) save.wins++; else if (G.win < 0) save.losses++;
   if (versus) jingle(won ? [72, 76, 79, 84, 79, 84, 88] : many && at <= 3 ? [72, 76, 79, 84] : [64, 60, 55, 48], won ? .1 : .13);
   let coins = Math.floor(G.points / 100) + (won ? 20 : 0); save.xp += G.chars + G.count * 5;
@@ -1440,14 +1509,11 @@ function result() {
     if (got) award = `<b class="${isNew ? 'new' : ''}">${isNew ? '新しい実績：' : ''}${got.name}</b>`;
     best += next ? `／次の実績まであと${next.need - G.chars}キー` : '／最高の実績です';
   }
-  if (G.clips) {
-    best = `打てたキー ${G.chars}キー`;
-    if (G.count === G.clips.length) { award = '<b class="new">ぜんぶ打てた！</b>'; jingle([72, 76, 79, 84, 79, 84, 88], .1); }
-  }
+  if (id === 'create') { best = `${G.count}語・${G.chars}キー`; award = '<b class="new">クリア！</b>'; jingle([72, 76, 79, 84, 79, 84, 88], .1); }
   save.coins += coins; persist();
-  const text = G.clips ? `${G.count}／${G.clips.length}` : !versus ? G.chars.toLocaleString() : many ? at + '位' : won ? '勝ち' : G.win ? '負け' : '引き分け';
+  const text = !versus ? (G.f ? (G.f / 1000).toFixed(2) : shownScore(me?.n ?? G.chars).toLocaleString()) : many ? at + '位' : won ? '勝ち' : G.win ? '負け' : '引き分け';
   $('lead').textContent = !versus ? (G.bonus ? G.mode.lead.replace('秒', `秒＋延長${G.bonus}秒`) : G.mode.lead) : many ? `${list.length}人で対戦` : `${other.name}との対戦`;
-  $('total').style.setProperty('--d', versus ? (many ? text.length + 1 : G.win ? 3 : 11) : text.length); $('total').innerHTML = text + (versus ? '' : `<small>${G.clips ? '語' : 'キー'}</small>`);
+  $('total').style.setProperty('--d', versus ? (many ? text.length + 1 : G.win ? 3 : 11) : text.length); $('total').innerHTML = text + (versus ? '' : `<small>${G.f ? '秒' : G.race ? '%' : 'キー'}</small>`);
   $('award').innerHTML = award; $('best').textContent = best;
   const acc = G.chars + G.miss ? Math.round(G.chars / (G.chars + G.miss) * 100) + '%' : '0%';
   for (const [k, v] of Object.entries({ words: G.count + G.mode.unit, acc, combo: G.maxCombo, speed: Math.round(G.chars / G.sec * 60), miss: G.miss, points: G.points })) $('s-' + k).textContent = v.toLocaleString();
@@ -1478,10 +1544,11 @@ function toTitle() { runId++; finale = []; G.wait = false; closeNet(); clearMark
 // 対戦の途中でやめたときは、部屋にもどる
 function quit() { persist(); if (G.mode.id === 'online' && net?.inRoom) { G.players.get(G.me).left = true; report(); enterRoom(); } else leave(); }
 // 作る画面からためしたときは、作る画面にもどる
-const testing = () => !!G.clips && G.mode.test;
+const testing = () => !!G.race && G.mode.test;
 function leave() { const back = testing(); toTitle(); if (back) openDlg('maker'); }
 
 function renderBomb() {
+  if (G.race) return;
   const s = Math.max(0, Math.ceil(remain() * 10) / 10).toFixed(1), [a, b] = s.split('.'); // 小数点から下は小さく出す
   if ($('bomb-n').textContent !== s) { $('bomb-n').innerHTML = `${a}<small>.${b}</small>`; $('bomb').classList.toggle('long', a.length > 2); }
   $('bomb').classList.toggle('hot', phase === 'play' && hurry());
@@ -1494,7 +1561,6 @@ function tick() {
     const d = G.chars - save.pace.filter(t => t <= now).length, s = '自己ベストとの差 ' + (d > 0 ? '+' + d : d < 0 ? d : '±0');
     if ($('ghost').textContent !== s) $('ghost').textContent = s;
   }
-  if (G.clips) runClips();
   if (remain() <= 0 || raceWon()) finish();
 }
 
@@ -1691,26 +1757,21 @@ $('eigo').addEventListener('keydown', e => { // 矢印キーで、となりの�
   all[(i + all.length) % all.length].focus();
 });
 /* ========== クリエイト ==========
-   作品は { id, title, goal, clips: [{ s, d, t, y }] }。s は始まり、d は長さ、goal はゴールで、どれも 0.1秒を1とした整数。t は出す文字、y は打つよみ。
+   作品は { id, title, clips: [{ t, y }] }。t は出す文字、y は打つよみ。上から順に出て、打ち終わるまで次へ進めない。全部打ち切ったら終わり。時間の決まりはない。
    code は配るための6文字のID、got はほかの人からもらった作品の印。サーバーには置かず、作った人のブラウザから直接送る（「作品をIDで配る」を見る） */
-const WK_TIME = 3000, WK_MIN = 5, WK_CLIPS = 100, WK_TEXT = 40, WK_YOMI = 80, WK_MAX = 50; // 5分まで、1つ0.5秒から、100個まで。1人50作品まで
+const WK_CLIPS = 100, WK_TEXT = 40, WK_YOMI = 80, WK_MAX = 50; // 1作品100個まで、1人50作品まで
 const wkText = (s, n) => [...String(s ?? '').replace(/[\p{Cc}\p{Cs}\p{Co}\p{Cn}\u200e\u200f\u202a-\u202e\u2066-\u2069]/gu, '').replace(/\s+/g, ' ')].slice(0, n).join('');
 // よみは、ひらがな・ー・小文字のアルファベットにそろえる。打たない記号は消す
 const wkYomi = s => [...String(s ?? '').normalize('NFKC').toLowerCase().replace(/[ァ-ヴ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96)).replace(/[-−‐–—]/g, 'ー').replace(/[\s、。，．,.！!？?「」『』（）()・…〜~'’"“”]/g, '')].slice(0, WK_YOMI).join('');
 const wkCanType = y => !!y && [...y].every(c => ROMA[c] || c === 'ん' || c === 'っ');
 const wkPlain = t => { const y = wkYomi(t); return wkCanType(y) ? y : ''; }; // かなとアルファベットだけの文字なら、そのままよみになる
-const wkEnd = c => c.s + c.d;
-const wkLast = w => w.clips.length ? wkEnd(w.clips[w.clips.length - 1]) : 0;
-const wkSec = n => (n / 10).toFixed(1);
 // 保存やIDから読んだものを、使える形に直す
 function wkClean(r) {
   if (!r || typeof r !== 'object') return null;
-  const int = (v, a, b) => Number.isFinite(v) ? Math.min(b, Math.max(a, Math.round(v))) : a, w = { id: String(r.id || newId()), title: wkText(r.title, 30), goal: 0, clips: [] };
+  const w = { id: String(r.id || newId()), title: wkText(r.title, 30), clips: [] };
   if (/^[A-Z0-9]{6}$/.test(r.code)) w.code = r.code; if (r.got === true) w.got = true;
-  for (const c of (Array.isArray(r.clips) ? r.clips.filter(c => c && typeof c === 'object') : []).slice(0, WK_CLIPS).map(c => ({ s: int(c.s, 0, WK_TIME), d: int(c.d, WK_MIN, WK_TIME), t: wkText(c.t, WK_TEXT), y: wkYomi(c.y), hand: !!c.hand })).sort((a, b) => a.s - b.s)) {
-    c.s = Math.max(c.s, wkLast(w)); if (wkEnd(c) <= WK_TIME) w.clips.push(c);
-  }
-  w.goal = int(r.goal, Math.max(10, wkLast(w)), WK_TIME); return w;
+  w.clips = (Array.isArray(r.clips) ? r.clips : []).filter(c => c && typeof c === 'object').slice(0, WK_CLIPS).map(c => ({ t: wkText(c.t, WK_TEXT), y: wkYomi(c.y), hand: !!c.hand }));
+  return w;
 }
 // 遊べない所があれば [何番目, 理由] を返す
 function wkTrouble(w) {
@@ -1722,18 +1783,17 @@ function wkTrouble(w) {
   }
   return null;
 }
-/* 送るときの形：中身をできるだけ短いバイトの列にして、最後に写しまちがいを見つける2バイトを足し、0〜9・A〜Z・a〜z の62文字で書く。先頭の1は形の番号 */
+/* 送るときの形：中身をできるだけ短いバイトの列にして、最後に写しまちがいを見つける2バイトを足し、0〜9・A〜Z・a〜z の62文字で書く。先頭の2は形の番号 */
 const B62 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
 const YOMI_SET = [...Array.from({ length: 86 }, (_, i) => String.fromCharCode(0x3041 + i)), 'ー', ...'abcdefghijklmnopqrstuvwxyz'];
 const wkSum = a => { let h = 2166136261; for (const b of a) h = Math.imul(h ^ b, 16777619) >>> 0; return [h >>> 24, h >>> 16 & 255]; };
 function wkEncode(w) {
-  const out = [1], num = n => { while (n > 127) { out.push(n & 127 | 128); n >>= 7; } out.push(n); };
+  const out = [2], num = n => { while (n > 127) { out.push(n & 127 | 128); n >>= 7; } out.push(n); };
   const text = s => { for (const ch of s) { const c = ch.codePointAt(0), x = c - 0x3000; if (c < 128) out.push(c); else if (x >= 0 && x < 0x7000) out.push(128 | x >> 8, x & 255); else out.push(240 | c >> 16, c >> 8 & 255, c & 255); } };
-  const title = w.title.trim(); num([...title].length); text(title); num(w.goal); num(w.clips.length);
-  let at = 0;
+  const title = w.title.trim(); num([...title].length); text(title); num(w.clips.length);
   for (const c of w.clips) {
     const t = c.t.trim(), same = wkPlain(t) === c.y; // よみがそのままなら入れない
-    num(c.s - at); num(c.d); at = wkEnd(c); num([...t].length * 2 + (same ? 0 : 1)); text(t);
+    num([...t].length * 2 + (same ? 0 : 1)); text(t);
     if (!same) { num(c.y.length); for (const ch of c.y) out.push(YOMI_SET.indexOf(ch)); }
   }
   out.push(...wkSum(out));
@@ -1745,14 +1805,14 @@ function wkDecode(id) {
   const s = String(id).normalize('NFKC').replace(/\s/g, ''); if (!/^[0-9A-Za-z]{8,40000}$/.test(s)) return null;
   let n = 0n; for (const ch of s) n = n * 62n + BigInt(B62.indexOf(ch));
   let hex = n.toString(16); if (hex.length % 2) hex = '0' + hex;
-  const a = hex.match(/../g).map(h => parseInt(h, 16)), sum = a.splice(-2); if (a[0] !== 1 || wkSum(a).join() !== sum.join()) return null;
+  const a = hex.match(/../g).map(h => parseInt(h, 16)), sum = a.splice(-2); if (a[0] !== 2 || wkSum(a).join() !== sum.join()) return null;
   let p = 1, broken = false;
   const byte = () => { if (p >= a.length) { broken = true; return 0; } return a[p++]; };
   const num = () => { let n = 0, k = 0, b; do { b = byte(); n |= (b & 127) << k; k += 7; } while (b > 127 && k < 28); return n; };
   const text = k => { let s = ''; while (k-- > 0 && !broken) { const b = byte(); s += String.fromCodePoint(b < 128 ? b : b < 240 ? 0x3000 + ((b & 127) << 8 | byte()) : (b & 15) << 16 | byte() << 8 | byte()); } return s; };
-  const w = { title: text(num()), goal: num(), clips: [] }; let at = 0;
+  const w = { title: text(num()), clips: [] };
   for (let k = num(); k > 0 && !broken; k--) {
-    const c = { s: at + num(), d: num() }; at = wkEnd(c); const len = num(); c.t = text(len >> 1); c.y = len & 1 ? '' : wkPlain(c.t);
+    const c = {}, len = num(); c.t = text(len >> 1); c.y = len & 1 ? '' : wkPlain(c.t);
     if (len & 1) for (let j = num(); j > 0 && !broken; j--) c.y += YOMI_SET[byte()] ?? '';
     w.clips.push(c);
   }
@@ -1760,16 +1820,14 @@ function wkDecode(id) {
 }
 /* 遊ぶ */
 let wkNow = null, wkTest = false; // いま遊ぶ作品と、作る画面からためしているか
-function wkMode() {
-  return { ...modeOf('create'), name: wkNow.title.trim() || '名前のない作品', lead: wkNow.title.trim() || '名前のない作品', limit: wkNow.goal / 10, test: wkTest,
-    clips: wkNow.clips.map(c => ({ show: c.t.trim(), kana: c.y, reads: [c.y], start: c.s / 10, end: wkEnd(c) / 10 })) };
-}
-function wkPlay(w, test) { wkNow = wkClean(w); wkTest = test; start('create'); for (const d of document.querySelectorAll('dialog[open]')) d.close(); }
-/* オンライン対戦で遊ぶ。文字と文字のあいだも1つずつの長さも待たずに、次々に打つ。ゴールの時間になったら、打ち切っていなくても終わり */
 const wkName = w => w.title.trim() || '名前のない作品';
-function stageMode(w) { return { ...modeOf('online'), name: `オンライン対戦 自作「${wkName(w)}」`, limit: w.goal / 10, lead: '打てたキー', race: w.clips.map(c => ({ show: c.t.trim(), kana: c.y, reads: [c.y] })) }; }
+const wkWords = w => w.clips.map(c => ({ show: c.t.trim(), kana: c.y, reads: [c.y], len: spell(c.y).length }));
+function wkMode() { return { ...modeOf('create'), name: wkName(wkNow), lead: wkName(wkNow), limit: Infinity, test: wkTest, race: wkWords(wkNow) }; }
+function stageMode(w) { return { ...modeOf('online'), name: `オンライン対戦 自作「${wkName(w)}」`, limit: Infinity, lead: '進んだところ', race: wkWords(w) }; } // オンライン対戦で遊ぶとき
+function wkPlay(w, test) { wkNow = wkClean(w); wkTest = test; start('create'); for (const d of document.querySelectorAll('dialog[open]')) d.close(); }
+/* オンライン対戦で使う作品を選ぶ */
 function fillPickwork() {
-  $('pick-list').innerHTML = wkLoad().reverse().map(w => `<button data-id="${esc(w.id)}" ${wkTrouble(w) ? 'disabled' : ''}><b>${esc(wkName(w))}</b><small>${wkTrouble(w) ? '作りかけ' : `${w.clips.length}語・${wkSec(w.goal)}秒まで`}</small></button>`).join('') || '<p>まだ作ったものがありません。</p><button data-new="1"><b>クリエイトで作る</b></button>';
+  $('pick-list').innerHTML = wkLoad().reverse().map(w => `<button data-id="${esc(w.id)}" ${wkTrouble(w) ? 'disabled' : ''}><b>${esc(wkName(w))}</b><small>${wkTrouble(w) ? '作りかけ' : `${w.clips.length}語`}</small></button>`).join('') || '<p>まだ作ったものがありません。</p><button data-new="1"><b>クリエイトで作る</b></button>';
 }
 $('pick-list').onclick = e => {
   const b = e.target.closest('button'); if (!b) return; $('pickwork').close();
@@ -1780,20 +1838,20 @@ $('pick-list').onclick = e => {
 const wkLoad = () => { const a = store.get('works:' + uid); return Array.isArray(a) ? a.map(wkClean).filter(Boolean) : []; };
 const wkStore = list => store.set('works:' + uid, list);
 function putWork(w) { const list = wkLoad(), i = list.findIndex(x => x.id === w.id); if (i < 0) list.push(w); else list[i] = w; return wkStore(list); }
-let mk = null, mkSel = null, mkPps = 48; // 作っている作品、選んでいる文字、1秒の幅
+let mk = null, mkSel = null; // 作っている作品と、選んでいる文字
 const swapDlg = (from, to) => { $(from).addEventListener('close', () => openDlg(to), { once: true }); $(from).close(); };
 function fillCreate() {
   $('wk-id').value = $('wk-err').textContent = '';
-  $('wk-list').innerHTML = wkLoad().reverse().map(w => `<li data-id="${esc(w.id)}"><div><b>${esc(w.title.trim() || '名前のない作品')}</b><small>${w.got ? 'もらった作品・' : ''}${w.clips.length}語・${wkSec(w.goal)}秒${w.code ? '・ID ' + w.code : ''}</small></div><button class="small" data-do="play">遊ぶ</button>${w.got ? '' : '<button class="sub small" data-do="edit">直す</button><button class="sub small" data-do="id">ID</button>'}<button class="sub small" data-do="del">消す</button></li>`).join('') || '<li>まだありません。「新しく作る」から作れます。</li>';
+  $('wk-list').innerHTML = wkLoad().reverse().map(w => `<li data-id="${esc(w.id)}"><div><b>${esc(w.title.trim() || '名前のない作品')}</b><small>${w.got ? 'もらった作品・' : ''}${w.clips.length}語${w.code ? '・ID ' + w.code : ''}</small></div><button class="small" data-do="play">遊ぶ</button>${w.got ? '' : '<button class="sub small" data-do="edit">直す</button><button class="sub small" data-do="id">ID</button>'}<button class="sub small" data-do="del">消す</button></li>`).join('') || '<li>まだありません。「新しく作る」から作れます。</li>';
 }
 $('wk-new').onclick = () => {
   if (wkLoad().length >= WK_MAX) { $('wk-err').textContent = `作れるのは${WK_MAX}個までです。いらないものを消してください`; return; }
-  mk = { id: newId(), title: '', goal: 100, clips: [] }; mkSel = null; swapDlg('create', 'maker');
+  mk = { id: newId(), title: '', clips: [] }; mkSel = null; swapDlg('create', 'maker');
 };
 $('wk-form').onsubmit = e => {
-  e.preventDefault(); const raw = $('wk-id').value, code = raw.normalize('NFKC').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  e.preventDefault(); const code = $('wk-id').value.normalize('NFKC').toUpperCase().replace(/[^A-Z0-9]/g, '');
   const tell = (text, busy = false) => { $('wk-err').textContent = text; $('wk-err').classList.toggle('busy', busy); };
-  if (code.length !== 6) { const old = wkDecode(raw); if (old) return wkPlay(old, false); tell('IDは、半角の英数字6文字です'); return $('wk-id').focus(); } // 前の版の長いIDも読める
+  if (code.length !== 6) { tell('IDは、半角の英数字6文字です'); return $('wk-id').focus(); }
   const have = wkLoad().find(x => x.code === code);
   if (have && !have.got) return wkTrouble(have) ? tell('この作品は作りかけです') : wkPlay(have, false);
   tell('読み込んでいます', true);
@@ -1844,78 +1902,53 @@ function mkSave() { // 変えるたびに保存する。文字も名前もない
 function fillMaker() {
   $('mk-title').value = mk.title; $('mk-err').textContent = ''; if (!mk.clips.length) mkAdd(); mkRender(); mkFields();
 }
-// タイムラインを描く
+// 並びを描く。左上から順に出て、最後の文字のすぐ後ろがゴール
 function mkRender() {
-  const x = n => n / 10 * mkPps, secs = Math.min(WK_TIME, mk.goal + 100) / 10, step = [1, 2, 5, 10, 30].find(s => s * mkPps >= 44);
-  $('mk-track').style.width = x(secs * 10) + 'px'; $('mk-track').style.setProperty('--pps', mkPps);
-  const marks = Math.floor(Math.max(secs, $('mk-line').clientWidth / mkPps) / step); let rule = ''; for (let i = 0; i <= marks; i++) { const gap = i * step * mkPps - x(mk.goal); if (gap < -26 || gap > 74) rule += `<span style="left:${i * step * mkPps}px">${i * step}</span>`; } // 旗にかくれる数字は出さない
-  $('mk-rule').innerHTML = rule;
-  $('mk-clips').innerHTML = mk.clips.map((c, i) => `<div class="mk-clip${c === mkSel ? ' on' : ''}${c.t.trim() && wkCanType(c.y) ? '' : ' bad'}" data-i="${i}" style="left:${x(c.s)}px;width:${x(c.d)}px"><b>${esc(c.t) || '？'}</b><small>${wkSec(c.d)}秒</small><i class="l"></i><i class="r"></i></div>`).join('');
-  $('mk-goal').style.left = $('mk-after').style.left = x(mk.goal) + 'px';
-  $('mk-info').textContent = `${mk.clips.length}語　ゴール ${wkSec(mk.goal)}秒`;
-  $('mk-out').disabled = mkPps <= 12; $('mk-in').disabled = mkPps >= 96;
+  $('mk-clips').innerHTML = mk.clips.map((c, i) => { const ok = wkCanType(c.y); return `<div class="mk-clip${c === mkSel ? ' on' : ''}${c.t.trim() && ok ? '' : ' bad'}" data-i="${i}"><i>${i + 1}</i><b>${esc(c.t) || '？'}</b><small>${ok ? spell(c.y).length + 'キー' : 'よみがありません'}</small></div>`; }).join('') + '<div id="mk-goal">ゴール</div>';
+  $('mk-info').textContent = `${mk.clips.length}語`;
+  const i = mk.clips.indexOf(mkSel); $('mk-prev').disabled = i < 1; $('mk-next').disabled = i < 0 || i === mk.clips.length - 1;
 }
-new ResizeObserver(() => { if ($('maker').open) mkRender(); }).observe($('mk-line')); // 開いたときと画面の大きさが変わったときに、目もりを右はしまで描き直す
 // 下の欄に、選んでいる文字を映す。skip は、いま打っている欄（書きかえると入力が止まる）
 function mkFields(skip) {
   const c = mkSel; $('mk-edit').hidden = !c; if (!c) return;
-  for (const [k, v] of [['mk-t', c.t], ['mk-y', c.y], ['mk-s', wkSec(c.s)], ['mk-d', wkSec(c.d)]]) if (k !== skip) $(k).value = v;
-  const ok = wkCanType(c.y), keys = ok ? spell(c.y) : '';
-  $('mk-hint').textContent = ok ? `${keys}　${keys.length}キー（1秒に${(keys.length / c.d * 10).toFixed(1)}キー）` : c.t.trim() ? 'よみを、ひらがなで入れてください' : '出したい文字を入れてください';
+  for (const [k, v] of [['mk-t', c.t], ['mk-y', c.y]]) if (k !== skip) $(k).value = v;
+  const keys = wkCanType(c.y) ? spell(c.y) : '';
+  $('mk-hint').textContent = keys ? `${keys}　${keys.length}キー` : c.t.trim() ? 'よみを、ひらがなで入れてください' : '出したい文字を入れてください';
 }
 function mkChanged(skip) { $('mk-err').textContent = ''; mkRender(); mkFields(skip); mkSave(); }
-function mkReveal() { // 選んだ文字が見える所までタイムラインを動かす
-  if (!mkSel) return; const box = $('mk-line'), a = mkSel.s / 10 * mkPps, b = wkEnd(mkSel) / 10 * mkPps;
-  if (a < box.scrollLeft) box.scrollLeft = a - 30; else if (b > box.scrollLeft + box.clientWidth) box.scrollLeft = b - box.clientWidth + 60;
-}
+function mkReveal() { $('mk-clips').children[mk.clips.indexOf(mkSel)]?.scrollIntoView({ block: 'nearest' }); } // 選んだ文字が見える所まで動かす
 function mkSelect(c) { mkSel = c; mkRender(); mkFields(); }
-// i 番目より後ろの、重なった文字を右に押す。5分からはみ出した分を返す
-function mkPush(i) { for (let k = i + 1; k < mk.clips.length; k++) mk.clips[k].s = Math.max(mk.clips[k].s, wkEnd(mk.clips[k - 1])); return Math.max(0, wkLast(mk) - WK_TIME); }
-const mkSnap = () => ({ goal: mk.goal, at: mk.clips.map(c => [c, c.s, c.d]) });
-function mkBack(snap) { mk.goal = snap.goal; mk.clips = snap.at.map(([c, s, d]) => Object.assign(c, { s, d })); }
-const mkGoal = n => { mk.goal = Math.min(WK_TIME, Math.max(n, wkLast(mk), 10)); };
-// 動かす：ほかの文字と重ならない、いちばん近い所に置く
-function mkMove(c, s) {
-  const rest = mk.clips.filter(o => o !== c), gaps = [0, ...rest.map(wkEnd)].map((a, i) => [a, (rest[i]?.s ?? WK_TIME) - c.d]).filter(([a, b]) => b >= a).map(([a, b]) => Math.min(b, Math.max(a, s)));
-  if (!gaps.length) return; c.s = gaps.reduce((p, q) => Math.abs(q - s) < Math.abs(p - s) ? q : p);
-  mk.clips.sort((a, b) => a.s - b.s); mkGoal(mk.goal);
-}
-// 長さを変える：後ろの文字は右に押される
-function mkSize(c, d) {
-  c.d = Math.min(WK_TIME, Math.max(WK_MIN, d)); const i = mk.clips.indexOf(c), old = mk.clips.slice(i + 1).map(o => o.s), over = mkPush(i);
-  if (over) { mk.clips.slice(i + 1).forEach((o, k) => { o.s = old[k]; }); c.d = Math.max(WK_MIN, c.d - over); mkPush(i); }
-  mkGoal(mk.goal);
-}
 function mkAdd() { // 選んでいる文字のすぐ後ろ（なければ最後）に足す
   if (mk.clips.length >= WK_CLIPS) { $('mk-err').textContent = `文字は${WK_CLIPS}個までです`; return; }
-  const snap = mkSnap(), i = mkSel ? mk.clips.indexOf(mkSel) : mk.clips.length - 1, c = { s: i < 0 ? 0 : wkEnd(mk.clips[i]), d: mk.clips[i]?.d ?? 30, t: '', y: '', hand: false };
-  mk.clips.splice(i + 1, 0, c); if (mkPush(i + 1)) { mkBack(snap); $('mk-err').textContent = 'もう入りません。長さは5分までです'; return; }
-  mkGoal(mk.goal); mkSel = c; mkChanged(); mkReveal(); if ($('maker').open) $('mk-t').focus();
+  const c = { t: '', y: '', hand: false }; mk.clips.splice((mkSel ? mk.clips.indexOf(mkSel) : mk.clips.length - 1) + 1, 0, c);
+  mkSel = c; mkChanged(); mkReveal(); if ($('maker').open) $('mk-t').focus();
 }
 function mkDelete() {
   if (!mkSel) return; const i = mk.clips.indexOf(mkSel); mk.clips.splice(i, 1); mkSel = mk.clips[i] || mk.clips[i - 1] || null; mkChanged();
 }
+function mkShift(to) { // 選んでいる文字を to 番目へ動かす
+  const i = mk.clips.indexOf(mkSel); to = Math.min(mk.clips.length - 1, Math.max(0, to)); if (i < 0 || i === to) return false;
+  mk.clips.splice(to, 0, ...mk.clips.splice(i, 1)); return true;
+}
 $('mk-add').onclick = mkAdd; $('mk-del').onclick = mkDelete;
 $('mk-title').oninput = () => { mk.title = wkText($('mk-title').value, 30); mkSave(); };
-for (const [k, f] of [['mk-out', .5], ['mk-in', 2]]) $(k).onclick = () => { const box = $('mk-line'), mid = (box.scrollLeft + box.clientWidth / 2) / mkPps; mkPps = Math.min(96, Math.max(12, mkPps * f)); mkRender(); box.scrollLeft = mid * mkPps - box.clientWidth / 2; };
-// つかんで動かす。まん中は移動、両はしは長さ、赤い旗はゴール。動かすたびに、つかんだときの並びから計算し直す
+for (const [k, by] of [['mk-prev', -1], ['mk-next', 1]]) $(k).onclick = () => { if (mkShift(mk.clips.indexOf(mkSel) + by)) { mkChanged(); mkReveal(); } };
+// マウスでつかむと並べかえ。押しただけなら、その文字を直す。指のときは画面を送れるように、押して選ぶだけにする（並べかえはボタンで）
 let mkDrag = null;
-$('mk-track').addEventListener('pointerdown', e => {
-  const el = e.target.closest('.mk-clip'), flag = e.target.closest('#mk-goal'); if (e.button || !el && !flag) return;
-  e.preventDefault(); if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
-  if (el) mkSelect(mk.clips[+el.dataset.i]);
-  mkDrag = { kind: flag ? 'goal' : e.target.className === 'l' ? 'l' : e.target.className === 'r' ? 'r' : 'move', x: e.clientX + $('mk-line').scrollLeft, snap: mkSnap() };
-  $('mk-track').setPointerCapture(e.pointerId);
+$('mk-line').addEventListener('pointerdown', e => {
+  const el = e.target.closest('.mk-clip'); if (!el || e.button || e.pointerType !== 'mouse') return;
+  e.preventDefault(); mkSelect(mk.clips[+el.dataset.i]); mkDrag = { x: e.clientX, y: e.clientY, on: false }; $('mk-line').setPointerCapture(e.pointerId);
 });
-$('mk-track').addEventListener('pointermove', e => {
-  if (!mkDrag) return; const box = $('mk-line'), r = box.getBoundingClientRect(), c = mkSel;
-  if (e.clientX > r.right - 30) box.scrollLeft += 14; else if (e.clientX < r.left + 30) box.scrollLeft -= 14; // はしまで持っていくと、先へ送る
-  const by = Math.round((e.clientX + box.scrollLeft - mkDrag.x) / mkPps * 10); mkBack(mkDrag.snap);
-  if (mkDrag.kind === 'goal') mkGoal(mk.goal + by); else if (mkDrag.kind === 'move') mkMove(c, c.s + by); else if (mkDrag.kind === 'r') mkSize(c, c.d + by);
-  else { const i = mk.clips.indexOf(c), end = wkEnd(c); c.s = Math.min(end - WK_MIN, Math.max(i ? wkEnd(mk.clips[i - 1]) : 0, c.s + by)); c.d = end - c.s; }
-  mkRender(); mkFields();
+$('mk-line').addEventListener('pointermove', e => {
+  if (!mkDrag) return; if (!mkDrag.on && Math.hypot(e.clientX - mkDrag.x, e.clientY - mkDrag.y) < 6) return; mkDrag.on = true;
+  const box = $('mk-line'), r = box.getBoundingClientRect(); if (e.clientY > r.bottom - 24) box.scrollTop += 12; else if (e.clientY < r.top + 24) box.scrollTop -= 12; // はしまで持っていくと、先へ送る
+  const at = document.elementFromPoint(e.clientX, e.clientY), el = at?.closest('.mk-clip'), from = mk.clips.indexOf(mkSel); let to = from;
+  if (at?.closest('#mk-goal')) to = mk.clips.length - 1;
+  else if (el && +el.dataset.i !== from) { const b = el.getBoundingClientRect(); to = +el.dataset.i + (e.clientX > b.left + b.width / 2 ? 1 : 0); if (to > from) to--; }
+  if (mkShift(to)) mkRender();
 });
-for (const type of ['pointerup', 'pointercancel']) $('mk-track').addEventListener(type, () => { if (mkDrag) { mkDrag = null; mkChanged(); } });
+for (const type of ['pointerup', 'pointercancel']) $('mk-line').addEventListener(type, () => { if (!mkDrag) return; const { on } = mkDrag; mkDrag = null; if (on) mkChanged(); else $('mk-t').focus(); });
+$('mk-line').addEventListener('click', e => { const el = e.target.closest('.mk-clip'); if (el) { mkSelect(mk.clips[+el.dataset.i]); $('mk-t').focus(); } });
 // 文字とよみの欄
 let mkTyped = ''; // 変換する前のひらがな
 function mkText() { const c = mkSel; if (!c) return; c.t = wkText($('mk-t').value, WK_TEXT); if (!c.hand) c.y = mkGuess(c.t); mkChanged('mk-t'); }
@@ -1925,8 +1958,6 @@ $('mk-t').addEventListener('compositionend', e => { if (mkTyped && /[一-龠々]
 $('mk-t').oninput = mkText;
 $('mk-y').oninput = () => { const c = mkSel; if (!c) return; c.y = wkYomi($('mk-y').value); c.hand = !!c.y; mkChanged('mk-y'); };
 $('mk-y').onchange = () => mkFields();
-$('mk-s').onchange = () => { const v = parseFloat($('mk-s').value); if (mkSel && Number.isFinite(v)) mkMove(mkSel, Math.round(v * 10)); mkChanged(); mkReveal(); };
-$('mk-d').onchange = () => { const v = parseFloat($('mk-d').value); if (mkSel && Number.isFinite(v)) mkSize(mkSel, Math.round(v * 10)); mkChanged(); };
 $('maker').addEventListener('keydown', e => {
   if (e.isComposing || e.keyCode === 229) return; const id = e.target.id;
   if (e.key === 'Enter' && (id === 'mk-t' || id === 'mk-y')) { // Enter だけで、次々に足していける
@@ -1949,7 +1980,7 @@ $('maker').addEventListener('close', () => { if (phase === 'title') openDlg('cre
 const BROKER = 'wss://0.peerjs.com/peerjs?key=peerjs&version=1.5.4', ROOM = 'bakuda-room-', MAX = 50;
 const ICE = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478'], username: 'peerjs', credential: 'peerjsp' }];
 const ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ', DIGIT = '23456789'; // 見まちがえやすい O と 0、I と L と 1 は使わない
-const EDITION = [...JSON.stringify(['key', 'nogold', 'stage', WORDS, LONG])].reduce((h, c) => Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0, 2166136261); // 単語や数え方が違う版どうしをつながないための目印
+const EDITION = [...JSON.stringify(['key', 'nogold', 'stage2', WORDS, LONG])].reduce((h, c) => Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0, 2166136261); // 単語や数え方が違う版どうしをつながないための目印
 const oneOf = s => s[crypto.getRandomValues(new Uint32Array(1))[0] % s.length];
 const word = k => Array.from({ length: k }, () => oneOf(ALPHA + DIGIT)).join('');
 function newCode() { let c; do c = word(6); while (!/[A-Z]/.test(c) || !/\d/.test(c)); return c; }
@@ -2088,12 +2119,12 @@ function roster(n) {
 function setState(s) { const n = net; if (!n) return; n.st = s; if (n.host) roster(n); else say({ t: 'st', s }); }
 // 自分のキー数を知らせる。1キーごとには送らず、0.3秒ごとにまとめる。終わったときだけすぐに送る
 const MAX_KEYS = 10000; // これ以上の数が届いたら、こわれた知らせとして無視する
-function report() { if (!net) return; net.dirty = net.host || !G.over; if (!net.dirty) say({ t: 'end', n: G.chars, f: G.f }); }
+function report() { if (!net) return; net.dirty = net.host || !G.over; if (!net.dirty) say({ t: 'end', n: myScore(), f: G.f }); }
 setInterval(flushScores, 300);
 function flushScores() {
   const n = net; if (!n?.dirty || !online()) return; n.dirty = false;
-  if (!n.host) return say({ t: 'n', n: G.chars });
-  const s = [...G.players].map(([id, p]) => id === G.me ? [id, G.chars, G.over ? 1 : 0, p.left ? 1 : 0, G.f] : [id, p.n, p.end ? 1 : 0, p.left ? 1 : 0, p.f]);
+  if (!n.host) return say({ t: 'n', n: myScore() });
+  const s = [...G.players].map(([id, p]) => id === G.me ? [id, myScore(), G.over ? 1 : 0, p.left ? 1 : 0, G.f] : [id, p.n, p.end ? 1 : 0, p.left ? 1 : 0, p.f]);
   for (const p of n.peers.values()) if (G.players.has(p.id)) send(p, { t: 's', s });
 }
 function enterRoom() {
@@ -2257,7 +2288,7 @@ const RANK = [['#9b9184', '#ddd5c6'], ['#b5713a', '#f0b98a'], ['#6f8794', '#c9d8
 function badge(i, got) {
   const [a, b] = got ? RANK[i] : ['#cfc6b6', '#e4dccd'], n = 8 + i, need = TITLES[i].need;
   const star = Array.from({ length: n * 2 }, (_, k) => { const r = k % 2 ? 74 : 98, w = k * Math.PI / n - Math.PI / 2; return (100 + Math.cos(w) * r).toFixed(1) + ' ' + (100 + Math.sin(w) * r).toFixed(1); }).join('L');
-  return svg(`${got ? `<path d="M${star}Z" fill="#fffaf0" stroke="#fffaf0" stroke-width="26" stroke-linejoin="round"/>` : ''}<path d="M${star}Z" fill="${a}" stroke="${got ? INK : a}" stroke-width="9" stroke-linejoin="round"/><circle cx="100" cy="100" r="60" fill="${b}" stroke="${got ? INK : b}" stroke-width="6"/><text x="100" y="${need > 99 ? 119 : 122}" font-size="${need > 99 ? 54 : 64}" font-weight="700" text-anchor="middle" fill="${got ? INK : '#6f665a'}">${need}</text>`);
+  return svg(`${got ? `<path d="M${star}Z" fill="#fffaf0" stroke="#fffaf0" stroke-width="26" stroke-linejoin="round"/>` : ''}<path d="M${star}Z" fill="${a}" stroke="${got ? INK : a}" stroke-width="9" stroke-linejoin="round"/><circle cx="100" cy="100" r="60" fill="${b}" stroke="${got ? INK : b}" stroke-width="6"/><text x="100" y="${need > 999 ? 115 : need > 99 ? 119 : 122}" font-size="${need > 999 ? 42 : need > 99 ? 54 : 64}" font-weight="700" text-anchor="middle" fill="${got ? INK : '#6f665a'}">${need}</text>`);
 }
 function fillTitles() {
   const has = t => save.titles.includes(t.id);
