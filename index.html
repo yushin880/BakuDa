@@ -225,6 +225,8 @@
   #terms #terms-ok:checked::after { content: ""; position: absolute; left: 8px; top: 1px; width: 8px; height: 17px; border: solid var(--red); border-width: 0 6px 6px 0; transform: rotate(45deg); }
   dialog p { line-height: 1.6; }
   .note { color: var(--soft); font-size: .9375rem; }
+  /* 自作ステージではコインとレベルが増えない、という表記 */
+  .nogain { width: fit-content; text-wrap: balance; background: #ffe27a; color: var(--ink); border: 3px solid var(--ink); border-radius: 12px; padding: .2em .8em; font-size: min(1.0625rem, 2.7vh); line-height: 1.4; } #create .nogain { margin-bottom: min(14px, 1.8vh); } #pickwork .nogain { margin-top: 10px; } :is(#result, #room) .nogain { margin: min(12px, 1.4vh) auto 0; }
 
   input[type=checkbox] { appearance: none; flex: none; width: 60px; height: 34px; border: 4px solid var(--ink); border-radius: 999px; background: var(--white); cursor: pointer; position: relative; }
   input[type=checkbox]::before { content: ""; position: absolute; left: 4px; top: 4px; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); transition: transform .12s; }
@@ -292,8 +294,8 @@
   #room-code:focus { background: linear-gradient(var(--red) 0 0) calc(.7em + var(--at, 0) * (1ch + .5em)) calc(100% - .28em) / calc(min(1, 6 - var(--at, 0)) * 1ch) 4px no-repeat, repeating-linear-gradient(90deg, #b9b0a4 0 1ch, transparent 1ch calc(1ch + .5em)) .7em calc(100% - .28em) / calc(6ch + 2.5em) 4px no-repeat #fff; } /* 次に入るマスを赤くする */
   @media (max-width: 700px) { #room-form > div { flex-wrap: wrap; } #room-code { flex-basis: 100%; } #room-form button { flex: 1; } #room-make { gap: 12px; } #room-make button { padding-left: 14px; } #room-make i { opacity: .35; } }
   #room-wait { text-align: center; margin-top: 14px; }
-  /* 色つきのカード：r 赤、d 黒、y 黄。ふつうは無地。放射もようは使いすぎないよう、オンラインの「単語」「長文」、ショップの舞台、英単語の見本（.burst）だけにする */
-  .ray { background: var(--b); color: var(--white); } button.ray:hover, button.ray:focus-visible { background: var(--a); color: var(--white); } .ray.burst { background: repeating-conic-gradient(from 0deg at 50% 50%, var(--a) 0 8deg, var(--b) 8deg 16deg); }
+  /* 色つきのカード：r 赤、d 黒、y 黄。ふつうは無地。放射もようは使いすぎないよう、オンラインの「単語」「長文」、ショップの舞台だけにする */
+  .ray { background: var(--b); color: var(--white); } button.ray:hover, button.ray:focus-visible { background: var(--a); color: var(--white); }
   .ray.r { --a: #ef4436; --b: #d4220f; } .ray.d { --a: #3a3026; --b: #241c15; } .ray.y { --a: #ffd75e; --b: #ffc71f; } .ray.y, button.ray.y:hover, button.ray.y:focus-visible { color: var(--ink); }
   .ray:is(.r, .d) :is(strong, b, span) { -webkit-text-stroke: .2em var(--ink); paint-order: stroke fill; }
   .pop-head { position: sticky; top: 0; z-index: 3; background: var(--white); box-shadow: 0 -30px 0 var(--white); display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: min(12px, 1.5vh); } .pop-head h2 { margin: 0; white-space: nowrap; font-size: min(2.125rem, 5.2vh); } dialog .pop-head .close { flex: none; margin: 0; font-size: 1rem; } .pop-head p { margin-left: auto; font-size: min(1.1875rem, 3vh); white-space: nowrap; }
@@ -305,34 +307,14 @@
   #game-list { list-style: none; margin: 0; padding: 0; } #game-list li { display: flex; align-items: center; gap: 14px; min-height: min(64px, 8.4vh); padding: 8px 14px 8px 18px; } #game-list li + li { border-top: 2px solid var(--line); }
   #game-list i { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--ink); } #game-list i svg { width: 26px; height: 26px; fill: none; stroke: var(--yellow); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
   #game-list strong { flex: 1; min-width: 0; font-size: min(1.25rem, 3.2vh); line-height: 1.3; overflow-wrap: anywhere; } #game-list button { flex: none; padding: .3em 1.3em; font-size: 1rem; }
-  /* ベスト：左にモードごとのカード、右に英単語の学年ごとの表 */
-  dialog#bests { width: min(960px, 94vw); padding: min(24px, 3vh) 28px min(28px, 3.4vh); }
-  #best-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 20px; }
+  /* ベスト：モードごとのカードを縦に並べる */
+  dialog#bests { width: min(560px, 94vw); padding: min(24px, 3vh) 28px min(28px, 3.4vh); }
   #best-list { list-style: none; padding: 0; display: grid; grid-auto-rows: 1fr; gap: 14px; }
   #best-list li { position: relative; overflow: hidden; display: grid; align-content: center; min-height: min(84px, 11vh); border: 5px solid var(--ink); border-radius: 22px; padding: 0 20px; }
   #best-list span { font-size: min(1.1875rem, 3vh); line-height: 1.3; } #best-list b { font-size: min(2.25rem, 5.6vh); line-height: 1.2; font-variant-numeric: tabular-nums; }
   #best-list i { position: absolute; right: 14px; top: 50%; width: min(64px, 9vh); translate: 0 -50%; padding: 8px; border-radius: 16px; background: var(--ink); } #best-list svg { display: block; width: 100%; overflow: visible; }
-  #best-eigo { border: 5px solid var(--ink); border-radius: 22px; overflow: hidden; background: #fff; } #best-eigo table { width: 100%; height: 100%; border-collapse: collapse; text-align: center; font-size: min(1.0625rem, 2.8vh); line-height: 1.3; font-variant-numeric: tabular-nums; }
-  #best-eigo :is(th, td) { padding: min(4px, .5vh) 6px; } #best-eigo tr + tr :is(th, td) { border-top: 2px solid var(--line); } #best-eigo thead th { background: var(--ink); color: var(--white); }
-  #best-eigo tbody th { width: 4.4em; } #best-eigo .e { background: var(--yellow); } #best-eigo .j { background: #d4220f; color: var(--white); } #best-eigo .h { background: #3a3026; color: var(--white); } #best-eigo .none { color: #b9b0a4; }
-  /* 英単語：左で打ち方を選ぶ。下の見本は、選んでいる学年の単語を、本番と同じ形で出す。右の学年を押すと始まる */
-  #eigo { width: min(1020px, 94vw); padding: min(24px, 3vh) 28px min(32px, 3.8vh); } #eigo h3 { margin: 0 0 min(8px, 1vh); font-size: min(1.0625rem, 2.7vh); }
-  #eigo-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 22px; } #eigo-left { display: flex; flex-direction: column; }
-  #eigo-to { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 5px solid var(--ink); border-radius: 18px; overflow: hidden; background: #fff; }
-  #eigo-to button { border: 0; border-radius: 0; box-shadow: none; transform: none; background: none; color: var(--ink); padding: min(10px, 1.3vh) 4px; font-size: min(1.1875rem, 3vh); line-height: 1.3; } #eigo-to button + button { border-left: 5px solid var(--ink); }
-  #eigo-to button:is(:hover, :focus-visible) { background: #fff0bd; } #eigo-to button[aria-pressed=true] { background: var(--yellow); }
-  #eigo-demo { flex: 1; display: grid; place-content: center; grid-template-columns: minmax(0, 88%); gap: min(14px, 1.8vh); margin-top: 14px; padding: min(14px, 1.8vh) 0 min(20px, 2.4vh); border: 5px solid var(--ink); border-radius: 22px; text-align: center; }
-  #eigo-say { font-size: min(1.0625rem, 2.7vh); line-height: 1.3; }
-  #eigo-card { container-type: inline-size; background: var(--white); border: 5px solid var(--ink); border-radius: 18px; box-shadow: 0 8px 0 var(--ink); padding: min(10px, 1.3vh) 14px min(14px, 1.8vh); }
-  #ed-hint { font-size: min(1.0625rem, 2.7vh); line-height: 1.4; min-height: 1.4em; } #ed-show { font-size: min(2.75rem, 7vh, calc(94cqw / var(--s, 1))); line-height: 1.25; white-space: nowrap; }
-  #ed-type { font-family: var(--mono); font-weight: 700; font-size: min(1.875rem, 4.8vh, calc(96cqw / var(--n, 1) / .62)); line-height: 1.35; white-space: nowrap; } #ed-type b { box-shadow: inset 0 -.14em var(--red); }
-  #eigo-grades { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: min(16px, 2vh) 12px; }
-  #eigo-grades button { grid-column: span 4; display: grid; place-content: center; justify-items: center; gap: 2px; height: min(108px, 14.6vh); padding: 0; overflow: hidden; border-width: 5px; border-radius: 22px; box-shadow: 0 7px 0 var(--ink); transition: translate .12s; } #eigo-grades button.e { grid-column: span 3; }
-  #eigo-grades button:is(:hover, :focus-visible) { translate: 0 -5px; filter: brightness(1.1); } #eigo-grades button:active { transform: translateY(7px); box-shadow: 0 1px 0 var(--ink); }
-  #eigo-grades strong { font-size: min(2.25rem, 5.6vh); line-height: 1.15; } #eigo-grades em { font-style: normal; font-size: min(.9375rem, 2.4vh); line-height: 1.4; border-radius: 999px; padding: 0 .7em; background: var(--ink); color: var(--white); } #eigo-grades .d em { background: var(--yellow); color: var(--ink); }
   @media (max-width: 760px) {
-    dialog:is(#eigo, #bests) { padding-inline: 14px; } #eigo-body, #best-body { grid-template-columns: minmax(0, 1fr); gap: 14px; } #eigo-to button { font-size: 1rem; }
-    #eigo-grades { gap: 12px 8px; } #eigo-grades button { height: min(74px, 10vh); border-radius: 16px; } #eigo-grades strong { font-size: 1.5rem; } #eigo-grades em { font-size: .8125rem; padding: 0 .4em; } #best-list { gap: 10px; } #best-list li { min-height: 72px; } #best-list i { width: 54px; padding: 7px; border-radius: 14px; } #best-eigo thead th { font-size: .875rem; white-space: nowrap; padding-inline: 2px; }
+    dialog#bests { padding-inline: 14px; } #best-list { gap: 10px; } #best-list li { min-height: 72px; } #best-list i { width: 54px; padding: 7px; border-radius: 14px; }
   }
   /* 実績とオンライン対戦は、ふつうのダイアログより少し大きく出す */
   dialog#titles { width: min(1080px, 94vw); padding: min(24px, 3vh) 28px min(30px, 3.6vh); } #online { width: min(980px, 94vw); padding: min(24px, 2.6vh) 28px; }
@@ -342,6 +324,9 @@
   #titles-list svg { flex: none; width: min(80px, 12.5vh, 7vw); overflow: visible; } #titles-list div { flex: 1; min-width: 0; }
   #titles-list b { display: block; font-size: min(1.25rem, 3.3vh, 1.75vw); line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; }
   #titles-list small { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 8px; margin-top: 1px; font-size: min(1rem, 2.7vh, 1.45vw); line-height: 1.4; white-space: nowrap; } #titles-list .cond { margin-top: 4px; } #titles-list small:last-child { flex-direction: column; align-items: flex-start; }
+  /* モードの区切り：モードの名前と、右へのびる線 */
+  #titles-list li.sep { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; min-height: 0; margin-top: min(14px, 1.8vh); padding: 0 4px; border: 0; border-radius: 0; box-shadow: none; } #titles-list li.sep:first-child { margin-top: 0; }
+  #titles-list .sep span { font-size: min(1.5rem, 3.8vh); font-weight: 700; line-height: 1.3; white-space: nowrap; } #titles-list .sep small { order: 3; margin: 0; } #titles-list .sep::after { content: ''; flex: 1; border-top: 4px solid var(--ink); }
   #titles-list i { font-style: normal; font-size: .9em; border-radius: 999px; padding: .15em .8em; background: var(--ink); color: var(--white); }
   #titles-list .ray:is(.r, .d) small { -webkit-text-stroke: .2em var(--ink); paint-order: stroke fill; } #titles-list .ray i { -webkit-text-stroke: 0; } #titles-list .d i { background: var(--yellow); color: var(--ink); } #titles-list li.lock { background: #f1ebdf; border-color: #cbbfac; box-shadow: 0 7px 0 #cbbfac; color: var(--soft); } #titles-list .lock i { background: var(--line); color: #5c5348; }
   @media (max-width: 860px) { #titles-list { grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); } #titles-list li { min-height: 0; } #titles-list svg { width: 68px; } #titles-list b { font-size: 1.1875rem; } #titles-list small { font-size: 1rem; } }
@@ -380,7 +365,7 @@
     #room-make em { padding-inline: .6em; } #settings label { font-size: 1rem; } #settings input[type=range] { width: 110px; } #settings .group label { padding-inline: 12px; }
   }
   /* 部屋：番号、いる人、始めるボタン */
-  #room { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto; justify-items: center; gap: 1.6vh; padding: 2.4vh 24px 2vh; text-align: center; }
+  #room { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto auto; justify-items: center; gap: 1.6vh; padding: 2.4vh 24px 2vh; text-align: center; }
   #lobby-top { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 28px; }
   #lobby-top p { font-size: min(2rem, 4vh); }
   #lobby-no { font-family: var(--mono); font-size: min(6.5rem, 12vh, 11vw); letter-spacing: .14em; margin-right: -.14em; line-height: 1.1; user-select: all; cursor: text; }
@@ -392,7 +377,7 @@
   #lobby-list b { font-size: min(1.875rem, 3.8vh); line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #lobby-list small { font-size: min(1.125rem, 2.5vh); min-height: 1.5em; }
   #lobby-msg { font-size: min(1.875rem, 3.8vh); line-height: 1.4; }
-  #room .buttons { margin-top: 0; } #room .buttons button { font-size: min(2.25rem, 4.6vh); }
+  #room .buttons { margin-top: 0; } #room .buttons button { font-size: min(2.25rem, 4.6vh, 6.4vw); }
 
   /* ユーザー選択。ユーザーごとの爆弾が並ぶ */
   #users { display: grid; justify-items: center; align-content: safe center; gap: min(24px, 3vh); padding: 24px; overflow: auto; text-align: center; }
@@ -492,6 +477,7 @@
           <p id="award"></p>
           <p id="best"></p>
           <div id="gain"><span id="g-lv"></span><div class="bar"><i id="g-xp"></i></div><span id="g-coins"></span></div>
+          <p id="r-nogain" class="nogain" hidden>自作ステージなので、コインとレベルは増えません</p>
         </div>
         <div id="detail">
           <p id="graph-h">打つ速さの変化（打ったキー数）</p>
@@ -520,7 +506,7 @@
 
   <section id="room" class="screen" hidden>
     <div id="lobby-top"><p>部屋番号</p><strong id="lobby-no"></strong><button id="lobby-copy" class="sub small">番号をコピー</button></div>
-    <h2 id="lobby-count"></h2>
+    <div><h2 id="lobby-count"></h2><p id="lobby-nogain" class="nogain" hidden>コイン、レベル、勝ち負けの数は増えません</p></div>
     <ul id="lobby-list"></ul>
     <p id="lobby-msg" role="status"></p>
     <div class="buttons"><button id="lobby-go">始める（Enter）</button><button id="lobby-leave" class="sub">部屋を出る（Esc）</button></div>
@@ -576,20 +562,10 @@
 <dialog id="pickwork" aria-labelledby="h-pickwork">
   <div class="pop-head"><h2 id="h-pickwork">どれで対戦する？</h2><button class="close sub small">もどる</button></div>
   <p>作った順に文字が出ます。打ち終わるまで次には進めません。先に全部打ち切った人の勝ちです。</p>
+  <p class="nogain">コイン、レベル、勝ち負けの数は増えません</p>
   <div id="pick-list"></div>
 </dialog>
 
-<dialog id="eigo" aria-labelledby="h-eigo">
-  <div class="pop-head"><h2 id="h-eigo">60秒 英単語</h2><button class="close sub small">やめる</button></div>
-  <div id="eigo-body">
-    <section id="eigo-left">
-      <h3>打ち方</h3>
-      <div id="eigo-to"><button data-to="ja">英語→日本語</button><button data-to="en">日本語→英語</button></div>
-      <div id="eigo-demo" class="ray y burst"><p id="eigo-say"></p><div id="eigo-card"><div id="ed-hint"></div><div id="ed-show"></div><div id="ed-type"></div></div></div>
-    </section>
-    <section><h3>学年を押すとスタート</h3><div id="eigo-grades"></div></section>
-  </div>
-</dialog>
 <!-- クリエイト：IDを見せる画面（workid）は、作る画面（maker）の上に重ねて出す -->
 <dialog id="workid" aria-labelledby="h-workid">
   <div class="pop-head"><h2 id="h-workid">作品のID</h2><button class="close sub small">閉じる</button></div>
@@ -600,6 +576,7 @@
 </dialog>
 <dialog id="create" aria-labelledby="h-create">
   <div class="pop-head"><h2 id="h-create">クリエイト</h2><button class="close sub small">閉じる</button></div>
+  <p class="nogain">自作ステージでは、コインとレベルは増えません</p>
   <div id="wk-top">
     <button id="wk-new" autofocus>新しく作る</button>
     <form id="wk-form" class="ray y"><label for="wk-id">IDで遊ぶ</label><div><input type="text" id="wk-id" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="英数字6文字" aria-describedby="wk-err"><button>遊ぶ</button></div><p class="err" id="wk-err" role="alert"></p></form>
@@ -621,7 +598,7 @@
 </dialog>
 <dialog id="bests" aria-labelledby="h-bests">
   <div class="pop-head"><h2 id="h-bests">ベスト</h2><button class="close sub small">閉じる</button></div>
-  <div id="best-body"><ul id="best-list"></ul><div id="best-eigo"></div></div>
+  <ul id="best-list"></ul>
 </dialog>
 <dialog id="games" aria-labelledby="h-games">
   <div class="pop-head"><h2 id="h-games">他のゲーム</h2><button class="close sub small">閉じる</button></div>
@@ -833,17 +810,6 @@ const LONG = parse(`
 いつも話を聞いてくれてありがとう いつもはなしをきいてくれてありがとう
 また明日学校で会おうね またあしたがっこうであおうね またあすがっこうであおうね`);
 
-/* ========== 国名 ==========  日本の外務省の数え方にそった196か国（日本をふくむ）。「・」は打たないので、よみには入れない */
-const COUNTRIES = parse(`
-日本 にほん にっぽん|韓国 かんこく|中国 ちゅうごく|モンゴル もんごる|インド いんど|インドネシア いんどねしあ|カンボジア かんぼじあ|シンガポール しんがぽーる|スリランカ すりらんか|タイ たい|ネパール ねぱーる|パキスタン ぱきすたん|バングラデシュ ばんぐらでしゅ|東ティモール ひがしてぃもーる|フィリピン ふぃりぴん|ブータン ぶーたん|ブルネイ ぶるねい|ベトナム べとなむ|マレーシア まれーしあ|ミャンマー みゃんまー|モルディブ もるでぃぶ|ラオス らおす
-オーストラリア おーすとらりあ|キリバス きりばす|クック諸島 くっくしょとう|サモア さもあ|ソロモン諸島 そろもんしょとう|ツバル つばる|トンガ とんが|ナウル なうる|ニウエ にうえ|ニュージーランド にゅーじーらんど|バヌアツ ばぬあつ|パプアニューギニア ぱぷあにゅーぎにあ|パラオ ぱらお|フィジー ふぃじー|マーシャル諸島 まーしゃるしょとう|ミクロネシア みくろねしあ
-アメリカ あめりか|カナダ かなだ|アルゼンチン あるぜんちん|アンティグア・バーブーダ あんてぃぐあばーぶーだ|ウルグアイ うるぐあい|エクアドル えくあどる|エルサルバドル えるさるばどる|ガイアナ がいあな|キューバ きゅーば|グアテマラ ぐあてまら|グレナダ ぐれなだ|コスタリカ こすたりか|コロンビア ころんびあ|ジャマイカ じゃまいか|スリナム すりなむ|セントクリストファー・ネービス せんとくりすとふぁーねーびす|セントビンセント・グレナディーン せんとびんせんとぐれなでぃーん|セントルシア せんとるしあ|チリ ちり|ドミニカ国 どみにかこく|ドミニカ共和国 どみにかきょうわこく|トリニダード・トバゴ とりにだーどとばご|ニカラグア にからぐあ|ハイチ はいち|パナマ ぱなま|バハマ ばはま|パラグアイ ぱらぐあい|バルバドス ばるばどす|ブラジル ぶらじる|ベネズエラ べねずえら|ベリーズ べりーず|ペルー ぺるー|ボリビア ぼりびあ|ホンジュラス ほんじゅらす|メキシコ めきしこ
-アイスランド あいすらんど|アイルランド あいるらんど|アゼルバイジャン あぜるばいじゃん|アルバニア あるばにあ|アルメニア あるめにあ|アンドラ あんどら|イギリス いぎりす|イタリア いたりあ|ウクライナ うくらいな|ウズベキスタン うずべきすたん|エストニア えすとにあ|オーストリア おーすとりあ|オランダ おらんだ|カザフスタン かざふすたん|北マケドニア きたまけどにあ|キプロス きぷろす|ギリシャ ぎりしゃ|キルギス きるぎす|クロアチア くろあちあ|コソボ こそぼ|サンマリノ さんまりの|ジョージア じょーじあ|スイス すいす|スウェーデン すうぇーでん|スペイン すぺいん|スロバキア すろばきあ|スロベニア すろべにあ
-セルビア せるびあ|タジキスタン たじきすたん|チェコ ちぇこ|デンマーク でんまーく|ドイツ どいつ|トルクメニスタン とるくめにすたん|ノルウェー のるうぇー|バチカン ばちかん|ハンガリー はんがりー|フィンランド ふぃんらんど|フランス ふらんす|ブルガリア ぶるがりあ|ベラルーシ べらるーし|ベルギー べるぎー|ポーランド ぽーらんど|ボスニア・ヘルツェゴビナ ぼすにあへるつぇごびな|ポルトガル ぽるとがる|マルタ まるた|モナコ もなこ|モルドバ もるどば|モンテネグロ もんてねぐろ|ラトビア らとびあ|リトアニア りとあにあ|リヒテンシュタイン りひてんしゅたいん|ルーマニア るーまにあ|ルクセンブルク るくせんぶるく|ロシア ろしあ
-アフガニスタン あふがにすたん|アラブ首長国連邦 あらぶしゅちょうこくれんぽう|イエメン いえめん|イスラエル いすらえる|イラク いらく|イラン いらん|オマーン おまーん|カタール かたーる|クウェート くうぇーと|サウジアラビア さうじあらびあ|シリア しりあ|トルコ とるこ|バーレーン ばーれーん|ヨルダン よるだん|レバノン ればのん
-アルジェリア あるじぇりあ|アンゴラ あんごら|ウガンダ うがんだ|エジプト えじぷと|エスワティニ えすわてぃに|エチオピア えちおぴあ|エリトリア えりとりあ|ガーナ がーな|カーボベルデ かーぼべるで|ガボン がぼん|カメルーン かめるーん|ガンビア がんびあ|ギニア ぎにあ|ギニアビサウ ぎにあびさう|ケニア けにあ|コートジボワール こーとじぼわーる|コモロ こもろ|コンゴ共和国 こんごきょうわこく|コンゴ民主共和国 こんごみんしゅきょうわこく|サントメ・プリンシペ さんとめぷりんしぺ|ザンビア ざんびあ|シエラレオネ しえられおね|ジブチ じぶち|ジンバブエ じんばぶえ|スーダン すーだん|セーシェル せーしぇる|赤道ギニア せきどうぎにあ
-セネガル せねがる|ソマリア そまりあ|タンザニア たんざにあ|チャド ちゃど|中央アフリカ ちゅうおうあふりか|チュニジア ちゅにじあ|トーゴ とーご|ナイジェリア ないじぇりあ|ナミビア なみびあ|ニジェール にじぇーる|ブルキナファソ ぶるきなふぁそ|ブルンジ ぶるんじ|ベナン べなん|ボツワナ ぼつわな|マダガスカル まだがすかる|マラウイ まらうい|マリ まり|南アフリカ みなみあふりか|南スーダン みなみすーだん|モーリシャス もーりしゃす|モーリタニア もーりたにあ|モザンビーク もざんびーく|モロッコ もろっこ|リビア りびあ|リベリア りべりあ|ルワンダ るわんだ|レソト れそと`);
-
 /* ========== 難読漢字 ==========  読みがいくつかあるものは、どれで打ってもよい */
 const NANDOKU = parse(`
 海豚 いるか|海豹 あざらし|海象 せいうち|海驢 あしか|河豚 ふぐ|河馬 かば|海月 くらげ|海星 ひとで|海老 えび|海胆 うに|烏賊 いか|蛸 たこ|栗鼠 りす|土竜 もぐら|蝙蝠 こうもり
@@ -868,80 +834,6 @@ const NANDOKU = parse(`
 出納 すいとう|反故 ほご|凡例 はんれい|境内 けいだい|建立 こんりゅう|解熱 げねつ|律儀 りちぎ|一途 いちず|雑魚 ざこ|魑魅魍魎 ちみもうりょう|阿鼻叫喚 あびきょうかん|四面楚歌 しめんそか|臥薪嘗胆 がしんしょうたん|画竜点睛 がりょうてんせい|傍若無人 ぼうじゃくぶじん
 有象無象 うぞうむぞう|一目瞭然 いちもくりょうぜん`);
 
-/* ========== 英単語 ==========  「英語 意味 意味のよみ」を足せば増やせます。意味がひらがなだけなら、よみは書かなくてよい。学年はめやす */
-const EIGO = [
-  ['e3', '小3', `
-dog 犬 いぬ|cat 猫 ねこ|bird 鳥 とり|fish 魚 さかな|lion ライオン らいおん|tiger とら|bear 熊 くま|rabbit うさぎ|monkey 猿 さる|elephant 象 ぞう
-panda パンダ ぱんだ|horse 馬 うま|apple りんご|orange オレンジ おれんじ|banana バナナ ばなな|grape ぶどう|peach 桃 もも|melon メロン めろん|lemon レモン れもん|cherry さくらんぼ
-red 赤 あか|blue 青 あお|yellow 黄色 きいろ|green 緑 みどり|pink ピンク ぴんく|white 白 しろ|black 黒 くろ|brown 茶色 ちゃいろ|purple 紫 むらさき|star 星 ほし
-one 一 いち|two 二 に|three 三 さん|four 四 よん|five 五 ご|six 六 ろく|seven 七 なな|eight 八 はち|nine 九 きゅう|ten 十 じゅう
-egg 卵 たまご|milk 牛乳 ぎゅうにゅう|cake ケーキ けーき|bread パン ぱん|book 本 ほん|pen ペン ぺん|ball ボール ぼーる|heart ハート はーと|happy うれしい|sad 悲しい かなしい`],
-  ['e4', '小4', `
-sun 太陽 たいよう|moon 月 つき|rain 雨 あめ|snow 雪 ゆき|cloud 雲 くも|sunny 晴れ はれ|cloudy 曇り くもり|hot 暑い あつい|cold 寒い さむい|bath お風呂 おふろ
-monday 月曜日 げつようび|tuesday 火曜日 かようび|wednesday 水曜日 すいようび|thursday 木曜日 もくようび|friday 金曜日 きんようび|saturday 土曜日 どようび|sunday 日曜日 にちようび|music 音楽 おんがく|homework 宿題 しゅくだい|school 学校 がっこう
-desk 机 つくえ|chair いす|pencil 鉛筆 えんぴつ|eraser 消しゴム けしごむ|ruler 定規 じょうぎ|notebook ノート のーと|bag かばん|box 箱 はこ|clock 時計 とけい|window 窓 まど
-door ドア どあ|classroom 教室 きょうしつ|library 図書室 としょしつ|gym 体育館 たいいくかん|breakfast 朝食 ちょうしょく|lunch 昼食 ちゅうしょく|dinner 夕食 ゆうしょく|meat 肉 にく|soup スープ すーぷ|salad サラダ さらだ
-potato じゃがいも|tomato トマト とまと|carrot にんじん|onion 玉ねぎ たまねぎ|corn とうもろこし|cucumber きゅうり|cabbage キャベツ きゃべつ|mushroom きのこ|sandwich サンドイッチ さんどいっち|juice ジュース じゅーす`],
-  ['e5', '小5', `
-teacher 先生 せんせい|doctor 医者 いしゃ|nurse 看護師 かんごし|singer 歌手 かしゅ|cook 料理人 りょうりにん|farmer 農家 のうか|pilot パイロット ぱいろっと|police 警察 けいさつ|baker パン屋 ぱんや|birthday 誕生日 たんじょうび
-january 一月 いちがつ|february 二月 にがつ|march 三月 さんがつ|april 四月 しがつ|may 五月 ごがつ|june 六月 ろくがつ|july 七月 しちがつ|august 八月 はちがつ|september 九月 くがつ|october 十月 じゅうがつ
-november 十一月 じゅういちがつ|december 十二月 じゅうにがつ|spring 春 はる|summer 夏 なつ|autumn 秋 あき|winter 冬 ふゆ|station 駅 えき|hospital 病院 びょういん|park 公園 こうえん|temple お寺 おてら
-shrine 神社 じんじゃ|museum 博物館 はくぶつかん|restaurant レストラン れすとらん|bookstore 本屋 ほんや|left 左 ひだり|right 右 みぎ|father 父 ちち|mother 母 はは|brother 兄弟 きょうだい|sister 姉妹 しまい
-friend 友だち ともだち|run 走る はしる|swim 泳ぐ およぐ|jump 跳ぶ とぶ|sing 歌う うたう|dance 踊る おどる|draw 描く えがく|fly 飛ぶ とぶ|cool かっこいい|cute かわいい`],
-  ['e6', '小6', `
-country 国 くに|world 世界 せかい|japan 日本 にほん|america アメリカ あめりか|china 中国 ちゅうごく|france フランス ふらんす|canada カナダ かなだ|australia オーストラリア おーすとらりあ|mountain 山 やま|river 川 かわ
-lake 湖 みずうみ|sea 海 うみ|beach 浜辺 はまべ|forest 森 もり|island 島 しま|flower 花 はな|tree 木 き|festival 祭り まつり|fireworks 花火 はなび|vacation 休暇 きゅうか
-memory 思い出 おもいで|future 未来 みらい|dream 夢 ゆめ|famous 有名な ゆうめいな|beautiful 美しい うつくしい|delicious おいしい|popular 人気のある にんきのある|fun 楽しさ たのしさ|strong 強い つよい|brave 勇敢な ゆうかんな
-kind 親切な しんせつな|gentle 優しい やさしい|active 活発な かっぱつな|smart かしこい|sugar 砂糖 さとう|salt 塩 しお|sweet 甘い あまい|bitter 苦い にがい|sour すっぱい|uniform 制服 せいふく
-team チーム ちーむ|astronaut 宇宙飛行士 うちゅうひこうし|scientist 科学者 かがくしゃ|artist 芸術家 げいじゅつか|writer 作家 さっか|animal 動物 どうぶつ|insect 昆虫 こんちゅう|turtle かめ|whale くじら|penguin ペンギン ぺんぎん`],
-  ['j1', '中1', `
-answer 答え こたえ|question 質問 しつもん|name 名前 なまえ|language 言語 げんご|english 英語 えいご|math 数学 すうがく|science 理科 りか|history 歴史 れきし|subject 教科 きょうか|student 生徒 せいと
-classmate 同級生 どうきゅうせい|city 都市 とし|town 町 まち|street 通り とおり|house 家 いえ|kitchen 台所 だいどころ|garden 庭 にわ|bridge 橋 はし|morning 朝 あさ|afternoon 午後 ごご
-evening 夕方 ゆうがた|night 夜 よる|today 今日 きょう|tomorrow 明日 あした|yesterday 昨日 きのう|week 週 しゅう|year 年 とし|hour 時間 じかん|people 人々 ひとびと|child 子ども こども
-woman 女性 じょせい|man 男性 だんせい|baby 赤ちゃん あかちゃん|family 家族 かぞく|parent 親 おや|uncle おじ|aunt おば|cousin いとこ|eat 食べる たべる|drink 飲む のむ
-read 読む よむ|write 書く かく|speak 話す はなす|listen 聞く きく|study 勉強する べんきょうする|walk 歩く あるく|sleep 眠る ねむる|buy 買う かう|water 水 みず|money お金 おかね
-weather 天気 てんき|busy 忙しい いそがしい|hungry おなかがすいた|young 若い わかい|new 新しい あたらしい|old 古い ふるい|easy 簡単な かんたんな|difficult 難しい むずかしい`],
-  ['j2', '中2', `
-arrive 到着する とうちゃくする|leave 出発する しゅっぱつする|travel 旅行する りょこうする|visit 訪れる おとずれる|borrow 借りる かりる|lend 貸す かす|build 建てる たてる|break 壊す こわす|bring 持ってくる もってくる|carry 運ぶ はこぶ
-catch 捕まえる つかまえる|choose 選ぶ えらぶ|climb 登る のぼる|decide 決める きめる|enjoy 楽しむ たのしむ|forget 忘れる わすれる|remember 覚えている おぼえている|learn 学ぶ まなぶ|teach 教える おしえる|win 勝つ かつ
-lose 負ける まける|send 送る おくる|sell 売る うる|show 見せる みせる|finish 終える おえる|stay 滞在する たいざいする|worry 心配する しんぱいする|smile ほほえむ|laugh 笑う わらう|accident 事故 じこ
-airport 空港 くうこう|ticket 切符 きっぷ|culture 文化 ぶんか|custom 習慣 しゅうかん|garbage ごみ|health 健康 けんこう|important 重要な じゅうような|interesting おもしろい|necessary 必要な ひつような|dangerous 危険な きけんな
-expensive 高価な こうかな|cheap 安い やすい|heavy 重い おもい|quiet 静かな しずかな|tradition 伝統 でんとう|village 村 むら|message 伝言 でんごん|reason 理由 りゆう|idea 考え かんがえ|hope 希望 きぼう
-bright 明るい あかるい|dark 暗い くらい|volunteer ボランティア ぼらんてぃあ|together 一緒に いっしょに`],
-  ['j3', '中3', `
-environment 環境 かんきょう|energy エネルギー えねるぎー|pollution 汚染 おせん|nature 自然 しぜん|earth 地球 ちきゅう|temperature 温度 おんど|disaster 災害 さいがい|earthquake 地震 じしん|technology 科学技術 かがくぎじゅつ|invention 発明 はつめい
-information 情報 じょうほう|opinion 意見 いけん|experience 経験 けいけん|education 教育 きょういく|government 政府 せいふ|law 法律 ほうりつ|society 社会 しゃかい|peace 平和 へいわ|war 戦争 せんそう|freedom 自由 じゆう
-human 人間 にんげん|century 世紀 せいき|product 製品 せいひん|company 会社 かいしゃ|customer お客 おきゃく|convenient 便利な べんりな|useful 役に立つ やくにたつ|international 国際的な こくさいてきな|foreign 外国の がいこくの|similar 似ている にている
-different 違う ちがう|possible 可能な かのうな|successful 成功した せいこうした|protect 守る まもる|reduce 減らす へらす|reuse 再利用する さいりようする|increase 増える ふえる|produce 生産する せいさんする|create 作り出す つくりだす|develop 発展させる はってんさせる
-discover 発見する はっけんする|explain 説明する せつめいする|express 表現する ひょうげんする|respect 尊敬する そんけいする|share 分け合う わけあう|solve 解決する かいけつする|support 支える ささえる|encourage 励ます はげます|realize 気づく きづく|receive 受け取る うけとる
-courage 勇気 ゆうき|communication 意思疎通 いしそつう`],
-  ['h1', '高1', `
-achieve 達成する たっせいする|ability 能力 のうりょく|accept 受け入れる うけいれる|advantage 利点 りてん|advice 助言 じょげん|affect 影響する えいきょうする|allow 許す ゆるす|ancient 古代の こだいの|appear 現れる あらわれる|attitude 態度 たいど
-average 平均 へいきん|avoid 避ける さける|behavior 行動 こうどう|benefit 利益 りえき|career 経歴 けいれき|challenge 挑戦 ちょうせん|climate 気候 きこう|compare 比べる くらべる|complain 不平を言う ふへいをいう|concentrate 集中する しゅうちゅうする
-confident 自信のある じしんのある|consider よく考える よくかんがえる|contain 含む ふくむ|continue 続ける つづける|crime 犯罪 はんざい|damage 損害 そんがい|describe 描写する びょうしゃする|desire 願望 がんぼう|destroy 破壊する はかいする|effort 努力 どりょく
-emotion 感情 かんじょう|escape 逃げる にげる|exist 存在する そんざいする|expect 期待する きたいする|generation 世代 せだい|habit 癖 くせ|imagine 想像する そうぞうする|improve 改善する かいぜんする|individual 個人 こじん|influence 影響 えいきょう
-knowledge 知識 ちしき|medicine 薬 くすり|method 方法 ほうほう|obvious 明らかな あきらかな|ordinary 普通の ふつうの|patient 患者 かんじゃ|prepare 準備する じゅんびする|prevent 防ぐ ふせぐ|purpose 目的 もくてき|quality 質 しつ
-quantity 量 りょう|recognize 見分ける みわける|refuse 断る ことわる|relationship 関係 かんけい|require 必要とする ひつようとする|responsible 責任がある せきにんがある|suggest 提案する ていあんする|survive 生き残る いきのこる`],
-  ['h2', '高2', `
-abandon 見捨てる みすてる|absorb 吸収する きゅうしゅうする|abstract 抽象的な ちゅうしょうてきな|accurate 正確な せいかくな|acquire 習得する しゅうとくする|adapt 適応する てきおうする|analyze 分析する ぶんせきする|anxiety 不安 ふあん|appropriate 適切な てきせつな|approve 承認する しょうにんする
-argue 議論する ぎろんする|assume 仮定する かていする|atmosphere 雰囲気 ふんいき|attempt 試みる こころみる|authority 権威 けんい|barrier 障壁 しょうへき|capacity 収容力 しゅうようりょく|circumstance 状況 じょうきょう|civilization 文明 ぶんめい|colleague 同僚 どうりょう
-concept 概念 がいねん|conclude 結論を出す けつろんをだす|conflict 対立 たいりつ|consequence 結果 けっか|consume 消費する しょうひする|contribute 貢献する こうけんする|convince 納得させる なっとくさせる|criticize 批判する ひはんする|decline 衰える おとろえる|define 定義する ていぎする
-democracy 民主主義 みんしゅしゅぎ|demonstrate 実証する じっしょうする|distinguish 区別する くべつする|economy 経済 けいざい|efficient 効率的な こうりつてきな|eliminate 取り除く とりのぞく|emphasize 強調する きょうちょうする|establish 設立する せつりつする|estimate 見積もる みつもる|evidence 証拠 しょうこ
-evolution 進化 しんか|expand 広げる ひろげる|factor 要因 よういん|function 機能 きのう|generous 気前のよい きまえのよい|ignore 無視する むしする|immediate 即座の そくざの|inherit 受け継ぐ うけつぐ|instinct 本能 ほんのう|intellectual 知的な ちてきな`],
-  ['h3', '高3', `
-abolish 廃止する はいしする|abundant 豊富な ほうふな|accumulate 蓄積する ちくせきする|acknowledge 認める みとめる|advocate 提唱する ていしょうする|allocate 割り当てる わりあてる|ambiguous あいまいな|anticipate 予想する よそうする|arbitrary 任意の にんいの|assess 評価する ひょうかする
-bias 偏り かたより|coincidence 偶然の一致 ぐうぜんのいっち|commodity 商品 しょうひん|compatible 両立できる りょうりつできる|compensate 補償する ほしょうする|comprehensive 包括的な ほうかつてきな|compromise 妥協する だきょうする|conceal 隠す かくす|consensus 合意 ごうい|considerable かなりの
-contemporary 現代の げんだいの|contradict 矛盾する むじゅんする|controversial 議論を呼ぶ ぎろんをよぶ|crucial 決定的な けっていてきな|deteriorate 悪化する あっかする|diminish 減少する げんしょうする|discriminate 差別する さべつする|diversity 多様性 たようせい|endure 耐える たえる|exaggerate 誇張する こちょうする
-exploit 搾取する さくしゅする|fundamental 根本的な こんぽんてきな|hypothesis 仮説 かせつ|immigrant 移民 いみん|implement 実行する じっこうする|incentive 動機 どうき|inevitable 避けられない さけられない|inherent 固有の こゆうの|innovation 革新 かくしん|integrate 統合する とうごうする
-legitimate 正当な せいとうな|negotiate 交渉する こうしょうする|obstacle 障害 しょうがい|perceive 知覚する ちかくする|persuade 説得する せっとくする|phenomenon 現象 げんしょう|predict 予測する よそくする|prejudice 偏見 へんけん|prosperity 繁栄 はんえい|reluctant 気が進まない きがすすまない
-sophisticated 洗練された せんれんされた|spontaneous 自発的な じはつてきな|substitute 代用する だいようする|sustainable 持続可能な じぞくかのうな|transform 変形させる へんけいさせる|vulnerable 傷つきやすい きずつきやすい|welfare 福祉 ふくし`],
-].map(([id, name, s]) => ({ id, name, words: parse(s).map(([en, ja, yomi = ja]) => ({ en, show: en[0].toUpperCase() + en.slice(1), ja, yomi })) }));
-// 打ち方は2通り。mean が真なら、単語の上に出すのはふりがなではなく意味なので、ふりがなの設定を切っても出す
-const EIGO_TO = {
-  ja: { name: '英語→日本語', say: '英語を見て、日本語を打つ', mean: true, word: w => ({ show: w.show, kana: w.yomi, reads: [w.yomi], hint: w.ja }) },
-  en: { name: '日本語→英語', say: '日本語を見て、英語を打つ', word: w => ({ show: w.ja, kana: w.en, reads: [w.en], hint: w.ja === w.yomi ? '' : w.yomi }) },
-};
-
 /* ========== モード ========== */
 // 成績は打てたキーの数。unit は、横に小さくそえる語や文の数の単位
 // gauge：ノーミスでこの数だけキーを打つとゲージが満タンになり、残り時間が gain 秒増える
@@ -949,24 +841,14 @@ const MODES = [
   { id: 'sixty', name: '60秒 単語', desc: '60秒で何キー打てるか', unit: '語', limit: 60, gauge: 25, gain: 2, lead: '60秒で打てたキー' },
   { id: 'online', name: 'オンライン対戦', desc: '部屋番号で友だちと勝負', unit: '語', limit: 60, low: true, lead: '60秒で打てたキー' },
   { id: 'long', name: '120秒 長文', desc: '長い文だけを120秒', unit: '文', limit: 120, gauge: 25, gain: 2, long: true, lead: '120秒で打てたキー' },
-  { id: 'eigo', name: '60秒 英単語', desc: '小3から高3までの英単語', unit: '語', limit: 60, gauge: 25, gain: 2, lead: '60秒で打てたキー' },
   { id: 'create', name: 'クリエイト', desc: '自分で作って、IDで友だちに配れる', unit: '語' },
   // ここから2ページ目
-  { id: 'kuni', name: '60秒 国名', desc: '196の国の名前だけを打つ', unit: 'か国', limit: 60, gauge: 25, gain: 2, list: COUNTRIES, lead: '60秒で打てたキー' },
   { id: 'nandoku', name: '80秒 難読漢字', desc: '読みにくい漢字だけを80秒', unit: '語', limit: 80, gauge: 25, gain: 2, list: NANDOKU, lead: '80秒で打てたキー' },
-  { id: 'free', name: '練習', desc: '時間制限なし。「終わる」を押すまで単語が出る', unit: '語', limit: Infinity, lead: '打ったキー' },
 ];
 const PAGE = 5, pageOf = id => MODES.findIndex(x => x.id === id) / PAGE | 0; // タイトルでは5つずつ、ページに分けて出す
 // 長文の部屋のオンライン対戦。モード一覧には出さず、部屋主が長文の部屋を作ったときだけ使う
 const ONLINE_LONG = { ...MODES[1], unit: '文', limit: 120, long: true, lead: '120秒で打てたキー' };
-// 英単語は、打ち方と学年を save.eigo に覚えておき、その組み合わせごとに自己ベストを残す
-const eigoKey = (to, grade) => to + '-' + grade;
-const gradeOf = id => EIGO.find(g => g.id === id);
-function eigoMode() {
-  const { to, grade } = save.eigo, g = gradeOf(grade), way = EIGO_TO[to];
-  return { ...modeOf('eigo'), name: `60秒 英単語 ${g.name} ${way.name}`, key: eigoKey(to, grade), mean: way.mean, words: g.words.map(way.word) };
-}
-const KEY_IDS = ['sixty', 'long', 'kuni', 'nandoku', ...Object.keys(EIGO_TO).flatMap(to => EIGO.map(g => eigoKey(to, g.id)))]; // 自己ベストを残すもの
+const KEY_IDS = ['sixty', 'long', 'nandoku']; // 自己ベストを残すもの
 
 const L = 'stroke="#17120e" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"';
 const svg = inner => `<svg viewBox="0 0 200 200" aria-hidden="true">${inner}</svg>`;
@@ -978,10 +860,7 @@ const ART = {
   online: `<g transform="translate(-34 30) scale(.8)"><circle cx="96" cy="116" r="84" fill="#fffaf0"/>${face('#17120e')}</g><g transform="translate(80 30) scale(.8)"><circle cx="96" cy="116" r="84" fill="#fffaf0"/>${face('#e5261a')}</g>`,
   long: `<path d="M40 24H160V164H40Z" fill="#fffaf0"/><rect x="24" y="8" width="152" height="26" rx="13" fill="#ffc71f"/><rect x="24" y="160" width="152" height="26" rx="13" fill="#ffc71f"/><path d="M62 58H138M62 84H138M62 110H138" stroke="#17120e" stroke-width="9" stroke-linecap="round"/><path d="M62 136H100" stroke="#e5261a" stroke-width="9" stroke-linecap="round"/>`,
   create: `<path d="M14 150H186" stroke="#fffaf0" stroke-width="12" stroke-linecap="round"/><rect x="18" y="92" width="52" height="42" rx="10" fill="#fffaf0"/><rect x="78" y="92" width="62" height="42" rx="10" fill="#e5261a"/><path d="M158 150V30" stroke="#fffaf0" stroke-width="11" stroke-linecap="round"/><path d="M152 30L92 52L152 76Z" fill="#ffc71f"/>`,
-  eigo: `<rect x="10" y="22" width="112" height="126" rx="20" fill="#fffaf0"/><text x="66" y="117" font-size="88" font-weight="700" text-anchor="middle" fill="#17120e">A</text><rect x="80" y="62" width="112" height="126" rx="20" fill="#e5261a" stroke="#17120e" stroke-width="9"/><text x="136" y="155" font-size="80" font-weight="700" text-anchor="middle" fill="#fffaf0">あ</text>`,
   nandoku: `<rect x="14" y="30" width="156" height="156" rx="24" fill="#fffaf0"/><text x="92" y="150" font-size="116" font-weight="700" text-anchor="middle" fill="#17120e">難</text><circle cx="162" cy="42" r="34" fill="#e5261a" stroke="#17120e" stroke-width="8"/><text x="162" y="60" font-size="50" font-weight="700" text-anchor="middle" fill="#fffaf0">？</text>`,
-  free: `<path d="M100 104C78 62 20 58 20 104S78 146 100 104S180 58 180 104S122 146 100 104Z" fill="none" stroke="#fffaf0" stroke-width="24" stroke-linejoin="round"/><circle cx="100" cy="104" r="20" fill="#e5261a"/>`,
-  kuni: `<circle cx="100" cy="104" r="84" fill="#fffaf0"/><path d="M16 104H184M100 20V188M30 62H170M30 146H170" stroke="#17120e" stroke-width="7"/><ellipse cx="100" cy="104" rx="42" ry="84" fill="none" stroke="#17120e" stroke-width="7"/><path d="M140 104C112 70 108 56 108 44a32 32 0 0 1 64 0C172 56 168 70 140 104Z" fill="#e5261a" stroke="#17120e" stroke-width="8" stroke-linejoin="round"/><circle cx="140" cy="44" r="11" fill="#fffaf0"/>`,
 };
 /* ========== ショップ ========== */
 const INK = '#17120e', RED = '#e5261a', WHITE = '#fffaf0';
@@ -1011,7 +890,7 @@ const store = {
 const fresh = () => ({
   xp: 0, coins: 0, best: {}, keys: {}, pace: [], titles: [], wins: 0, losses: 0, // keys：自己ベストのキー数、pace：そのとき各キーを打った時刻。best は語で数えていた前の版の自己ベスト
   own: { skin: ['std'] }, use: { skin: 'std' },
-  mode: 'sixty', eigo: { to: 'ja', grade: 'e3' },
+  mode: 'sixty',
 });
 // 記録と設定はユーザーごとに save:ID と settings:ID へ保存する。uid は遊んでいるユーザー
 let save = fresh(), uid = '';
@@ -1026,9 +905,17 @@ function level(xp = save.xp) { let l = 1; while (xp >= lvNeed(l)) xp -= lvNeed(l
 // 実績：「60秒 単語」で打ったキー数で決まる。その回で届いた実績1つだけを解放する。
 // 左の数は前の版の条件だった語数で、保存してある id に使う。キー数の条件は、1語を8キー（単語の平均）として直したもの
 // [保存に使う番号, 必要なキー数, 名前]。番号は前の版の記録とつながっているので変えない。キー数は「ノーミス25キーで＋2秒」で伸びるぶんに合わせてある
-const TITLES = [[1, 1, '超初心者'], [15, 130, '初心者'], [30, 280, '中級者'], [45, 450, '上級者'], [55, 600, 'エクセレント'], [60, 680, 'プロ'], [75, 950, 'パーフェクト'], [90, 1300, 'スーパーパーフェクト'], [110, 1900, '！爆発の達人！']].map(([words, need, name]) => ({ id: 's' + words, words, need, name }));
-const titleOf = s => TITLES.filter(t => s.titles.includes(t.id)).pop()?.name || ''; // 取った中でいちばん上
-// 前の版の記録が残っていても、使える値だけを取り出す
+const TITLES = [[1, 1, '超初心者'], [15, 95, '初心者'], [30, 210, '中級者'], [45, 330, '上級者'], [55, 440, 'エクセレント'], [60, 500, 'プロ'], [75, 700, 'パーフェクト'], [90, 950, 'スーパーパーフェクト'], [110, 1400, '！爆発の達人！']].map(([words, need, name]) => ({ id: 's' + words, words, need, name }));
+// 長文と難読漢字の実績：[保存に使う番号, 必要なキー数, 名前]。番号は最初の版のキー数で、取った実績が消えないように変えない。キー数は、60秒 単語の実績を時間の長さに合わせてのばしたもの（120秒は2倍、80秒は4/3倍）
+const titleSet = (p, list) => list.map(([n, need, name]) => ({ id: p + n, need, name }));
+const TITLE_SETS = {
+  sixty: TITLES,
+  long: titleSet('l', [[1, 1, 'ひと言'], [260, 190, 'おしゃべり'], [560, 420, '話し上手'], [900, 660, '語り手'], [1200, 880, '文章のプロ'], [1360, 1000, '作家'], [1900, 1400, '人気作家'], [2600, 1900, '大作家'], [3800, 2800, '！長文の達人！']]),
+  nandoku: titleSet('n', [[1, 1, '読めない'], [170, 120, 'ちょっと読める'], [370, 270, '漢字の見習い'], [600, 440, '漢字通'], [800, 590, '物知り'], [900, 670, '漢字博士'], [1250, 940, '漢和辞典'], [1750, 1270, '生き字引'], [2500, 1870, '！難読の天才！']]),
+};
+const ALL_TITLES = Object.values(TITLE_SETS).flat();
+// 取った中でいちばん上の段の実績。同じ段なら 60秒 単語、120秒 長文、80秒 難読漢字の順
+function titleOf(s) { let top = null, at = -1; for (const set of Object.values(TITLE_SETS)) set.forEach((t, i) => { if (i > at && s.titles.includes(t.id)) { top = t; at = i; } }); return top?.name || ''; }// 前の版の記録が残っていても、使える値だけを取り出す
 const num = v => Number.isFinite(v) && v > 0 ? Math.min(v, 1e9) : 0;
 function tidy(raw) {
   const r = raw && typeof raw === 'object' ? raw : {}, s = fresh(), uniq = a => [...new Set(a)], arr = v => Array.isArray(v) ? v : [];
@@ -1037,9 +924,8 @@ function tidy(raw) {
   s.pace = arr(r.pace).filter(Number.isFinite).slice(0, 5000);
   // 実績の id は「s＋届いた語数」。条件が変わる前に取った実績は、その語数で今もらえる実績に置きかえる。earned は前の版の実績
   const fit = id => { const n = +String(id).slice(1); return /^s\d+$/.test(id) ? TITLES.filter(t => t.words <= n).pop()?.id : undefined; };
-  s.titles = uniq((Array.isArray(r.titles) ? r.titles : arr(r.earned).map(n => 's' + n)).map(fit)).filter(id => TITLES.some(t => t.id === id));
+  s.titles = uniq((Array.isArray(r.titles) ? r.titles : arr(r.earned).map(n => 's' + n)).map(id => /^s\d+$/.test(id) ? fit(id) : id)).filter(id => ALL_TITLES.some(t => t.id === id));
   if (modeOf(r.mode)) s.mode = r.mode;
-  if (Object.hasOwn(EIGO_TO, r.eigo?.to)) s.eigo.to = r.eigo.to; if (gradeOf(r.eigo?.grade)) s.eigo.grade = r.eigo.grade;
   for (const type in SHOP) { s.own[type] = uniq([...s.own[type], ...arr(r.own?.[type]).filter(id => Object.hasOwn(SHOP[type], id))]); if (s.own[type].includes(r.use?.[type])) s.use[type] = r.use[type]; }
   return s;
 }
@@ -1068,7 +954,7 @@ const ROMA = {};
   for (const k in yoon)
     for (const [s, v] of [['ゃ', 'a'], ['ゅ', 'u'], ['ょ', 'o'], ['ぇ', 'e']]) ROMA[k + s] = yoon[k].map(h => h + v);
 })();
-for (const c of 'abcdefghijklmnopqrstuvwxyz') ROMA[c] = [c]; // 英単語のつづりは、そのまま打つ
+for (const c of 'abcdefghijklmnopqrstuvwxyz') ROMA[c] = [c]; // クリエイトのよみに入れたアルファベットは、そのまま打つ
 // 位置 p から始まる入力の候補 [綴り, 進む文字数]。先頭がお手本として表示される
 function romaOptions(text, p) {
   if (p >= text.length) return [];
@@ -1396,7 +1282,7 @@ const modeOf = id => MODES.find(x => x.id === id);
 const elapsed = () => phase === 'play' ? ((pausedAt || performance.now()) - startAt) / 1000 : 0;
 const remain = () => G.mode.limit + G.bonus - elapsed();
 const hurry = () => remain() <= 10;
-const timeless = () => G.mode.limit === Infinity; // 自作と練習は時間の決まりがないので、上の爆弾と導火線を出さない
+const timeless = () => G.mode.limit === Infinity; // 自作は時間の決まりがないので、上の爆弾と導火線を出さない
 const ghostOn = () => G.mode.id === 'sixty' && save.pace.length > 0;
 const letter = s => opt.upper ? s.toUpperCase() : s; // 画面に出すローマ字。判定はいつも小文字でする
 
@@ -1453,7 +1339,7 @@ function layout() {
   const word = phase === 'ready' || phase === 'play';
   $('stage').classList.toggle('low', word && !!G.mode.low); $('stage').classList.toggle('bare', word && !G.mode.low && !G.mode.gauge);
   $('plate').hidden = $('words').hidden = !word; $('keys').hidden = !word || !opt.keyboard; $('stage').classList.toggle('nokeys', !opt.keyboard);
-  $('arena').hidden = !(word && G.mode.low); $('quit').hidden = !word; $('quit').textContent = G.mode.id === 'free' ? '終わる（Esc）' : 'やめる（Esc）'; $('gauge').hidden = !(word && G.mode.gauge); $('open-set').hidden = phase === 'users' || phase === 'title'; // タイトルでは、ボタンの並びの「設定」を使う
+  $('arena').hidden = !(word && G.mode.low); $('quit').hidden = !word; $('gauge').hidden = !(word && G.mode.gauge); $('open-set').hidden = phase !== 'result' && phase !== 'room'; // プレイ中は設定を開けない。タイトルでは、ボタンの並びの「設定」を使う
 }
 function show(p) {
   phase = p;
@@ -1462,11 +1348,11 @@ function show(p) {
   layout();
   if (document.activeElement) document.activeElement.blur();
 }
-function begin(id) { if (id === 'online' || id === 'eigo' || id === 'create') openDlg(id); else start(id); }
+function begin(id) { if (id === 'online' || id === 'create') openDlg(id); else start(id); }
 function start(id) {
   const from = phase === 'title' && $('hero').offsetWidth ? center($('hero')) : null;
   initAudio(); runId++; save.mode = id; persist();
-  G = { mode: id === 'online' && net?.stage ? stageMode(net.stage) : id === 'online' && net?.long ? ONLINE_LONG : id === 'eigo' ? eigoMode() : id === 'create' ? wkMode() : modeOf(id), count: 0, chars: 0, miss: 0, combo: 0, maxCombo: 0, points: 0, win: 0, hits: [], done: [], bad: {}, from: 0, charge: 0, bonus: 0, f: 0 };
+  G = { mode: id === 'online' && net?.stage ? stageMode(net.stage) : id === 'online' && net?.long ? ONLINE_LONG : id === 'create' ? wkMode() : modeOf(id), count: 0, chars: 0, miss: 0, combo: 0, maxCombo: 0, points: 0, win: 0, hits: [], done: [], bad: {}, from: 0, charge: 0, bonus: 0, f: 0 };
   G.race = G.mode.race; G.prog = 0; G.total = G.race?.reduce((n, w) => n + w.len, 0); // 自作で出す文字の並び。G.f は最後まで打ち切るのにかかった時間（ミリ秒）で、打ち切るまでは 0
   bag = []; nxt = null; clearMarks(); pops = []; finale = []; show('ready'); song.pause(); song.currentTime = 0; fade = 0;
   advance(); showWord(); renderScore(); renderBomb(); initGauge();
@@ -1616,22 +1502,23 @@ function result() {
   const many = list.length > 2, at = versus ? place(list, me) : 0, other = list.find(o => !o.me);
   G.list = list; G.place = at; G.win = !versus ? 0 : at > 1 ? -1 : list.filter(o => !inOrder(o, me)).length > 1 ? 0 : 1; // 1位でも同じキー数の人がいれば引き分け
   if (id === 'online') setState('result');
+  const own = timeless(); // 自作ステージ（自分のも、もらったのも、オンラインの自作の部屋も）では、経験値・コイン・勝ち負けの数を増やさない
   const won = G.win > 0, before = save.keys[key] || 0, news = [], lv0 = level().l, better = G.chars > before;
   let award = '', best = better ? '自己ベスト更新' : `自己ベスト ${before}キー`;
-  if (id !== 'online' && id !== 'free' && !G.race && better) { save.keys[key] = G.chars; if (id === 'sixty') save.pace = G.hits.map(t => +t.toFixed(2)); }
-  if (won) save.wins++; else if (G.win < 0) save.losses++;
+  if (id !== 'online' && !G.race && better) { save.keys[key] = G.chars; if (id === 'sixty') save.pace = G.hits.map(t => +t.toFixed(2)); }
+  if (!own) { if (won) save.wins++; else if (G.win < 0) save.losses++; }
   if (versus) jingle(won ? [72, 76, 79, 84, 79, 84, 88] : many && at <= 3 ? [72, 76, 79, 84] : [64, 60, 55, 48], won ? .1 : .13);
-  const free = id === 'free'; let coins = free ? 0 : Math.floor(G.points / 100) + (won ? 20 : 0); if (!free) save.xp += G.chars + G.count * 5; // 練習では、コインも経験値も増えない
+  let coins = own ? 0 : Math.floor(G.points / 100) + (won ? 20 : 0); if (!own) save.xp += G.chars + G.count * 5;
   const up = level().l - lv0; if (up > 0) { coins += up * 50; news.push(`レベル${level().l}に上がった（+${up * 50}）`); }
   if (versus) best = `あなた ${scoreOf(me)}　${many ? place(list, other) + '位 ' : ''}${other.name} ${scoreOf(other)}`;
   else if (id === 'online') best = G.hostGone ? '部屋主が途中で抜けました' : 'ほかの人がみんな途中で抜けました';
-  if (id === 'sixty') {
-    const got = TITLES.filter(t => G.chars >= t.need).pop(), next = TITLES.find(t => G.chars < t.need), isNew = got && !save.titles.includes(got.id);
+  const set = TITLE_SETS[id]; // 実績があるのは 60秒 単語、120秒 長文、80秒 難読漢字だけ
+  if (set) {
+    const got = set.filter(t => G.chars >= t.need).pop(), next = set.find(t => G.chars < t.need), isNew = got && !save.titles.includes(got.id);
     if (isNew) { save.titles.push(got.id); coins += 30; }
     if (got) award = `<b class="${isNew ? 'new' : ''}">${isNew ? '新しい実績：' : ''}${got.name}</b>`;
     best += next ? `／次の実績まであと${next.need - G.chars}キー` : '／最高の実績です';
   }
-  if (free) best = `${G.count}語・${G.sec < 60 ? '' : Math.floor(G.sec / 60) + '分'}${Math.floor(G.sec % 60)}秒`; // 練習は自己ベストを残さない
   if (id === 'create') { best = `${G.count}語・${G.chars}キー`; award = '<b class="new">クリア！</b>'; jingle([72, 76, 79, 84, 79, 84, 88], .1); }
   save.coins += coins; persist();
   const text = !versus ? (G.f ? (G.f / 1000).toFixed(2) : shownScore(me?.n ?? G.chars).toLocaleString()) : many ? at + '位' : won ? '勝ち' : G.win ? '負け' : '引き分け';
@@ -1640,7 +1527,7 @@ function result() {
   $('award').innerHTML = award; $('best').textContent = best;
   const acc = G.chars + G.miss ? Math.round(G.chars / (G.chars + G.miss) * 100) + '%' : '0%';
   for (const [k, v] of Object.entries({ words: G.count + G.mode.unit, acc, combo: G.maxCombo, speed: Math.round(G.chars / G.sec * 60), miss: G.miss, points: G.points })) $('s-' + k).textContent = v.toLocaleString();
-  const lv = level(); $('g-lv').textContent = `レベル${lv.l}`; $('g-xp').style.width = lv.f * 100 + '%'; $('g-coins').textContent = `+${coins}コイン`; $('gain').hidden = free;
+  const lv = level(); $('g-lv').textContent = `レベル${lv.l}`; $('g-xp').style.width = lv.f * 100 + '%'; $('g-coins').textContent = `+${coins}コイン`; $('gain').hidden = own; $('r-nogain').hidden = !own;
   $('detail').hidden = G.chars < 5 && !versus; $('card').classList.toggle('solo', $('detail').hidden); if (!$('detail').hidden) fillDetail();
   $('news').innerHTML = news.slice(0, 4).map(t => `<li>${t}</li>`).join('') + (news.length > 4 ? `<li>ほか${news.length - 4}件</li>` : '');
   $('copied').textContent = ''; renderAgain();
@@ -1664,8 +1551,8 @@ function fillDetail() {
   $('facts').innerHTML = rows.map(([k, t]) => `<li><span>${k}</span><b>${t}</b></li>`).join('');
 }
 function toTitle() { runId++; finale = []; G.wait = false; closeNet(); clearMarks(); renderTitle(); show('title'); }
-// 対戦の途中でやめたときは、部屋にもどる。練習は「終わる」で結果を出す
-function quit() { persist(); if (G.mode.id === 'free' && phase === 'play') finish(); else if (G.mode.id === 'online' && net?.inRoom) { G.players.get(G.me).left = true; report(); enterRoom(); } else leave(); }
+// 対戦の途中でやめたときは、部屋にもどる
+function quit() { persist(); if (G.mode.id === 'online' && net?.inRoom) { G.players.get(G.me).left = true; report(); enterRoom(); } else leave(); }
 // 作る画面からためしたときは、作る画面にもどる
 const testing = () => !!G.race && G.mode.test;
 function leave() { const back = testing(); toTitle(); if (back) openDlg('maker'); }
@@ -1802,7 +1689,6 @@ function renderTitle() {
 function record(id) {
   const b = save.keys[id], old = save.best[id]; // キー数の記録がまだないあいだは、前の版の語数の記録を出す
   if (id === 'online') return save.wins ? save.wins + '勝' : '';
-  if (id === 'eigo') { const { to, grade } = save.eigo, n = save.keys[eigoKey(to, grade)]; return n ? `${gradeOf(grade).name} ${n}キー` : ''; }
   return b ? b + 'キー' : old ? old + modeOf(id).unit : '';
 }
 // 選んでいるモードを、左の一覧と右の爆弾に映す
@@ -1810,7 +1696,7 @@ function renderPick() {
   const x = modeOf(save.mode), page = pageOf(x.id); // 自己ベストは、ここには出さない（「ベスト」で見る）
   if ($('modes').dataset.page !== String(page)) { // ページが変わったときだけ、ボタンを並べ直す
     $('modes').dataset.page = page; $('modes').innerHTML = MODES.slice(page * PAGE, (page + 1) * PAGE).map(x => `<button data-mode="${x.id}"><i>${svg(ART[x.id])}</i><strong>${x.name}</strong></button>`).join('');
-    $('mode-turn').classList.toggle('back', page > 0); $('mode-turn').setAttribute('aria-label', page ? '前のモードにもどる' : 'ほかのモードを見る');
+    $('mode-turn').hidden = MODES.length <= PAGE; $('mode-turn').classList.toggle('back', page > 0); // モードが1ページに入るときは、矢印を出さない $('mode-turn').setAttribute('aria-label', page ? '前のモードにもどる' : 'ほかのモードを見る');
   }
   for (const b of $('modes').children) b.classList.toggle('sel', b.dataset.mode === x.id);
   $('h-art').innerHTML = svg(ART[x.id]); $('h-name').textContent = x.name; $('h-desc').textContent = x.desc;
@@ -1850,7 +1736,7 @@ $('copy').onclick = async () => {
 };
 
 /* ========== ダイアログ ========== */
-const FILL = { online: fillOnline, eigo: fillEigo, create: fillCreate, maker: fillMaker, pickwork: fillPickwork, bests: fillBests, games: fillGames, shop: fillShop, titles: fillTitles, settings: fillSettings, newuser() { $('new-face').innerHTML = userBomb(0); $('new-name').value = $('new-err').textContent = ''; } };
+const FILL = { online: fillOnline, create: fillCreate, maker: fillMaker, pickwork: fillPickwork, bests: fillBests, games: fillGames, shop: fillShop, titles: fillTitles, settings: fillSettings, newuser() { $('new-face').innerHTML = userBomb(0); $('new-name').value = $('new-err').textContent = ''; } };
 function openDlg(id) {
   FILL[id](); if (phase === 'play' && !pausedAt && G.mode.id !== 'online') pausedAt = performance.now(); // 開いている間は時間を止める。対戦は止めない
   $(id).showModal(); if (id === 'settings') $(id).focus(); // 名前の欄がいきなり選ばれないように
@@ -1867,36 +1753,9 @@ for (const d of document.querySelectorAll('dialog')) {
   });
 }
 // ベスト：全部のモードの自己ベストと、オンライン対戦の勝ち負け
-const RAY = { e: 'y', j: 'r', h: 'd' }; // 小学は黄、中学は赤、高校は黒
 function fillBests() {
-  $('best-list').innerHTML = [['sixty', 'r', record('sixty')], ['long', 'd', record('long')], ['kuni', 'r', record('kuni')], ['nandoku', 'd', record('nandoku')], ['online', 'y', `${save.wins}勝${save.losses}敗`]].map(([id, c, v]) => `<li class="ray ${c}"><span>${modeOf(id).name}</span><b>${v || '--'}</b><i>${svg(ART[id])}</i></li>`).join('');
-  const ways = Object.entries(EIGO_TO);
-  $('best-eigo').innerHTML = `<table><thead><tr><th>英単語</th>${ways.map(([, w]) => `<th>${w.name}</th>`).join('')}</tr></thead><tbody>${EIGO.map(g => `<tr><th class="${g.id[0]}">${g.name}</th>${ways.map(([to]) => { const n = save.keys[eigoKey(to, g.id)]; return n ? `<td>${n}キー</td>` : '<td class="none">--</td>'; }).join('')}</tr>`).join('')}</tbody></table>`;
+  $('best-list').innerHTML = [['sixty', 'r', record('sixty')], ['long', 'd', record('long')], ['nandoku', 'r', record('nandoku')], ['online', 'y', `${save.wins}勝${save.losses}敗`]].map(([id, c, v]) => `<li class="ray ${c}"><span>${modeOf(id).name}</span><b>${v || '--'}</b><i>${svg(ART[id])}</i></li>`).join('');
 }
-/* ========== 英単語の打ち方と学年を選ぶ画面 ========== */
-let sample = {}; // 見本に出している学年と単語
-function fillEigo() {
-  for (const b of $('eigo-to').children) b.setAttribute('aria-pressed', b.dataset.to === save.eigo.to);
-  $('eigo-grades').innerHTML = EIGO.map(g => { const n = save.keys[eigoKey(save.eigo.to, g.id)], k = g.id[0]; return `<button class="ray ${RAY[k]} ${k}" data-grade="${g.id}" ${g.id === save.eigo.grade ? 'autofocus' : ''}><strong>${g.name}</strong>${n ? `<em>${n}キー</em>` : ''}</button>`; }).join('');
-  if (!sample.word) sample = { grade: save.eigo.grade, word: pick(gradeOf(save.eigo.grade).words) };
-  renderDemo();
-}
-function renderDemo() {
-  const way = EIGO_TO[save.eigo.to], w = way.word(sample.word), type = letter(spell(w.reads[0])), wide = [...w.show].reduce((n, c) => n + (c < '\u0100' ? .78 : 1), 0);
-  $('eigo-say').textContent = way.say; $('ed-hint').textContent = w.hint; $('ed-show').textContent = w.show; $('ed-show').style.setProperty('--s', wide);
-  $('ed-type').innerHTML = `<b>${type[0]}</b>${type.slice(1)}`; $('ed-type').style.setProperty('--n', type.length);
-}
-$('eigo-to').onclick = e => { const b = e.target.closest('button'); if (b) { save.eigo.to = b.dataset.to; persist(); fillEigo(); } };
-$('eigo-grades').onclick = e => { const b = e.target.closest('button'); if (b) { save.eigo.grade = b.dataset.grade; $('eigo').close(); start('eigo'); } };
-for (const type of ['pointerover', 'focusin']) $('eigo-grades').addEventListener(type, e => { // 学年に合わせて、見本の単語を変える
-  const id = e.target.closest('button')?.dataset.grade; if (!id || id === sample.grade) return;
-  sample = { grade: id, word: pick(gradeOf(id).words) }; renderDemo(); $('eigo-card').animate([{ scale: .95 }, { scale: 1 }], 120);
-});
-$('eigo').addEventListener('keydown', e => { // 矢印キーで、となりのボタンへ動く
-  if (!e.key.startsWith('Arrow')) return; e.preventDefault();
-  const all = [...$('eigo').querySelectorAll('button')], i = all.indexOf(document.activeElement) + (e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 1);
-  all[(i + all.length) % all.length].focus();
-});
 /* ========== クリエイト ==========
    作品は { id, title, clips: [{ t, y }] }。t は出す文字、y は打つよみ。上から順に出て、打ち終わるまで次へ進めない。全部打ち切ったら終わり。時間の決まりはない。
    code は配るための6文字のID、got はほかの人からもらった作品の印。サーバーには置かず、作った人のブラウザから直接送る（「作品をIDで配る」を見る） */
@@ -2024,7 +1883,7 @@ $('wk-copy').onclick = async () => { $('wk-copy').firstChild.textContent = await
 
 /* ---------- 作る画面 ---------- */
 // 漢字のよみ。ゲームの中の単語と、いま日本語入力で変換した言葉から分かる分は、自動で入れる
-const mkWords = new Map([...WORDS.map(w => [w[0], w[1]]), ...EIGO.flatMap(g => g.words.map(w => [w.ja, w.yomi]))]);
+const mkWords = new Map([...WORDS.map(w => [w[0], w[1]]), ...NANDOKU.map(w => [w[0], w[1]])]);
 function mkGuess(t) {
   let y = '';
   for (let i = 0; i < t.length;) {
@@ -2276,7 +2135,7 @@ function enterRoom() {
 function renderRoom() {
   const n = net; if (!n) return;
   const here = n.list.filter(x => x.st === 'room').length, busy = n.list.some(x => x.st === 'play');
-  $('lobby-no').textContent = n.code; $('lobby-count').textContent = `${n.stage ? `自作「${wkName(n.stage)}」（${n.stage.clips.length}語）` : n.long ? '長文（120秒）' : '単語（60秒）'}の部屋　${n.list.length}人（${MAX}人まで）`;
+  $('lobby-no').textContent = n.code; $('lobby-count').textContent = `${n.stage ? `自作「${wkName(n.stage)}」（${n.stage.clips.length}語）` : n.long ? '長文（120秒）' : '単語（60秒）'}の部屋　${n.list.length}人（${MAX}人まで）`; $('lobby-nogain').hidden = !n.stage;
   $('lobby-list').innerHTML = n.list.map(x => `<li class="${x.id === n.me ? 'me' : ''}"><b>${esc(x.name)}</b><small>${[x.id === 0 ? '部屋主' : '', x.id === n.me ? 'あなた' : '', x.st === 'play' ? '対戦中' : x.st === 'result' ? '結果を見ています' : ''].filter(Boolean).join('・')}</small></li>`).join('');
   $('lobby-go').hidden = !n.host; $('lobby-go').disabled = here < 2;
   $('lobby-msg').textContent = (n.stage ? '先に最後まで打ち切った人の勝ち！　' : '') + (n.host ? (here < 2 ? '2人以上そろうと始められます。部屋番号を友だちに教えてね' : `いま部屋にいる${here}人で始めます`) : busy ? 'いま対戦中の人がいます。部屋主が始めるのを待っています' : '部屋主が始めるのを待っています');
@@ -2426,18 +2285,17 @@ function takeWork(code) {
 }
 // 実績のバッジ。[ふち, 内側] の色。上の実績ほど、とがりが増える
 const RANK = [['#9b9184', '#ddd5c6'], ['#b5713a', '#f0b98a'], ['#6f8794', '#c9d8e0'], ['#2f7df6', '#a9ccff'], ['#12a150', '#9be6b8'], ['#8b3fd1', '#dab4ff'], ['#e0468f', '#ffc9e0'], ['#e5261a', '#ffb04d'], ['#17120e', '#ffc71f']];
-function badge(i, got) {
-  const [a, b] = got ? RANK[i] : ['#cfc6b6', '#e4dccd'], n = 8 + i, need = TITLES[i].need;
+function badge(i, got, need) {
+  const [a, b] = got ? RANK[i] : ['#cfc6b6', '#e4dccd'], n = 8 + i;
   const star = Array.from({ length: n * 2 }, (_, k) => { const r = k % 2 ? 74 : 98, w = k * Math.PI / n - Math.PI / 2; return (100 + Math.cos(w) * r).toFixed(1) + ' ' + (100 + Math.sin(w) * r).toFixed(1); }).join('L');
   return svg(`${got ? `<path d="M${star}Z" fill="#fffaf0" stroke="#fffaf0" stroke-width="26" stroke-linejoin="round"/>` : ''}<path d="M${star}Z" fill="${a}" stroke="${got ? INK : a}" stroke-width="9" stroke-linejoin="round"/><circle cx="100" cy="100" r="60" fill="${b}" stroke="${got ? INK : b}" stroke-width="6"/><text x="100" y="${need > 999 ? 115 : need > 99 ? 119 : 122}" font-size="${need > 999 ? 42 : need > 99 ? 54 : 64}" font-weight="700" text-anchor="middle" fill="${got ? INK : '#6f665a'}">${need}</text>`);
 }
 function fillTitles() {
-  const has = t => save.titles.includes(t.id);
-  $('titles-count').innerHTML = `<span>${TITLES.length}個中 <b>${save.titles.length}</b>個</span>`;
-  // 1回で届いた実績を1つだけもらえるので、条件は「何キーから何キーまで」で見せる
-  $('titles-list').innerHTML = TITLES.map((t, i) => `<li class="${has(t) ? 'ray ' + 'yrd'[i / 3 | 0] : 'lock'}">${badge(i, has(t))}<div><b>${has(t) ? t.name.replace(/^スーパー|爆発の/, '$&<wbr>') : '？？？'}</b><small class="cond">条件：「60秒 単語」で</small><small>${t.need}${TITLES[i + 1] ? `〜${TITLES[i + 1].need - 1}キー` : 'キーから'}<i>${has(t) ? '獲得済み' : '未獲得'}</i></small></div></li>`).join('');
-}
-function fillShop() {
+  const has = t => save.titles.includes(t.id), mine = ALL_TITLES.filter(has).length;
+  $('titles-count').innerHTML = `<span>${ALL_TITLES.length}個中 <b>${mine}</b>個</span>`;
+  // モードごとに、名前と線で区切って並べる。1回で届いた実績を1つだけもらえるので、条件は「何キーから何キーまで」で見せる
+  $('titles-list').innerHTML = Object.entries(TITLE_SETS).map(([id, set]) => `<li class="sep"><span>${modeOf(id).name}</span><small>${set.length}個中 ${set.filter(has).length}個</small></li>` + set.map((t, i) => `<li class="${has(t) ? 'ray ' + 'yrd'[i / 3 | 0] : 'lock'}">${badge(i, has(t), t.need)}<div><b>${has(t) ? t.name.replace(/^スーパー|(?:爆発|長文|難読)の/, '$&<wbr>') : '？？？'}</b><small class="cond">条件：「${modeOf(id).name}」で</small><small>${t.need}${set[i + 1] ? `〜${set[i + 1].need - 1}キー` : 'キーから'}<i>${has(t) ? '獲得済み' : '未獲得'}</i></small></div></li>`).join('')).join('');
+}function fillShop() {
   $('shop-coins').innerHTML = `<i class="coin" aria-hidden="true"></i><span><b>${save.coins.toLocaleString()}</b><span class="unit">コイン</span></span>`; showDemo(save.use.skin);
   for (const type in SHOP) {
     $('shop-' + type).innerHTML = Object.entries(SHOP[type]).map(([id, it]) => {
